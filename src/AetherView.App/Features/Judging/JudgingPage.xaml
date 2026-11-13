@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:judging="clr-namespace:AetherView.App.Features.Judging"
     x:DataType="judging:JudgingViewModel"
-    Shell.NavBarIsVisible="False"
+    Shell.NavBarIsVisible="True"
     Title="Self-Judging">
 
     <ContentPage.Background><StaticResource Key="AetherPageBackground" /></ContentPage.Background>

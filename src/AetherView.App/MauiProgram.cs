@@ -8,6 +8,8 @@ using AetherView.App.Features.Session;
 using AetherView.App.Features.Settings;
 using AetherView.App.Features.Start;
 using AetherView.App.Features.Statistics;
+using AetherView.App.Data;
+using AetherView.App.Data.Repositories;
 using AetherView.App.Services.Clock;
 using AetherView.App.Services.Feedback;
 using AetherView.App.Services.Navigation;
@@ -15,6 +17,7 @@ using AetherView.App.Services.Projects;
 using AetherView.App.Services.Randomization;
 using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
+using Microsoft.EntityFrameworkCore;
 
 namespace AetherView.App;
 
@@ -34,9 +37,15 @@ public static class MauiProgram
             });
 
         builder.Services.AddSingleton<IClock, SystemClock>();
+        string databasePath = Path.Combine(FileSystem.AppDataDirectory, "aetherview.db");
+        builder.Services.AddDbContextFactory<AppDbContext>(options =>
+            options.UseSqlite($"Data Source={databasePath}"));
+        builder.Services.AddSingleton<IAppDatabaseInitializer, AppDatabaseInitializer>();
+        builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+        builder.Services.AddScoped<IImageRepository, ImageRepository>();
         builder.Services.AddSingleton<IBlindAssignmentService, BlindAssignmentService>();
         builder.Services.AddSingleton<IFeedbackRevealService, FeedbackRevealService>();
-        builder.Services.AddSingleton<IRecentProjectService, PreviewRecentProjectService>();
+        builder.Services.AddScoped<IRecentProjectService, RecentProjectService>();
         builder.Services.AddSingleton<IStartNavigationService, ShellStartNavigationService>();
         builder.Services.AddSingleton<
             IWorkflowPreviewNavigationService,

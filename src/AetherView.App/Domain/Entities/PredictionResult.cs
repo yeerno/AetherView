@@ -32,19 +32,19 @@ public sealed class PredictionResult
         CalculatedAt = calculatedAt;
     }
 
-    public Guid Id { get; }
+    public Guid Id { get; private set; }
 
-    public Guid ProjectId { get; }
+    public Guid ProjectId { get; private set; }
 
-    public decimal OutcomeAPoints { get; }
+    public decimal OutcomeAPoints { get; private set; }
 
-    public decimal OutcomeBPoints { get; }
+    public decimal OutcomeBPoints { get; private set; }
 
-    public PredictionDecision Decision { get; }
+    public PredictionDecision Decision { get; private set; }
 
-    public decimal SignalDifference { get; }
+    public decimal SignalDifference { get; private set; }
 
-    public string AlgorithmVersion { get; }
+    public string AlgorithmVersion { get; private set; }
 
-    public DateTimeOffset CalculatedAt { get; }
+    public DateTimeOffset CalculatedAt { get; private set; }
 }

@@ -2,7 +2,7 @@
 
 **Aether View** is a cross-platform application for conducting and documenting **Associative Remote Viewing (ARV)** sessions.
 
-The application is built with **.NET MAUI and .NET 10** and is intended to run on Android, iOS, Windows, and macOS. Its initial implementation focuses on a simple, offline-first workflow for binary predictions, session notes, drawings, self-judging, scheduled feedback, and local statistics.
+The application is built with **.NET MAUI and .NET 11** and is intended to run on Android, iOS, Windows, and macOS. Its initial implementation focuses on a simple, offline-first workflow for binary predictions, session notes, drawings, self-judging, scheduled feedback, and local statistics.
 
 > Aether View is an experimental and training tool. It does not guarantee accurate predictions and is not an automated betting system or financial advisory product.
 
@@ -25,7 +25,7 @@ The core workflow is:
 
 ## Technology
 
-- .NET 10
+- .NET 11
 - .NET MAUI
 - C#
 - XAML
@@ -94,6 +94,12 @@ Contains all production code:
 - feedback reveal;
 - statistics.
 
+Local SQLite data is stored in the platform's application data directory and schema changes
+are applied through EF Core migrations. Project, image, trial, judgement, prediction,
+feedback, and audit records use explicit entity configurations. Timestamps are stored as
+UTC ticks. The blind assignment is persisted in protected database metadata and is not
+included in recent-project summaries or page bindings.
+
 ### AetherView.Tests
 
 Contains unit tests for code that does not require a running MAUI host:
@@ -109,7 +115,12 @@ Contains unit tests for code that does not require a running MAUI host:
 
 ## Internal application structure
 
-The production project uses feature-oriented folders while retaining a simple MVVM architecture.
+The production project uses feature-oriented folders and MVVM as its presentation architecture.
+We apply SOLID principles and established design patterns where they solve concrete problems,
+while keeping the implementation small and easy to follow. Examples include dependency
+injection for composition, repositories for persistence boundaries, explicit domain state
+transitions, and result types for expected domain failures. We avoid adding abstractions that
+do not improve a real boundary or responsibility.
 
 ```text
 AetherView.App/
@@ -131,11 +142,14 @@ AetherView.App/
 │   ├── Randomization/
 │   └── Storage/
 ├── Features/
-│   ├── Dashboard/
+│   ├── Home/
 │   ├── Projects/
 │   ├── Session/
 │   ├── Judging/
+│   ├── Prediction/
 │   ├── Feedback/
+│   ├── History/
+│   ├── Start/
 │   ├── Statistics/
 │   └── Settings/
 └── Resources/
@@ -153,6 +167,33 @@ Features/Feedback/
 ├── FeedbackViewModel.cs
 └── FeedbackNavigationParameters.cs
 ```
+
+### Screen and ViewModel map
+
+Each screen lives in the feature folder responsible for its workflow. The five primary
+destinations are Shell tabs; the remaining pages are supporting or sequential workflow routes.
+Every page is paired with a ViewModel, registered in dependency injection, and navigated to
+through `AppShell`.
+
+| Navigation group | Screen | Page / ViewModel | Responsibility |
+| --- | --- | --- | --- |
+| Primary tab | Home | `Features/Home/HomePage` / `HomeViewModel` | Dashboard and recent project summaries. |
+| Primary tab | Projects | `Features/Projects/ProjectsPage` / `ProjectsViewModel` | Project list and entry to project setup. |
+| Primary tab | Session | `Features/Session/PreparationSessionPage` / `PreparationSessionViewModel` | Session preparation entry point. |
+| Primary tab | Stats | `Features/Statistics/StatisticsPage` / `StatisticsViewModel` | Statistics overview. |
+| Primary tab | Settings | `Features/Settings/SettingsPage` / `SettingsViewModel` | Application preferences. |
+| Supporting route | Start | `Features/Start/StartPage` / `StartViewModel` | Start hub for a new session, history, or dashboard. |
+| Supporting route | History | `Features/History/HistoryPage` / `HistoryViewModel` | Completed-session history. |
+| Project workflow | Project editor | `Features/Projects/ProjectEditorPage` / `ProjectEditorViewModel` | Enter binary project details. |
+| Project workflow | Lock protocol | `Features/Projects/LockProtocolPage` / `LockProtocolViewModel` | Review and lock the protocol without displaying the assignment. |
+| Session workflow | Active session | `Features/Session/SessionPage` / `SessionViewModel` | Record trial notes and session activity. |
+| Session workflow | Judging | `Features/Judging/JudgingPage` / `JudgingViewModel` | Judge trials using neutral image labels. |
+| Session workflow | Prediction | `Features/Prediction/PredictionPage` / `PredictionViewModel` | Review the calculated prediction. |
+| Session workflow | Feedback | `Features/Feedback/FeedbackPage` / `FeedbackViewModel` | Confirm actual outcome and show protected feedback when available. |
+
+The page and ViewModel structure is in place. Several workflows still use preview data or
+placeholder interactions; implementation status is tracked in [PLAN.md](PLAN.md). During
+trials and judging, page bindings must never receive the hidden outcome-to-image mapping.
 
 ## Key domain concepts
 
@@ -345,7 +386,7 @@ Cloud synchronization and remote result APIs are outside the MVP.
 
 Install:
 
-- .NET 10 SDK;
+- .NET 11 SDK;
 - .NET MAUI workload;
 - Android SDK for Android development;
 - Windows App SDK requirements for Windows development;
@@ -386,14 +427,14 @@ dotnet test
 ```powershell
 dotnet build .\src\AetherView.App\AetherView.App.csproj `
   -t:Run `
-  -f net10.0-windows10.0.19041.0
+  -f net11.0-windows10.0.19041.0
 ```
 
 ### Build Android
 
 ```powershell
 dotnet build .\src\AetherView.App\AetherView.App.csproj `
-  -f net10.0-android
+  -f net11.0-android
 ```
 
 To run Android from the CLI, start an emulator or connect a device first, then use the target or tooling available in the installed MAUI workload.
@@ -401,6 +442,10 @@ To run Android from the CLI, start an emulator or connect a device first, then u
 ## Development principles
 
 - Keep the solution limited to two projects.
+- Use MVVM for page presentation and keep business rules in domain types and services.
+- Apply SOLID principles to keep responsibilities focused and dependencies directed through interfaces.
+- Use established design patterns when they make a concrete responsibility or boundary clearer.
+- Prefer simple, testable implementations over speculative abstraction layers.
 - Keep domain rules independent from pages and controls.
 - Prefer interfaces for platform-specific services.
 - Do not introduce a mediator, event bus, or generic repository without a demonstrated need.

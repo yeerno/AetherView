@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:prediction="clr-namespace:AetherView.App.Features.Prediction"
     x:DataType="prediction:PredictionViewModel"
-    Shell.NavBarIsVisible="False"
+    Shell.NavBarIsVisible="True"
     Title="Prediction">
 
     <ContentPage.Background>

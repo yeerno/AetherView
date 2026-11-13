@@ -14,60 +14,82 @@
 
     <RefreshView Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy, Mode=OneWay}">
         <ScrollView>
-            <VerticalStackLayout Padding="22,27,22,35" Spacing="22" MaximumWidthRequest="920" HorizontalOptions="Fill">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <VerticalStackLayout Padding="20,24,20,34" Spacing="20" MaximumWidthRequest="980" HorizontalOptions="Center">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                     <Border Style="{StaticResource AetherIconWell}">
                         <Label Text="✦" FontSize="21" TextColor="#8EA6FF" HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
-                        <Label Text="Aether View" Style="{StaticResource AetherBrand}" />
-                        <Label Text="ARV WORKSPACE" Style="{StaticResource FeatureEyebrowLabel}" />
+                        <Label Text="Aether View" FontFamily="OpenSansRegular" FontSize="27" TextColor="#F7F8FF" />
+                        <Label Text="A R V   W O R K S P A C E" Style="{StaticResource FeatureEyebrowLabel}" />
                     </VerticalStackLayout>
+                    <Border Grid.Column="2" Style="{StaticResource AetherIconWell}" SemanticProperties.Description="Profil użytkownika">
+                        <Label Text="✦" FontSize="19" TextColor="#AFC0FF" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
                 </Grid>
 
-                <FlexLayout Direction="Row" Wrap="Wrap" BindableLayout.ItemsSource="{Binding Metrics}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="home:HomeMetricViewModel">
-                            <Border Margin="0,0,10,10" Padding="15" MinimumWidthRequest="150" FlexLayout.Grow="1" Style="{StaticResource AetherCard}">
-                                <VerticalStackLayout Spacing="5">
-                                    <Label Text="{Binding Value}" FontSize="28" FontAttributes="Bold" TextColor="{Binding Accent}" />
-                                    <Label Text="{Binding Label}" Style="{StaticResource FeatureMutedLabel}" />
-                                </VerticalStackLayout>
-                            </Border>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </FlexLayout>
+                <Border Style="{StaticResource AetherCard}" Padding="12,18">
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="0">
+                        <VerticalStackLayout Spacing="7" HorizontalOptions="Center">
+                            <Border WidthRequest="40" HeightRequest="40" Padding="0" BackgroundColor="#172747" Stroke="#315487" StrokeShape="RoundRectangle 20"><Label Text="✓" TextColor="#75AEFF" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                            <Label Text="{Binding Metrics[0].Label}" FontSize="10" TextColor="#A8B3CC" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Metrics[0].Value}" FontSize="24" TextColor="#F5F7FF" HorizontalTextAlignment="Center" />
+                            <Label Text="Total" Style="{StaticResource FeatureMutedLabel}" FontSize="11" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <BoxView Grid.Column="1" WidthRequest="1" HeightRequest="100" Color="#293653" HorizontalOptions="Start" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="7" HorizontalOptions="Center">
+                            <Border WidthRequest="40" HeightRequest="40" Padding="0" BackgroundColor="#102D3A" Stroke="#246278" StrokeShape="RoundRectangle 20"><Label Text="◎" TextColor="#39D8FF" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                            <Label Text="{Binding Metrics[1].Label}" FontSize="10" TextColor="#A8B3CC" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Metrics[1].Value}" FontSize="24" TextColor="#F5F7FF" HorizontalTextAlignment="Center" />
+                            <Label Text="Overall" Style="{StaticResource FeatureMutedLabel}" FontSize="11" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <BoxView Grid.Column="2" WidthRequest="1" HeightRequest="100" Color="#293653" HorizontalOptions="Start" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="2" Spacing="7" HorizontalOptions="Center">
+                            <Border WidthRequest="40" HeightRequest="40" Padding="0" BackgroundColor="#251E3D" Stroke="#51417D" StrokeShape="RoundRectangle 20"><Label Text="□" TextColor="#B69BFF" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                            <Label Text="{Binding Metrics[2].Label}" FontSize="10" TextColor="#A8B3CC" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Metrics[2].Value}" FontSize="24" TextColor="#F5F7FF" HorizontalTextAlignment="Center" />
+                            <Label Text="Projects" Style="{StaticResource FeatureMutedLabel}" FontSize="11" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <BoxView Grid.Column="3" WidthRequest="1" HeightRequest="100" Color="#293653" HorizontalOptions="Start" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="3" Spacing="7" HorizontalOptions="Center">
+                            <Border WidthRequest="40" HeightRequest="40" Padding="0" BackgroundColor="#172747" Stroke="#315487" StrokeShape="RoundRectangle 20"><Label Text="◌" TextColor="#8EA6FF" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                            <Label Text="{Binding Metrics[3].Label}" FontSize="10" TextColor="#A8B3CC" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Metrics[3].Value}" FontSize="24" TextColor="#F5F7FF" HorizontalTextAlignment="Center" />
+                            <Label Text="Of Trials" Style="{StaticResource FeatureMutedLabel}" FontSize="11" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
 
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="Quick Actions" Style="{StaticResource AetherSectionLabel}" SemanticProperties.HeadingLevel="Level2" />
-                    <Label Grid.Column="1" Text="DUMMY DATA" Style="{StaticResource FeatureEyebrowLabel}" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="See All  ›" TextColor="#A88AFF" VerticalOptions="Center" />
                 </Grid>
                 <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
-                    <Button Text="+  New Project" Command="{Binding CreateProjectCommand}" Style="{StaticResource AetherPrimaryButton}" />
-                    <Button Grid.Column="1" Text="▶  Resume" Command="{Binding ResumeSessionCommand}" Style="{StaticResource AetherOutlineButton}" />
-                    <Button Grid.Column="2" Text="◇  Feedback" Command="{Binding OpenFeedbackCommand}" Style="{StaticResource AetherOutlineButton}" />
+                    <Button Text="＋&#10;New Project&#10;Start a new research project" Command="{Binding CreateProjectCommand}" Style="{StaticResource AetherPrimaryButton}" HeightRequest="118" FontSize="13" HorizontalOptions="Fill" />
+                    <Button Grid.Column="1" Text="▷&#10;Resume Session&#10;Continue your session" Command="{Binding ResumeSessionCommand}" Style="{StaticResource AetherOutlineButton}" HeightRequest="118" FontSize="13" HorizontalOptions="Fill" />
+                    <Button Grid.Column="2" Text="◇&#10;Reveal Feedback&#10;View available results" Command="{Binding OpenFeedbackCommand}" Style="{StaticResource AetherOutlineButton}" HeightRequest="118" FontSize="13" HorizontalOptions="Fill" />
                 </Grid>
 
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="Active Projects" Style="{StaticResource AetherSectionLabel}" SemanticProperties.HeadingLevel="Level2" />
-                    <Label Grid.Column="1" Text="View all  →" TextColor="#8EA6FF" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="View All  ›" TextColor="#A88AFF" VerticalOptions="Center" />
                 </Grid>
 
                 <VerticalStackLayout Spacing="11" BindableLayout.ItemsSource="{Binding RecentSessions}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="home:RecentSessionItemViewModel">
                             <Border Style="{StaticResource AetherCard}">
-                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="13">
-                                    <Border Style="{StaticResource AetherIconWell}">
-                                        <Label Text="◈" TextColor="#7892FF" FontSize="19" HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <Border Style="{StaticResource AetherIconWell}" WidthRequest="42" HeightRequest="42">
+                                        <Label Text="◉" TextColor="#7892FF" FontSize="19" HorizontalOptions="Center" VerticalOptions="Center" />
                                     </Border>
-                                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
                                         <Label Text="{Binding Name}" Style="{StaticResource FeatureCardTitle}" />
-                                        <Label Text="{Binding EventTime}" Style="{StaticResource FeatureMutedLabel}" />
                                         <Label Text="{Binding Question}" Style="{StaticResource FeatureMutedLabel}" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding EventTime}" Style="{StaticResource FeatureMutedLabel}" FontSize="11" />
                                     </VerticalStackLayout>
-                                    <Border Grid.Column="2" Style="{StaticResource AetherChip}" VerticalOptions="Start">
-                                        <Label Text="{Binding Status}" TextColor="#AFC0FF" FontSize="11" FontAttributes="Bold" />
+                                    <Border Grid.Column="2" Style="{StaticResource AetherChip}" VerticalOptions="Center" Padding="9,6">
+                                        <Label Text="{Binding Status}" TextColor="#AFC0FF" FontSize="10" FontAttributes="Bold" />
                                     </Border>
                                 </Grid>
                             </Border>
@@ -81,7 +103,7 @@
 
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="Recent Results" Style="{StaticResource AetherSectionLabel}" SemanticProperties.HeadingLevel="Level2" />
-                    <Label Grid.Column="1" Text="67% overall" TextColor="#52D7A7" FontAttributes="Bold" />
+                    <Label Grid.Column="1" Text="View All  ›" TextColor="#A88AFF" VerticalOptions="Center" />
                 </Grid>
                 <Border Style="{StaticResource AetherCard}">
                     <VerticalStackLayout Spacing="16">

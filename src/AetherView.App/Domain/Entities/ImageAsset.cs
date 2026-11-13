@@ -23,13 +23,13 @@ public sealed class ImageAsset
         CreatedAt = createdAt;
     }
 
-    public Guid Id { get; }
+    public Guid Id { get; private set; }
 
-    public string StorageKey { get; }
+    public string StorageKey { get; private set; }
 
-    public ImageTemperature Temperature { get; }
+    public ImageTemperature Temperature { get; private set; }
 
-    public DateTimeOffset CreatedAt { get; }
+    public DateTimeOffset CreatedAt { get; private set; }
 
     private static string ValidateStorageKey(string storageKey)
     {

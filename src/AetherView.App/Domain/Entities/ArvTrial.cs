@@ -21,11 +21,11 @@ public sealed class ArvTrial
         Status = TrialStatus.NotStarted;
     }
 
-    public Guid Id { get; }
+    public Guid Id { get; private set; }
 
-    public Guid ProjectId { get; }
+    public Guid ProjectId { get; private set; }
 
-    public int SequenceNumber { get; }
+    public int SequenceNumber { get; private set; }
 
     public TrialStatus Status { get; private set; }
 

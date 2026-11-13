@@ -31,17 +31,17 @@ public sealed class FeedbackResult
         WasPredictionCorrect = wasPredictionCorrect;
     }
 
-    public Guid Id { get; }
+    public Guid Id { get; private set; }
 
-    public Guid ProjectId { get; }
+    public Guid ProjectId { get; private set; }
 
-    public ActualOutcome ActualOutcome { get; }
+    public ActualOutcome ActualOutcome { get; private set; }
 
-    public Guid RevealedImageId { get; }
+    public Guid RevealedImageId { get; private set; }
 
-    public DateTimeOffset AvailableAt { get; }
+    public DateTimeOffset AvailableAt { get; private set; }
 
-    public DateTimeOffset RevealedAt { get; }
+    public DateTimeOffset RevealedAt { get; private set; }
 
-    public bool? WasPredictionCorrect { get; }
+    public bool? WasPredictionCorrect { get; private set; }
 }

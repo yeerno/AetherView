@@ -22,7 +22,7 @@ Treat any premature disclosure as a critical defect.
 
 Use:
 
-- .NET 10;
+- .NET 11;
 - .NET MAUI;
 - C#;
 - XAML;
@@ -43,7 +43,21 @@ Do not create additional projects unless the user explicitly changes this constr
 
 ## Architecture rules
 
-Use a pragmatic MVVM architecture.
+Use MVVM as the application's presentation architecture, apply SOLID principles, and use
+established design patterns where they address a concrete need. Keep the implementation
+pragmatic: favor clear boundaries and simple code over adding abstractions for their own sake.
+
+Examples already used by the application include dependency injection for composition,
+repositories for persistence boundaries, explicit domain state transitions, and result types
+for expected domain failures. Keep patterns consistent with the two-project solution limit.
+
+Apply SOLID in practical ways:
+
+- keep each page, ViewModel, service, and entity focused on its responsibility;
+- depend on interfaces at service and platform boundaries;
+- make implementations substitutable behind their interfaces;
+- keep interfaces focused on the operations their consumers need;
+- keep higher-level workflow code independent of persistence and platform details.
 
 Production code stays in `AetherView.App` and is separated by folders and namespaces:
 
@@ -344,7 +358,7 @@ Prefer central package management through `Directory.Packages.props`.
 Before adding a package:
 
 1. Check whether .NET MAUI or the existing toolkit already provides the feature.
-2. Verify that the package supports .NET 10 and target platforms.
+2. Verify that the package supports .NET 11 and target platforms.
 3. Avoid abandoned packages.
 4. Add only the minimum required package.
 5. Document why it is needed.
@@ -366,14 +380,14 @@ Build Windows:
 
 ```powershell
 dotnet build .\src\AetherView.App\AetherView.App.csproj `
-  -f net10.0-windows10.0.19041.0
+  -f net11.0-windows10.0.19041.0
 ```
 
 Build Android:
 
 ```powershell
 dotnet build .\src\AetherView.App\AetherView.App.csproj `
-  -f net10.0-android
+  -f net11.0-android
 ```
 
 ## Change procedure

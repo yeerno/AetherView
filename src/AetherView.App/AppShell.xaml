@@ -5,6 +5,13 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     FlyoutBehavior="Disabled"
     Shell.NavBarIsVisible="False"
+    Shell.BackgroundColor="#0B1022"
+    Shell.TitleColor="#F5F7FF"
+    Shell.ForegroundColor="#AFC0FF"
+    Shell.TabBarBackgroundColor="#0B1022"
+    Shell.TabBarForegroundColor="#AFC0FF"
+    Shell.TabBarTitleColor="#AFC0FF"
+    Shell.TabBarUnselectedColor="#7F8AA5"
     Title="Aether View">
 
     <TabBar Route="Main">

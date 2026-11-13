@@ -5,17 +5,21 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:start="clr-namespace:AetherView.App.Features.Start"
     x:DataType="start:StartViewModel"
-    Shell.NavBarIsVisible="False"
+    Shell.NavBarIsVisible="True"
     Title="Start">
+
+    <ContentPage.Background>
+        <StaticResource Key="AetherPageBackground" />
+    </ContentPage.Background>
 
     <ScrollView>
         <VerticalStackLayout
-            Padding="24,34"
-            Spacing="24"
+            Padding="24,30,24,38"
+            Spacing="22"
             MaximumWidthRequest="820"
             HorizontalOptions="Fill">
             <VerticalStackLayout Spacing="7">
-                <Label Text="AETHER VIEW" Style="{StaticResource FeatureEyebrowLabel}" />
+                <Label Text="AETHER VIEW  ·  ARV WORKSPACE" Style="{StaticResource FeatureEyebrowLabel}" />
                 <Label
                     Text="Rozpocznij świadomą sesję ARV"
                     Style="{StaticResource FeaturePageTitle}"
@@ -27,8 +31,8 @@
 
             <Border
                 Padding="24"
-                BackgroundColor="{AppThemeBinding Light=#E5F2EF, Dark=#15363B}"
-                Stroke="{AppThemeBinding Light=#C4DDD8, Dark=#2A555B}"
+                BackgroundColor="{AppThemeBinding Light=#E8EDFF, Dark=#17264A}"
+                Stroke="{AppThemeBinding Light=#CDD7FF, Dark=#354B80}"
                 StrokeThickness="1">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="24" />
@@ -37,7 +41,7 @@
                     <Border
                         Padding="10,5"
                         HorizontalOptions="Start"
-                        BackgroundColor="{AppThemeBinding Light=#D4EAE5, Dark=#285158}"
+                        BackgroundColor="{AppThemeBinding Light=#D8E0FF, Dark=#263A68}"
                         StrokeThickness="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="11" />
@@ -51,15 +55,16 @@
                             Text="Utwórz nową sesję"
                             FontAttributes="Bold"
                             FontSize="26"
-                            TextColor="{AppThemeBinding Light=#123438, Dark=#F2FAF9}"
+                            TextColor="{AppThemeBinding Light=#1B2854, Dark=#F2F5FF}"
                             SemanticProperties.HeadingLevel="Level2" />
                         <Label
                             Text="Zdefiniuj pytanie, Outcome A i Outcome B oraz czas feedbacku."
                             Style="{StaticResource FeaturePageSubtitle}" />
                     </VerticalStackLayout>
                     <Button
-                        Text="Rozpocznij nową sesję"
+                        Text="＋  Rozpocznij nową sesję"
                         Command="{Binding CreateSessionCommand}"
+                        Style="{StaticResource AetherPrimaryButton}"
                         SemanticProperties.Hint="Przechodzi do formularza nowego projektu" />
                 </VerticalStackLayout>
             </Border>

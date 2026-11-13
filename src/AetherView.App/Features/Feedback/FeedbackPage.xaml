@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:feedback="clr-namespace:AetherView.App.Features.Feedback"
     x:DataType="feedback:FeedbackViewModel"
-    Shell.NavBarIsVisible="False"
+    Shell.NavBarIsVisible="True"
     Title="Feedback">
 
     <ContentPage.Background><StaticResource Key="AetherPageBackground" /></ContentPage.Background>

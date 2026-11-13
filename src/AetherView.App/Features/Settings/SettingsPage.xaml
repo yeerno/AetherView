@@ -7,30 +7,25 @@
     x:DataType="settings:SettingsViewModel"
     Title="Ustawienia">
 
+    <ContentPage.Background>
+        <StaticResource Key="AetherPageBackground" />
+    </ContentPage.Background>
+
     <ScrollView>
         <VerticalStackLayout
             Padding="24"
             Spacing="18"
             MaximumWidthRequest="760"
             HorizontalOptions="Fill">
-            <Border Style="{StaticResource PreviewBadge}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="10" />
-                </Border.StrokeShape>
-                <Label Style="{StaticResource PreviewBadgeLabel}" />
-            </Border>
             <Label
                 Text="Ustawienia"
-                Style="{StaticResource FeaturePageTitle}"
+                Style="{StaticResource AetherPageHeader}"
                 SemanticProperties.HeadingLevel="Level1" />
             <Label
                 Text="Dostosuj zachowanie aplikacji i sposób prowadzenia sesji."
                 Style="{StaticResource FeaturePageSubtitle}" />
 
-            <Border Style="{StaticResource FeatureCard}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18" />
-                </Border.StrokeShape>
+            <Border Style="{StaticResource AetherCard}">
                 <VerticalStackLayout Spacing="16">
                     <Label
                         Text="Wygląd"
@@ -53,10 +48,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Border Style="{StaticResource FeatureCard}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18" />
-                </Border.StrokeShape>
+            <Border Style="{StaticResource AetherCard}">
                 <VerticalStackLayout Spacing="18">
                     <Label
                         Text="Sesje i feedback"
@@ -105,10 +97,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Border Style="{StaticResource FeatureSoftCard}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18" />
-                </Border.StrokeShape>
+            <Border Style="{StaticResource AetherCard}">
                 <VerticalStackLayout Spacing="10">
                     <Label
                         Text="Wersje protokołu"

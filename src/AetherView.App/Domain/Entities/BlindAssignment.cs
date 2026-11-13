@@ -29,21 +29,21 @@ public sealed class BlindAssignment
         CreatedAt = createdAt;
     }
 
-    public Guid Id { get; }
+    public Guid Id { get; private set; }
 
-    public Guid ProjectId { get; }
+    public Guid ProjectId { get; private set; }
 
-    public DateTimeOffset CreatedAt { get; }
+    public DateTimeOffset CreatedAt { get; private set; }
 
     public bool IsLocked => true;
 
-    internal Guid WarmImageId { get; }
+    internal Guid WarmImageId { get; private set; }
 
-    internal Guid ColdImageId { get; }
+    internal Guid ColdImageId { get; private set; }
 
-    internal Guid OutcomeAImageId { get; }
+    internal Guid OutcomeAImageId { get; private set; }
 
-    internal Guid OutcomeBImageId { get; }
+    internal Guid OutcomeBImageId { get; private set; }
 
     internal bool IsValidFor(Guid projectId)
     {

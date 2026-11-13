@@ -40,17 +40,27 @@
     </Style>
 
     <Style x:Key="FeatureCard" TargetType="Border">
-        <Setter Property="Padding" Value="18" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FFFFFF, Dark=#10172A}" />
-        <Setter Property="Stroke" Value="{AppThemeBinding Light=#DCE2F2, Dark=#293653}" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FFFFFF, Dark=#111A2D}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=#E4E9F4, Dark=#263653}" />
         <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="20" />
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style x:Key="FeatureSoftCard" TargetType="Border">
         <Setter Property="Padding" Value="18" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#F2F5FC, Dark=#151E35}" />
-        <Setter Property="Stroke" Value="{AppThemeBinding Light=#D7DFF1, Dark=#334365}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#F6F8FC, Dark=#17223A}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=#E3E9F3, Dark=#304263}" />
         <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="18" />
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style x:Key="PreviewBadge" TargetType="Border">
@@ -108,8 +118,8 @@
 
     <Style x:Key="AetherCard" TargetType="Border" BasedOn="{StaticResource FeatureCard}">
         <Setter Property="Padding" Value="18" />
-        <Setter Property="BackgroundColor" Value="#10172A" />
-        <Setter Property="Stroke" Value="#293653" />
+        <Setter Property="BackgroundColor" Value="#111A2D" />
+        <Setter Property="Stroke" Value="#263653" />
         <Setter Property="StrokeShape">
             <Setter.Value>
                 <RoundRectangle CornerRadius="20" />

@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:projects="clr-namespace:AetherView.App.Features.Projects"
     x:DataType="projects:LockProtocolViewModel"
-    Shell.NavBarIsVisible="False"
+    Shell.NavBarIsVisible="True"
     Title="Lock Protocol">
 
     <ContentPage.Background>
@@ -14,11 +14,8 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="22,28,22,36" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Fill">
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
-                <Border Style="{StaticResource AetherIconWell}">
-                    <Label Text="‹" FontSize="28" HorizontalOptions="Center" VerticalOptions="Center" />
-                </Border>
-                <VerticalStackLayout Grid.Column="1" Spacing="2">
+            <Grid ColumnDefinitions="*">
+                <VerticalStackLayout Spacing="2">
                     <Label Text="Lock Protocol" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
                     <Label Text="Review everything before the blind assignment is created" Style="{StaticResource FeatureMutedLabel}" />
                 </VerticalStackLayout>

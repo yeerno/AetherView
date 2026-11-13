@@ -5,7 +5,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:history="clr-namespace:AetherView.App.Features.History"
     x:DataType="history:HistoryViewModel"
+    Shell.NavBarIsVisible="True"
     Title="Historia">
+
+    <ContentPage.Background>
+        <StaticResource Key="AetherPageBackground" />
+    </ContentPage.Background>
 
     <CollectionView
         ItemsSource="{Binding Sessions}"
@@ -16,15 +21,9 @@
                 Spacing="14"
                 MaximumWidthRequest="920"
                 HorizontalOptions="Fill">
-                <Border Style="{StaticResource PreviewBadge}">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
-                    <Label Style="{StaticResource PreviewBadgeLabel}" />
-                </Border>
                 <Label
                     Text="Historia sesji"
-                    Style="{StaticResource FeaturePageTitle}"
+                    Style="{StaticResource AetherPageHeader}"
                     SemanticProperties.HeadingLevel="Level1" />
                 <Label
                     Text="Zakończone projekty, faktyczne wyniki i zapisane decyzje predykcyjne."
@@ -38,7 +37,7 @@
                     Margin="24,0,24,12"
                     MaximumWidthRequest="872"
                     HorizontalOptions="Fill"
-                    Style="{StaticResource FeatureCard}">
+                    Style="{StaticResource AetherCard}">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18" />
                     </Border.StrokeShape>

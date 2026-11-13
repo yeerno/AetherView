@@ -14,5 +14,9 @@ public enum DomainError
     FeedbackNotAvailable,
     ActualOutcomeRequired,
     FeedbackAlreadyRevealed,
-    InvalidAssignment
+    InvalidAssignment,
+    NonMonotonicTimestamp,
+    InvalidTransition,
+    CancellationNotAllowed,
+    InvalidationNotAllowed
 }

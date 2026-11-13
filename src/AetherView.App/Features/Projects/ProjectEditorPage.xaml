@@ -5,16 +5,15 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:projects="clr-namespace:AetherView.App.Features.Projects"
     x:DataType="projects:ProjectEditorViewModel"
-    Shell.NavBarIsVisible="False"
+    Shell.NavBarIsVisible="True"
     Title="New Project">
 
     <ContentPage.Background><StaticResource Key="AetherPageBackground" /></ContentPage.Background>
 
     <ScrollView>
         <VerticalStackLayout Padding="22,27,22,38" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Fill">
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="13">
-                <Border Style="{StaticResource AetherIconWell}"><Label Text="‹" FontSize="28" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
-                <VerticalStackLayout Grid.Column="1" Spacing="1">
+            <Grid ColumnDefinitions="*">
+                <VerticalStackLayout Spacing="1">
                     <Label Text="New Project" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
                     <Label Text="Define a binary event for an ARV protocol" Style="{StaticResource FeatureMutedLabel}" />
                 </VerticalStackLayout>

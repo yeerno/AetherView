@@ -7,6 +7,16 @@ public sealed class ArvProject
 {
     private BlindAssignment? blindAssignment;
 
+    private ArvProject()
+    {
+        Name = string.Empty;
+        Question = string.Empty;
+        OutcomeAName = string.Empty;
+        OutcomeBName = string.Empty;
+        ProtocolVersion = string.Empty;
+        ScoringAlgorithmVersion = string.Empty;
+    }
+
     public ArvProject(
         Guid id,
         string name,
@@ -60,37 +70,42 @@ public sealed class ArvProject
         CreatedAt = createdAt;
         UpdatedAt = createdAt;
         Status = ArvProjectStatus.Draft;
+        auditEvents.Add(new AuditEvent(Guid.NewGuid(), Id, AuditEventType.ProjectCreated, createdAt));
     }
 
-    public Guid Id { get; }
+    public Guid Id { get; private set; }
 
-    public string Name { get; }
+    public string Name { get; private set; }
 
-    public string Question { get; }
+    public string Question { get; private set; }
 
-    public string OutcomeAName { get; }
+    public string OutcomeAName { get; private set; }
 
-    public string OutcomeBName { get; }
+    public string OutcomeBName { get; private set; }
 
-    public DateTimeOffset EventStartsAt { get; }
+    public DateTimeOffset EventStartsAt { get; private set; }
 
-    public DateTimeOffset FeedbackAvailableAt { get; }
+    public DateTimeOffset FeedbackAvailableAt { get; private set; }
 
-    public int PlannedTrialCount { get; }
+    public int PlannedTrialCount { get; private set; }
 
     public ArvProjectStatus Status { get; private set; }
 
-    public string ProtocolVersion { get; }
+    public string ProtocolVersion { get; private set; }
 
-    public string ScoringAlgorithmVersion { get; }
+    public string ScoringAlgorithmVersion { get; private set; }
 
-    public DateTimeOffset CreatedAt { get; }
+    public DateTimeOffset CreatedAt { get; private set; }
 
     public DateTimeOffset UpdatedAt { get; private set; }
 
     public PredictionResult? PredictionResult { get; private set; }
 
     public FeedbackResult? FeedbackResult { get; private set; }
+
+    public IReadOnlyList<AuditEvent> AuditEvents => auditEvents.AsReadOnly();
+
+    private readonly List<AuditEvent> auditEvents = [];
 
     public bool HasLockedAssignment => blindAssignment is { IsLocked: true };
 
@@ -120,12 +135,18 @@ public sealed class ArvProject
             return DomainResult.Failure(DomainError.InvalidAssignment);
         }
 
-        blindAssignment = assignment;
-
-        return Transition(
+        DomainResult result = Transition(
             ArvProjectStatus.Draft,
             ArvProjectStatus.ProtocolLocked,
-            changedAt);
+            changedAt,
+            AuditEventType.ProtocolLocked);
+
+        if (result.IsSuccess)
+        {
+            blindAssignment = assignment;
+        }
+
+        return result;
     }
 
     public DomainResult StartTrials(DateTimeOffset changedAt)
@@ -133,7 +154,8 @@ public sealed class ArvProject
         return Transition(
             ArvProjectStatus.ProtocolLocked,
             ArvProjectStatus.TrialsInProgress,
-            changedAt);
+            changedAt,
+            AuditEventType.TrialsStarted);
     }
 
     public DomainResult CompleteTrials(DateTimeOffset changedAt)
@@ -141,7 +163,8 @@ public sealed class ArvProject
         return Transition(
             ArvProjectStatus.TrialsInProgress,
             ArvProjectStatus.TrialsCompleted,
-            changedAt);
+            changedAt,
+            AuditEventType.TrialsCompleted);
     }
 
     public DomainResult StartJudging(DateTimeOffset changedAt)
@@ -149,7 +172,8 @@ public sealed class ArvProject
         return Transition(
             ArvProjectStatus.TrialsCompleted,
             ArvProjectStatus.JudgingInProgress,
-            changedAt);
+            changedAt,
+            AuditEventType.JudgingStarted);
     }
 
     public DomainResult RecordPrediction(
@@ -172,12 +196,18 @@ public sealed class ArvProject
             return DomainResult.Failure(DomainError.InvalidPrediction);
         }
 
-        PredictionResult = predictionResult;
-
-        return Transition(
+        DomainResult transitionResult = Transition(
             ArvProjectStatus.JudgingInProgress,
             ArvProjectStatus.PredictionCalculated,
-            changedAt);
+            changedAt,
+            AuditEventType.PredictionCalculated);
+
+        if (transitionResult.IsSuccess)
+        {
+            PredictionResult = predictionResult;
+        }
+
+        return transitionResult;
     }
 
     public DomainResult MarkAwaitingEvent(DateTimeOffset changedAt)
@@ -185,7 +215,8 @@ public sealed class ArvProject
         return Transition(
             ArvProjectStatus.PredictionCalculated,
             ArvProjectStatus.AwaitingEvent,
-            changedAt);
+            changedAt,
+            AuditEventType.AwaitingEvent);
     }
 
     public DomainResult MarkAwaitingFeedback(DateTimeOffset changedAt)
@@ -193,7 +224,8 @@ public sealed class ArvProject
         return Transition(
             ArvProjectStatus.AwaitingEvent,
             ArvProjectStatus.AwaitingFeedback,
-            changedAt);
+            changedAt,
+            AuditEventType.AwaitingFeedback);
     }
 
     public DomainResult Complete(DateTimeOffset changedAt)
@@ -201,7 +233,32 @@ public sealed class ArvProject
         return Transition(
             ArvProjectStatus.FeedbackRevealed,
             ArvProjectStatus.Completed,
-            changedAt);
+            changedAt,
+            AuditEventType.ProjectCompleted);
+    }
+
+    public DomainResult Cancel(DateTimeOffset changedAt)
+    {
+        if (Status is not (ArvProjectStatus.Draft or ArvProjectStatus.AwaitingEvent))
+        {
+            return DomainResult.Failure(DomainError.CancellationNotAllowed);
+        }
+
+        return Transition(Status, ArvProjectStatus.Cancelled, changedAt, AuditEventType.ProjectCancelled);
+    }
+
+    public DomainResult Invalidate(DateTimeOffset changedAt)
+    {
+        if (Status is not (ArvProjectStatus.ProtocolLocked
+            or ArvProjectStatus.TrialsInProgress
+            or ArvProjectStatus.TrialsCompleted
+            or ArvProjectStatus.JudgingInProgress
+            or ArvProjectStatus.AwaitingEvent))
+        {
+            return DomainResult.Failure(DomainError.InvalidationNotAllowed);
+        }
+
+        return Transition(Status, ArvProjectStatus.Invalidated, changedAt, AuditEventType.ProjectInvalidated);
     }
 
     internal DomainResult RecordFeedback(
@@ -223,7 +280,8 @@ public sealed class ArvProject
         DomainResult transitionResult = Transition(
             ArvProjectStatus.AwaitingFeedback,
             ArvProjectStatus.FeedbackRevealed,
-            changedAt);
+            changedAt,
+            AuditEventType.FeedbackRevealed);
 
         if (!transitionResult.IsSuccess)
         {
@@ -238,15 +296,22 @@ public sealed class ArvProject
     private DomainResult Transition(
         ArvProjectStatus expectedStatus,
         ArvProjectStatus newStatus,
-        DateTimeOffset changedAt)
+        DateTimeOffset changedAt,
+        AuditEventType auditEventType)
     {
         if (Status != expectedStatus)
         {
             return DomainResult.Failure(DomainError.InvalidProjectStatus);
         }
 
+        if (changedAt < UpdatedAt)
+        {
+            return DomainResult.Failure(DomainError.NonMonotonicTimestamp);
+        }
+
         Status = newStatus;
         UpdatedAt = changedAt;
+        auditEvents.Add(new AuditEvent(Guid.NewGuid(), Id, auditEventType, changedAt));
 
         return DomainResult.Success();
     }

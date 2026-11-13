@@ -2,7 +2,7 @@
 
 ## 1. Objective
 
-Build a stable offline-first MVP of Aether View using .NET MAUI and .NET 10.
+Build a stable offline-first MVP of Aether View using .NET MAUI and .NET 11.
 
 The MVP must support the complete basic ARV workflow:
 
@@ -71,7 +71,13 @@ AetherView.Tests
 
 ### Architecture style
 
-Use a pragmatic MVVM architecture inside the MAUI project.
+Use MVVM as the presentation architecture inside the MAUI project. Apply SOLID principles
+and established design patterns where they solve concrete problems, without adding speculative
+abstraction layers.
+
+Current examples include dependency injection for application composition, repositories for
+SQLite access, explicit domain state transitions, and result types for expected domain failures.
+Keep responsibilities focused and dependencies directed through small interfaces.
 
 ```text
 UI -> ViewModel -> Service/Repository -> SQLite
@@ -284,33 +290,39 @@ binding, accessibility, and protocol-blindness rules.
 
 ### Current implementation status
 
-Last updated: 2026-07-26.
+Last updated: 2026-11-13.
 
 | Stage | Status | Summary |
 | --- | --- | --- |
-| Stage 0 — Repository bootstrap | In progress | The solution, MAUI project, xUnit project, SDK pinning, documentation, restore, build, test, and Windows CLI launch flow exist. Central package management is still missing, the UI has not been manually verified on a user desktop, and Android clean builds report two SQLite native-library warnings. |
+| Stage 0 — Repository bootstrap | In progress | The solution, MAUI project, xUnit project, SDK pinning, central package management, documentation, restore, build, test, and Windows CLI launch flow exist. Manual UI review remains; Android builds report two duplicate SQLite native-library warnings. |
 | Stage 1 — Application shell and navigation | In progress | All ten canonical layouts from `Docs/Layout` have Page/ViewModel mappings, shared Aether styling, DI registration, and a connected preview route. Manual device-size review and real workflow behavior remain. |
-| Stage 2 — Domain model and protocol rules | In progress | The initial domain foundation, secure blind assignment, the main happy-path transitions, clock abstraction, feedback reveal rule, and 19 domain tests are implemented. The remaining Stage 2 work is listed below. |
-| Stages 3–10 | Not started | Persistence, project UI, image library, trials, judging, notifications, statistics, audio, and polish remain outside the current implementation. |
+| Stage 2 — Domain model and protocol rules | In progress | The domain foundation now includes audited lifecycle transitions, explicit cancellation/invalidation rules, and monotonic transition timestamps. Scoring policy, remaining validation, and several domain tests are still pending. |
+| Stage 3 — SQLite persistence | In progress | EF Core configurations, initial migration, migration initialization, project/image repositories, atomic protocol locking, and an SQLite integration test are implemented. Project editing and workflow data writes remain. |
+| Stages 4–10 | Not started | Project creation UI, image import, trials, judging, notifications, statistics, audio, and polish remain outside the current implementation. |
 
 ### Current project résumé
 
 Completed now:
 
-- the initial protocol-safe domain foundation and its unit tests;
+- the initial protocol-safe domain foundation, audited lifecycle transitions, and unit tests;
+- central package management for the existing package set;
+- the first EF Core SQLite migration and entity mappings;
+- migration initialization, project and image repositories, recent-project database query,
+  and atomic protocol locking;
 - a five-tab application shell matching the reference navigation;
 - all ten screens from `Docs/Layout`, including the three previously missing screens;
 - a complete dummy-data preview route from project creation through feedback;
 - shared dark Aether visual resources and compiled XAML bindings;
-- successful Windows build with zero warnings, successful Android build with the two
-  previously known SQLite packaging warnings, and 23 passing tests.
+- successful .NET 11 builds across the configured targets and 34 passing tests; Windows
+  reports CsWinRT collection warnings and Android reports two duplicate SQLite library
+  packaging warnings.
 
 Still to do:
 
 - manually compare every screen with its reference at phone and tablet sizes;
 - replace dummy data and preview commands with persisted project operations;
-- complete the domain state machine, scoring rules, protocol configuration, and audit;
-- add EF Core/SQLite migrations and repositories;
+- complete scoring rules, protocol configuration, remaining domain validation and tests;
+- complete persistence integration tests and connect project creation and workflow writes;
 - implement the real image library, trials, canvas, judging, feedback, notifications,
   statistics, and settings behavior in the delivery-stage order below.
 
@@ -439,19 +451,27 @@ Implemented foundation:
 - resolution of the image assigned to the confirmed actual outcome;
 - recording of reveal time and hit/miss or `NoPrediction` semantics;
 - dependency injection registration for the clock, assignment, and feedback services;
-- a platform-neutral `net10.0` target used by domain tests without starting the MAUI host.
+- a platform-neutral `net11.0` target used by domain tests without starting the MAUI host.
 
 Remaining Stage 2 work:
 
 - complete and test every allowed and forbidden project status transition;
-- add the exceptional `Cancelled` and `Invalidated` transition rules;
-- decide and implement whether any transition timestamps must be monotonic;
-- add the remaining domain models needed by this stage, including protocol configuration and audit events;
+- define the policy for transitions from `AwaitingFeedback` when an event is cancelled or invalidated;
+- add the remaining domain models needed by this stage, including protocol configuration;
 - complete protocol validation across project, trial, judging, prediction, and feedback state;
 - finalize and implement the scoring formula, tie handling, signal threshold, and `InvalidSession` behavior;
 - prevent silent recalculation with a different scoring algorithm version;
 - add deterministic coverage that guards against a hard-coded assignment branch without claiming statistical proof of randomness;
 - add the remaining time-zone and daylight-saving boundary tests where applicable.
+
+Implemented in the current domain pass:
+
+- project cancellation from `Draft` and `AwaitingEvent`;
+- project invalidation from `ProtocolLocked`, `TrialsInProgress`, `TrialsCompleted`,
+  `JudgingInProgress`, and `AwaitingEvent`;
+- monotonic project lifecycle timestamps; rejected transitions leave status, timestamp,
+  and audit history unchanged;
+- append-only lifecycle audit records that contain no blind assignment details.
 
 Required tests:
 
@@ -470,6 +490,29 @@ Exit criteria:
 - no domain rule depends on a MAUI control.
 
 ## Stage 3 — SQLite persistence
+
+Implemented foundation:
+
+- central package versions in `Directory.Packages.props`;
+- `AppDbContext` and explicit configurations for projects, assignments, images, trials,
+  judgements, predictions, feedback, and audit events;
+- UTC-tick persistence for `DateTimeOffset` values;
+- indexed project status and feedback availability, plus explicit restrictive/cascade
+  delete rules;
+- initial migration and migration-based initialization (no destructive schema recreation);
+- project and image repositories, including a transaction that stores the blind assignment
+  and protocol lock together;
+- recent project list sourced from SQLite instead of preview data;
+- SQLite integration coverage for migration, project reload, assignment persistence, and
+  protocol-lock audit persistence, rollback on broken image references, and repeated
+  migration initialization.
+
+Remaining work:
+
+- extend persistence tests to cover reloads and relationship constraints for trials,
+  judgements, predictions, and feedback;
+- connect project creation, trial, judgement, and feedback operations to repository writes;
+- verify backup and restore behavior before shipping real user data.
 
 Deliverables:
 
@@ -736,7 +779,7 @@ Notification tests should include:
 - [x] Create solution.
 - [x] Add MAUI project.
 - [x] Add xUnit test project.
-- [ ] Configure central package management.
+- [x] Configure central package management.
 - [x] Configure MVVM Toolkit.
 - [x] Configure MAUI Community Toolkit.
 - [x] Add the Home start page with an overview limited to five recent sessions.
@@ -745,9 +788,11 @@ Notification tests should include:
 - [x] Add Lock Protocol, Preparation Session, and Prediction Page/ViewModel pairs.
 - [x] Add Shell navigation for reviewing all preview layouts.
 - [x] Add the Start hub with New session, History, and Dashboard navigation.
-- [ ] Configure EF Core SQLite beyond the current package references.
+- [x] Configure EF Core SQLite beyond package references; the initial context, migration,
+  repositories, and transactional protocol lock are implemented, with workflow integration
+  still pending.
 - [x] Add the initial domain model foundation.
-- [ ] Complete the remaining domain model and protocol state machine.
+- [ ] Complete the remaining domain model and protocol state machine; lifecycle cancellation, invalidation, monotonic timestamps, and audit records are implemented, while scoring policy and full transition coverage remain.
 - [ ] Add warm/cold image library selection; assignment of an already selected valid pair is complete.
 - [x] Add secure blind assignment.
 - [x] Add the clock abstraction and feedback reveal domain rule.
@@ -760,7 +805,7 @@ Notification tests should include:
 - [ ] Add manual winner entry.
 - [ ] Add winner-image reveal UI and persistence; winner-image resolution in the domain is complete.
 - [ ] Add basic statistics.
-- [ ] Complete tests for all critical rules; 23 tests currently pass, including 19 domain tests and 4 presentation/navigation ViewModel tests.
+- [ ] Complete tests for all critical rules; 34 tests currently pass, including the full lifecycle path, exceptional transitions, timestamp monotonicity, SQLite migration/reload, atomic protocol-lock rollback, and audit coverage.
 
 ### Should have
 

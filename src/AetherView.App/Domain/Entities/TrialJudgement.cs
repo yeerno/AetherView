@@ -27,15 +27,15 @@ public sealed class TrialJudgement
         Notes = notes?.Trim();
     }
 
-    public Guid Id { get; }
+    public Guid Id { get; private set; }
 
-    public Guid TrialId { get; }
+    public Guid TrialId { get; private set; }
 
-    public Guid SelectedImageId { get; }
+    public Guid SelectedImageId { get; private set; }
 
-    public decimal Confidence { get; }
+    public decimal Confidence { get; private set; }
 
-    public DateTimeOffset JudgedAt { get; }
+    public DateTimeOffset JudgedAt { get; private set; }
 
-    public string? Notes { get; }
+    public string? Notes { get; private set; }
 }
