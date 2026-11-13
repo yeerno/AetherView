@@ -5,132 +5,107 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:projects="clr-namespace:AetherView.App.Features.Projects"
     x:DataType="projects:ProjectEditorViewModel"
-    Title="Edytor projektu">
+    Shell.NavBarIsVisible="False"
+    Title="New Project">
+
+    <ContentPage.Background><StaticResource Key="AetherPageBackground" /></ContentPage.Background>
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="24"
-            Spacing="18"
-            MaximumWidthRequest="760"
-            HorizontalOptions="Fill">
-            <Border Style="{StaticResource PreviewBadge}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="10" />
-                </Border.StrokeShape>
-                <Label Style="{StaticResource PreviewBadgeLabel}" />
-            </Border>
-            <Label
-                Text="Nowy projekt"
-                Style="{StaticResource FeaturePageTitle}"
-                SemanticProperties.HeadingLevel="Level1" />
-            <Label
-                Text="Zdefiniuj pytanie, dwa rozłączne wyniki i harmonogram feedbacku."
-                Style="{StaticResource FeaturePageSubtitle}" />
-
-            <Border Style="{StaticResource FeatureCard}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18" />
-                </Border.StrokeShape>
-                <VerticalStackLayout Spacing="14">
-                    <Label
-                        Text="Podstawowe informacje"
-                        Style="{StaticResource FeatureSectionTitle}"
-                        SemanticProperties.HeadingLevel="Level2" />
-                    <VerticalStackLayout Spacing="5">
-                        <Label Text="Nazwa projektu" Style="{StaticResource FeatureMutedLabel}" />
-                        <Entry
-                            Text="{Binding Name}"
-                            Placeholder="Np. Finał turnieju"
-                            SemanticProperties.Description="Nazwa projektu" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="5">
-                        <Label Text="Pytanie binarne" Style="{StaticResource FeatureMutedLabel}" />
-                        <Editor
-                            Text="{Binding Question}"
-                            Placeholder="Jakie zdarzenie chcesz przewidzieć?"
-                            AutoSize="TextChanges"
-                            MinimumHeightRequest="92"
-                            SemanticProperties.Description="Pytanie projektu" />
-                    </VerticalStackLayout>
+        <VerticalStackLayout Padding="22,27,22,38" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="13">
+                <Border Style="{StaticResource AetherIconWell}"><Label Text="‹" FontSize="28" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                <VerticalStackLayout Grid.Column="1" Spacing="1">
+                    <Label Text="New Project" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Define a binary event for an ARV protocol" Style="{StaticResource FeatureMutedLabel}" />
                 </VerticalStackLayout>
-            </Border>
+            </Grid>
 
-            <Border Style="{StaticResource FeatureCard}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18" />
-                </Border.StrokeShape>
-                <VerticalStackLayout Spacing="14">
-                    <Label
-                        Text="Możliwe wyniki"
-                        Style="{StaticResource FeatureSectionTitle}"
-                        SemanticProperties.HeadingLevel="Level2" />
-                    <VerticalStackLayout Spacing="5">
-                        <Label Text="Outcome A" Style="{StaticResource FeatureMutedLabel}" />
-                        <Entry
-                            Text="{Binding OutcomeAName}"
-                            SemanticProperties.Description="Nazwa wyniku A" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="5">
-                        <Label Text="Outcome B" Style="{StaticResource FeatureMutedLabel}" />
-                        <Entry
-                            Text="{Binding OutcomeBName}"
-                            SemanticProperties.Description="Nazwa wyniku B" />
-                    </VerticalStackLayout>
-                </VerticalStackLayout>
-            </Border>
+            <VerticalStackLayout Spacing="7">
+                <Label Text="Project Name" Style="{StaticResource FeatureEyebrowLabel}" />
+                <Border Style="{StaticResource AetherField}"><Entry Text="{Binding Name}" Placeholder="e.g. Wimbledon Final" /></Border>
+            </VerticalStackLayout>
 
-            <Border Style="{StaticResource FeatureCard}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18" />
-                </Border.StrokeShape>
-                <VerticalStackLayout Spacing="14">
-                    <Label
-                        Text="Harmonogram"
-                        Style="{StaticResource FeatureSectionTitle}"
-                        SemanticProperties.HeadingLevel="Level2" />
-                    <Grid
-                        RowDefinitions="Auto,Auto"
-                        ColumnDefinitions="*,Auto"
-                        RowSpacing="12">
-                        <Label Text="Początek wydarzenia" Style="{StaticResource FeatureMutedLabel}" />
-                        <Label
-                            Grid.Column="1"
-                            Text="{Binding EventStartsAtDisplay}"
-                            FontAttributes="Bold" />
-                        <Label
-                            Grid.Row="1"
-                            Text="Dostępność feedbacku"
-                            Style="{StaticResource FeatureMutedLabel}" />
-                        <Label
-                            Grid.Row="1"
-                            Grid.Column="1"
-                            Text="{Binding FeedbackAvailableAtDisplay}"
-                            FontAttributes="Bold" />
-                    </Grid>
+            <VerticalStackLayout Spacing="7">
+                <Label Text="Event Type" Style="{StaticResource FeatureEyebrowLabel}" />
+                <Border Style="{StaticResource AetherField}">
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label
-                            Text="Liczba prób"
-                            VerticalOptions="Center"
-                            Style="{StaticResource FeatureMutedLabel}" />
-                        <Stepper
-                            Grid.Column="1"
-                            Minimum="1"
-                            Maximum="30"
-                            Increment="1"
-                            Value="{Binding PlannedTrialCount}" />
+                        <Entry Text="{Binding EventType}" />
+                        <Label Grid.Column="1" Text="⌄" VerticalOptions="Center" TextColor="#8EA6FF" />
                     </Grid>
-                    <Label
-                        Text="{Binding PlannedTrialCount, StringFormat='Zaplanowano: {0} prób'}"
-                        HorizontalTextAlignment="End"
-                        Style="{StaticResource FeatureMutedLabel}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="7">
+                <Label Text="Binary Question" Style="{StaticResource FeatureEyebrowLabel}" />
+                <Border Style="{StaticResource AetherField}">
+                    <Editor Text="{Binding Question}" AutoSize="TextChanges" MinimumHeightRequest="82" Placeholder="Who or what will win?" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="7">
+                    <Label Text="Outcome A" Style="{StaticResource FeatureEyebrowLabel}" />
+                    <Border Style="{StaticResource AetherField}"><Entry Text="{Binding OutcomeAName}" /></Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="7">
+                    <Label Text="Outcome B" Style="{StaticResource FeatureEyebrowLabel}" />
+                    <Border Style="{StaticResource AetherField}"><Entry Text="{Binding OutcomeBName}" /></Border>
+                </VerticalStackLayout>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="7">
+                    <Label Text="Event Start" Style="{StaticResource FeatureEyebrowLabel}" />
+                    <Border Style="{StaticResource AetherField}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding EventStartsAtDisplay}" FontAttributes="Bold" />
+                            <Label Text="Local event time" Style="{StaticResource FeatureMutedLabel}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="7">
+                    <Label Text="Feedback Time" Style="{StaticResource FeatureEyebrowLabel}" />
+                    <Border Style="{StaticResource AetherField}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding FeedbackAvailableAtDisplay}" FontAttributes="Bold" />
+                            <Label Text="Earliest reveal" Style="{StaticResource FeatureMutedLabel}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+
+            <Border Style="{StaticResource AetherCard}">
+                <VerticalStackLayout Spacing="11">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Planned Trials" Style="{StaticResource FeatureCardTitle}" />
+                        <Border Grid.Column="1" Style="{StaticResource AetherChip}">
+                            <Label Text="{Binding PlannedTrialCount, StringFormat='{0} trials'}" TextColor="#AFC0FF" FontAttributes="Bold" />
+                        </Border>
+                    </Grid>
+                    <Slider Minimum="1" Maximum="20" Value="{Binding PlannedTrialCount}" />
+                    <Grid ColumnDefinitions="*,Auto"><Label Text="1" Style="{StaticResource FeatureMutedLabel}" /><Label Grid.Column="1" Text="20" Style="{StaticResource FeatureMutedLabel}" /></Grid>
                 </VerticalStackLayout>
             </Border>
 
-            <Button
-                Text="Zapisz i przejrzyj protokół"
-                IsEnabled="False"
-                SemanticProperties.Hint="Akcja zostanie podłączona do zapisu projektu" />
-            <BoxView HeightRequest="12" Opacity="0" />
+            <Border Padding="15" BackgroundColor="#111D38" Stroke="#355286" StrokeShape="RoundRectangle 16">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="11">
+                    <Label Text="◉" TextColor="#8EA6FF" FontSize="21" />
+                    <Label Grid.Column="1" Text="One warm and one cold image will be assigned randomly. The mapping stays hidden until valid feedback reveal." TextColor="#AEBDE0" FontSize="12" />
+                </Grid>
+            </Border>
+
+            <Label Text="Protocol Summary" Style="{StaticResource AetherSectionLabel}" />
+            <HorizontalStackLayout Spacing="8">
+                <Border Style="{StaticResource AetherChip}"><Label Text="●  Offline" TextColor="#8FE0BE" /></Border>
+                <Border Style="{StaticResource AetherChip}"><Label Text="◉  Blind Assignment" TextColor="#AFC0FF" /></Border>
+                <Border Style="{StaticResource AetherChip}"><Label Text="✓  Manual Feedback" TextColor="#D0B8FF" /></Border>
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="Save Draft" Style="{StaticResource AetherOutlineButton}" />
+                <Button Grid.Column="1" Text="Continue  →" Command="{Binding ContinueCommand}" Style="{StaticResource AetherPrimaryButton}" />
+            </Grid>
+            <Label Text="Preview layout · saving is not connected yet" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

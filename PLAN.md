@@ -221,7 +221,66 @@ Every transition should be implemented through explicit domain methods or a stat
 
 Avoid directly assigning arbitrary status values from ViewModels.
 
-## 6. Delivery stages
+## 6. Layout source of truth and implementation path
+
+### Canonical layout source
+
+The visual source of truth for the MAUI screens is:
+
+```text
+src/AetherView.App/Docs/Layout/
+```
+
+The reference files are design inputs only. Runtime pages and ViewModels remain in
+`src/AetherView.App/Features/` and must follow MVVM, dependency-injection, compiled
+binding, accessibility, and protocol-blindness rules.
+
+### Layout map
+
+| Reference | MAUI feature | Implementation status |
+| --- | --- | --- |
+| `MAIN_VIEW.png` | `Features/Home/HomePage` + `HomeViewModel` | Implemented with dummy dashboard data |
+| `PROJECTS_VIEW.png` | `Features/Projects/ProjectsPage` + `ProjectsViewModel` | Implemented with dummy project cards |
+| `NEW_PROJECT_VIEW.png` | `Features/Projects/ProjectEditorPage` + `ProjectEditorViewModel` | Implemented as a preview form |
+| `LOCK_PROTOCOL_VIEW.png` | `Features/Projects/LockProtocolPage` + `LockProtocolViewModel` | Implemented as a safe preview |
+| `PREPARATION_SESSION_VIEW.png` | `Features/Session/PreparationSessionPage` + `PreparationSessionViewModel` | Implemented as a preview |
+| `SESSION_VIEW.png` | `Features/Session/SessionPage` + `SessionViewModel` | Implemented; timer and canvas remain placeholders |
+| `SELF_JUDGING_VIEW.png` | `Features/Judging/JudgingPage` + `JudgingViewModel` | Implemented with neutral image placeholders |
+| `PREDICTION_VIEW.png` | `Features/Prediction/PredictionPage` + `PredictionViewModel` | Implemented with neutral score cards |
+| `FEEDBACK_VIEW.png` | `Features/Feedback/FeedbackPage` + `FeedbackViewModel` | Implemented with protected reveal state |
+| `AETHER_STATS_VIEW.png` | `Features/Statistics/StatisticsPage` + `StatisticsViewModel` | Implemented with dummy analytics |
+
+`SettingsPage`, `StartPage`, and `HistoryPage` currently have no dedicated image in
+`Docs/Layout`. They remain supporting screens and use the same shared visual system.
+
+### Layout implementation plan
+
+1. [x] Extract the common palette, card, typography, field, chip, button, and
+   navigation patterns into shared XAML resources.
+2. [x] Change the application shell to the five primary destinations shown in the
+   references: Home, Projects, Session, Stats, and Settings.
+3. [x] Rebuild the existing mapped pages from the corresponding references.
+4. [x] Add the missing Lock Protocol, Preparation Session, and Prediction pages with
+   dedicated ViewModels and DI registrations.
+5. [x] Use explicit dummy presentation data until SQLite repositories are implemented.
+6. [x] Connect a safe preview path through all workflow layouts; domain mutations,
+   persistence, scoring, and reveal remain unimplemented.
+7. [ ] Manually validate phone and tablet rendering on Windows and Android. Compiled
+   bindings, Windows build, Android build, and unit tests pass in the CLI.
+
+### Safety adjustments to the references
+
+- Judging images are named only `Image 1` and `Image 2`; they never include Outcome,
+  warm/cold, filename, or storage-key information.
+- Lock review displays the two textual outcomes and the fact that a warm/cold pair
+  will be assigned, but never displays the generated mapping.
+- Prediction score cards remain image-number based and do not expose the mapping.
+- The Feedback image area stays protected until feedback time and actual-outcome
+  confirmation have passed the domain rule.
+- Audio, canvas persistence, notifications, and database writes are visual placeholders
+  in this layout pass, not claimed as implemented behavior.
+
+## 7. Delivery stages
 
 ### Current implementation status
 
@@ -230,9 +289,36 @@ Last updated: 2026-07-26.
 | Stage | Status | Summary |
 | --- | --- | --- |
 | Stage 0 — Repository bootstrap | In progress | The solution, MAUI project, xUnit project, SDK pinning, documentation, restore, build, test, and Windows CLI launch flow exist. Central package management is still missing, the UI has not been manually verified on a user desktop, and Android clean builds report two SQLite native-library warnings. |
-| Stage 1 — Application shell and navigation | In progress | All planned feature pages now have DI-resolved, theme-aware preview layouts with explicit dummy data. A dedicated Start hub provides working navigation to New session, History, and Dashboard. The remaining workflow behavior is not implemented. |
+| Stage 1 — Application shell and navigation | In progress | All ten canonical layouts from `Docs/Layout` have Page/ViewModel mappings, shared Aether styling, DI registration, and a connected preview route. Manual device-size review and real workflow behavior remain. |
 | Stage 2 — Domain model and protocol rules | In progress | The initial domain foundation, secure blind assignment, the main happy-path transitions, clock abstraction, feedback reveal rule, and 19 domain tests are implemented. The remaining Stage 2 work is listed below. |
 | Stages 3–10 | Not started | Persistence, project UI, image library, trials, judging, notifications, statistics, audio, and polish remain outside the current implementation. |
+
+### Current project résumé
+
+Completed now:
+
+- the initial protocol-safe domain foundation and its unit tests;
+- a five-tab application shell matching the reference navigation;
+- all ten screens from `Docs/Layout`, including the three previously missing screens;
+- a complete dummy-data preview route from project creation through feedback;
+- shared dark Aether visual resources and compiled XAML bindings;
+- successful Windows build with zero warnings, successful Android build with the two
+  previously known SQLite packaging warnings, and 23 passing tests.
+
+Still to do:
+
+- manually compare every screen with its reference at phone and tablet sizes;
+- replace dummy data and preview commands with persisted project operations;
+- complete the domain state machine, scoring rules, protocol configuration, and audit;
+- add EF Core/SQLite migrations and repositories;
+- implement the real image library, trials, canvas, judging, feedback, notifications,
+  statistics, and settings behavior in the delivery-stage order below.
+
+Recommended immediate next step:
+
+- perform a visual review of this layout pass on Windows and Android, record concrete
+  spacing/typography differences, and approve the shared visual system before starting
+  SQLite persistence.
 
 ## Stage 0 — Repository bootstrap
 
@@ -278,11 +364,13 @@ Implemented foundation:
 - feature-oriented `Features/Home` folder with `HomePage`, `HomeViewModel`, and a presentation model for recent sessions;
 - `HomePage` configured as the application start screen;
 - preview layouts and ViewModels for Projects, Project editor, Session, Judging, Feedback, Statistics, and Settings;
+- preview layouts and ViewModels for Lock Protocol, Preparation Session, and Prediction;
 - dedicated `StartPage` and `StartViewModel` with working commands for New session, History, and Dashboard;
 - dedicated History page and ViewModel for completed-session previews;
 - constructor-based dependency injection for `App`, `AppShell`, all pages, and all ViewModels;
-- Flyout Shell navigation exposing every preview page;
-- navigation isolated behind an interface and implemented by Shell;
+- five-tab Shell navigation matching the canonical references;
+- a safe, sequential preview route through every workflow layout;
+- navigation isolated behind interfaces and implemented by Shell;
 - a recent-project query interface with an explicit preview-data implementation until SQLite persistence is available;
 - sorting by project update time and a hard limit of five items in the ViewModel;
 - loading, pull-to-refresh, empty, and safe error states;
@@ -290,17 +378,16 @@ Implemented foundation:
 - shared feature styles plus responsive layouts with light and dark theme colors and semantic headings;
 - neutral numbered image placeholders in judging without Outcome labels or hidden assignment data;
 - a protected feedback placeholder that does not reveal an image before actual-outcome confirmation;
-- disabled preview actions so layout review cannot be mistaken for implemented domain behavior;
+- explicit preview labels and disabled state-changing actions where a real domain
+  operation would otherwise be implied;
 - three ViewModel tests covering ordering, the five-item limit, empty data, and safe read errors;
 - a navigation ViewModel test covering all three Start destinations.
 
 Remaining Stage 1 work:
 
 - replace preview records with repositories and persisted data after Stage 3;
-- replace direct preview-page menu access with contextual workflow navigation;
 - connect Home and Projects cards to project details;
 - connect buttons and form actions only when their domain operations are implemented;
-- decide which top-level destinations remain in the final Flyout or tab structure;
 - manually verify the start screen on Windows and Android devices at phone and tablet sizes.
 
 Functional gaps after layout review:
@@ -581,7 +668,7 @@ Deliverables:
 
 Do not bundle third-party commercial recordings unless licensing explicitly permits distribution.
 
-## 7. Notification constraints
+## 8. Notification constraints
 
 Mobile operating systems do not guarantee that arbitrary background code will execute at an exact time.
 
@@ -596,7 +683,7 @@ For the MVP:
 
 The domain rule remains authoritative even if a notification is delayed or not delivered.
 
-## 8. Testing strategy
+## 9. Testing strategy
 
 ### Unit tests
 
@@ -642,7 +729,7 @@ Notification tests should include:
 - event rescheduled;
 - notification tapped after feedback was already revealed.
 
-## 9. Initial backlog
+## 10. Initial backlog
 
 ### Must have
 
@@ -654,6 +741,8 @@ Notification tests should include:
 - [x] Configure MAUI Community Toolkit.
 - [x] Add the Home start page with an overview limited to five recent sessions.
 - [x] Add preview layouts and ViewModels for all planned Stage 1 feature pages.
+- [x] Map and implement all ten canonical screens from `src/AetherView.App/Docs/Layout`.
+- [x] Add Lock Protocol, Preparation Session, and Prediction Page/ViewModel pairs.
 - [x] Add Shell navigation for reviewing all preview layouts.
 - [x] Add the Start hub with New session, History, and Dashboard navigation.
 - [ ] Configure EF Core SQLite beyond the current package references.
@@ -691,7 +780,7 @@ Notification tests should include:
 - [ ] Advanced charts.
 - [ ] External environmental correlations.
 
-## 10. Definition of done
+## 11. Definition of done
 
 A feature is complete when:
 

@@ -5,230 +5,108 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:home="clr-namespace:AetherView.App.Features.Home"
     x:DataType="home:HomeViewModel"
-    Title="Dashboard">
+    Shell.NavBarIsVisible="False"
+    Title="Home">
 
-    <ContentPage.Resources>
-        <Style x:Key="EyebrowLabelStyle" TargetType="Label">
-            <Setter Property="FontAttributes" Value="Bold" />
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="CharacterSpacing" Value="1.4" />
-            <Setter
-                Property="TextColor"
-                Value="{AppThemeBinding Light=#3C6F74, Dark=#8FC5C4}" />
-        </Style>
+    <ContentPage.Background>
+        <StaticResource Key="AetherPageBackground" />
+    </ContentPage.Background>
 
-        <Style x:Key="CardTitleStyle" TargetType="Label">
-            <Setter Property="FontAttributes" Value="Bold" />
-            <Setter Property="FontSize" Value="18" />
-            <Setter
-                Property="TextColor"
-                Value="{AppThemeBinding Light=#183438, Dark=#F2FAF9}" />
-        </Style>
-
-        <Style x:Key="MutedLabelStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="13" />
-            <Setter
-                Property="TextColor"
-                Value="{AppThemeBinding Light=#597174, Dark=#A9BEBC}" />
-        </Style>
-    </ContentPage.Resources>
-
-    <RefreshView
-        Command="{Binding LoadCommand}"
-        IsRefreshing="{Binding IsBusy, Mode=OneWay}">
-        <CollectionView
-            ItemsSource="{Binding RecentSessions}"
-            SelectionMode="None">
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout
-                    Orientation="Vertical"
-                    ItemSpacing="0" />
-            </CollectionView.ItemsLayout>
-
-            <CollectionView.Header>
-                <VerticalStackLayout
-                    Padding="24,28,24,18"
-                    Spacing="20"
-                    MaximumWidthRequest="920"
-                    HorizontalOptions="Fill">
-                    <Border Style="{StaticResource PreviewBadge}">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10" />
-                        </Border.StrokeShape>
-                        <Label Style="{StaticResource PreviewBadgeLabel}" />
+    <RefreshView Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy, Mode=OneWay}">
+        <ScrollView>
+            <VerticalStackLayout Padding="22,27,22,35" Spacing="22" MaximumWidthRequest="920" HorizontalOptions="Fill">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Border Style="{StaticResource AetherIconWell}">
+                        <Label Text="✦" FontSize="21" TextColor="#8EA6FF" HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
-                    <Border
-                        Padding="24"
-                        BackgroundColor="{AppThemeBinding Light=#E8F4F2, Dark=#15363B}"
-                        Stroke="{AppThemeBinding Light=#C7E0DC, Dark=#28535A}"
-                        StrokeThickness="1">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="24" />
-                        </Border.StrokeShape>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                        <Label Text="Aether View" Style="{StaticResource AetherBrand}" />
+                        <Label Text="ARV WORKSPACE" Style="{StaticResource FeatureEyebrowLabel}" />
+                    </VerticalStackLayout>
+                </Grid>
 
-                        <Grid
-                            RowDefinitions="Auto,Auto,Auto"
-                            RowSpacing="8">
-                            <Label
-                                Grid.Row="0"
-                                Text="AETHER VIEW"
-                                Style="{StaticResource EyebrowLabelStyle}" />
-                            <Label
-                                Grid.Row="1"
-                                Text="Witaj ponownie"
-                                FontAttributes="Bold"
-                                FontSize="30"
-                                TextColor="{AppThemeBinding Light=#102F34, Dark=#F4FBFA}"
-                                SemanticProperties.HeadingLevel="Level1" />
-                            <Label
-                                Grid.Row="2"
-                                Text="Wróć do ostatnich sesji i spokojnie kontynuuj swój protokół."
-                                FontSize="15"
-                                LineHeight="1.25"
-                                TextColor="{AppThemeBinding Light=#3E6164, Dark=#BDD0CE}" />
-                        </Grid>
-                    </Border>
-
-                    <Grid ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout
-                            Grid.Column="0"
-                            Spacing="3">
-                            <Label
-                                Text="OSTATNIE SESJE"
-                                Style="{StaticResource EyebrowLabelStyle}" />
-                            <Label
-                                Text="Ostatnia aktywność"
-                                FontAttributes="Bold"
-                                FontSize="24"
-                                SemanticProperties.HeadingLevel="Level2" />
-                        </VerticalStackLayout>
-                        <Border
-                            Grid.Column="1"
-                            Padding="10,5"
-                            VerticalOptions="End"
-                            BackgroundColor="{AppThemeBinding Light=#F0F4F3, Dark=#25383A}"
-                            StrokeThickness="0">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="12" />
-                            </Border.StrokeShape>
-                            <Label
-                                Text="do 5 sesji"
-                                Style="{StaticResource MutedLabelStyle}" />
-                        </Border>
-                    </Grid>
-
-                    <Border
-                        Padding="14,10"
-                        IsVisible="{Binding HasError}"
-                        BackgroundColor="{AppThemeBinding Light=#FFF1ED, Dark=#4A2923}"
-                        Stroke="{AppThemeBinding Light=#F5C8BB, Dark=#78483E}">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="14" />
-                        </Border.StrokeShape>
-                        <Label
-                            Text="{Binding ErrorMessage}"
-                            FontSize="13"
-                            TextColor="{AppThemeBinding Light=#8C3022, Dark=#FFD4C8}"
-                            SemanticProperties.Description="{Binding ErrorMessage}" />
-                    </Border>
-                </VerticalStackLayout>
-            </CollectionView.Header>
-
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="home:RecentSessionItemViewModel">
-                    <Border
-                        Margin="24,0,24,12"
-                        Padding="18"
-                        MaximumWidthRequest="872"
-                        HorizontalOptions="Fill"
-                        BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#202B2D}"
-                        Stroke="{AppThemeBinding Light=#DCE6E4, Dark=#36484B}"
-                        StrokeThickness="1">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="18" />
-                        </Border.StrokeShape>
-
-                        <Grid
-                            RowDefinitions="Auto,Auto,Auto"
-                            ColumnDefinitions="*,Auto"
-                            RowSpacing="8"
-                            ColumnSpacing="12">
-                            <Label
-                                Grid.Row="0"
-                                Grid.Column="0"
-                                Text="{Binding Name}"
-                                Style="{StaticResource CardTitleStyle}"
-                                LineBreakMode="TailTruncation"
-                                SemanticProperties.HeadingLevel="Level3" />
-                            <Border
-                                Grid.Row="0"
-                                Grid.Column="1"
-                                Padding="9,4"
-                                BackgroundColor="{AppThemeBinding Light=#E8F4F2, Dark=#23464B}"
-                                StrokeThickness="0">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="10" />
-                                </Border.StrokeShape>
-                                <Label
-                                    Text="{Binding Status}"
-                                    FontAttributes="Bold"
-                                    FontSize="11"
-                                    TextColor="{AppThemeBinding Light=#32666A, Dark=#A7D5D2}" />
+                <FlexLayout Direction="Row" Wrap="Wrap" BindableLayout.ItemsSource="{Binding Metrics}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="home:HomeMetricViewModel">
+                            <Border Margin="0,0,10,10" Padding="15" MinimumWidthRequest="150" FlexLayout.Grow="1" Style="{StaticResource AetherCard}">
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="{Binding Value}" FontSize="28" FontAttributes="Bold" TextColor="{Binding Accent}" />
+                                    <Label Text="{Binding Label}" Style="{StaticResource FeatureMutedLabel}" />
+                                </VerticalStackLayout>
                             </Border>
-                            <Label
-                                Grid.Row="1"
-                                Grid.ColumnSpan="2"
-                                Text="{Binding Question}"
-                                FontSize="14"
-                                LineBreakMode="TailTruncation"
-                                MaxLines="2"
-                                TextColor="{AppThemeBinding Light=#395154, Dark=#CBD8D7}" />
-                            <Label
-                                Grid.Row="2"
-                                Grid.ColumnSpan="2"
-                                Text="{Binding EventTime}"
-                                Style="{StaticResource MutedLabelStyle}" />
-                        </Grid>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
 
-            <CollectionView.EmptyView>
-                <VerticalStackLayout
-                    Margin="24,6,24,32"
-                    MaximumWidthRequest="872"
-                    HorizontalOptions="Fill">
-                    <Border
-                        Padding="24"
-                        BackgroundColor="{AppThemeBinding Light=#F7F9F8, Dark=#202A2C}"
-                        Stroke="{AppThemeBinding Light=#DDE6E4, Dark=#344447}"
-                        StrokeDashArray="5,4">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="18" />
-                        </Border.StrokeShape>
-                        <VerticalStackLayout
-                            Spacing="8"
-                            HorizontalOptions="Center">
-                            <Label
-                                Text="Brak ostatnich sesji"
-                                Style="{StaticResource CardTitleStyle}"
-                                HorizontalTextAlignment="Center"
-                                SemanticProperties.HeadingLevel="Level3" />
-                            <Label
-                                Text="Gdy utworzysz pierwszy projekt, pojawi się tutaj jego skrót."
-                                Style="{StaticResource MutedLabelStyle}"
-                                HorizontalTextAlignment="Center"
-                                MaximumWidthRequest="420" />
-                        </VerticalStackLayout>
-                    </Border>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Quick Actions" Style="{StaticResource AetherSectionLabel}" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Grid.Column="1" Text="DUMMY DATA" Style="{StaticResource FeatureEyebrowLabel}" VerticalOptions="Center" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Button Text="+  New Project" Command="{Binding CreateProjectCommand}" Style="{StaticResource AetherPrimaryButton}" />
+                    <Button Grid.Column="1" Text="▶  Resume" Command="{Binding ResumeSessionCommand}" Style="{StaticResource AetherOutlineButton}" />
+                    <Button Grid.Column="2" Text="◇  Feedback" Command="{Binding OpenFeedbackCommand}" Style="{StaticResource AetherOutlineButton}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Active Projects" Style="{StaticResource AetherSectionLabel}" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Grid.Column="1" Text="View all  →" TextColor="#8EA6FF" VerticalOptions="Center" />
+                </Grid>
+
+                <VerticalStackLayout Spacing="11" BindableLayout.ItemsSource="{Binding RecentSessions}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="home:RecentSessionItemViewModel">
+                            <Border Style="{StaticResource AetherCard}">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="13">
+                                    <Border Style="{StaticResource AetherIconWell}">
+                                        <Label Text="◈" TextColor="#7892FF" FontSize="19" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                        <Label Text="{Binding Name}" Style="{StaticResource FeatureCardTitle}" />
+                                        <Label Text="{Binding EventTime}" Style="{StaticResource FeatureMutedLabel}" />
+                                        <Label Text="{Binding Question}" Style="{StaticResource FeatureMutedLabel}" LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+                                    <Border Grid.Column="2" Style="{StaticResource AetherChip}" VerticalOptions="Start">
+                                        <Label Text="{Binding Status}" TextColor="#AFC0FF" FontSize="11" FontAttributes="Bold" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
-            </CollectionView.EmptyView>
 
-            <CollectionView.Footer>
-                <BoxView
-                    HeightRequest="20"
-                    Opacity="0" />
-            </CollectionView.Footer>
-        </CollectionView>
+                <Border IsVisible="{Binding HasError}" Padding="14" BackgroundColor="#351922" Stroke="#7A3447" StrokeShape="RoundRectangle 14">
+                    <Label Text="{Binding ErrorMessage}" TextColor="#FFB6C2" />
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Recent Results" Style="{StaticResource AetherSectionLabel}" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Grid.Column="1" Text="67% overall" TextColor="#52D7A7" FontAttributes="Bold" />
+                </Grid>
+                <Border Style="{StaticResource AetherCard}">
+                    <VerticalStackLayout Spacing="16">
+                        <Grid HeightRequest="112" RowDefinitions="*,Auto">
+                            <Path Data="M 0,82 C 45,70 70,88 112,53 C 150,22 190,66 235,35 C 275,8 320,36 365,19"
+                                  Stroke="#667FFF" StrokeThickness="4" Aspect="Uniform" HorizontalOptions="Fill" VerticalOptions="Fill" />
+                            <BoxView Grid.Row="1" HeightRequest="1" Color="#293653" />
+                        </Grid>
+                        <VerticalStackLayout Spacing="9" BindableLayout.ItemsSource="{Binding RecentResults}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="home:HomeResultViewModel">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11">
+                                        <Border WidthRequest="10" HeightRequest="10" Padding="0" BackgroundColor="{Binding Accent}" StrokeThickness="0" StrokeShape="RoundRectangle 5" VerticalOptions="Center" />
+                                        <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Detail}" Style="{StaticResource FeatureMutedLabel}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2" Text="{Binding Result}" TextColor="{Binding Accent}" FontAttributes="Bold" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
     </RefreshView>
 </ContentPage>

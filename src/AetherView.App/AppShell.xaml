@@ -3,84 +3,31 @@
     x:Class="AetherView.App.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    FlyoutBehavior="Flyout"
+    FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False"
     Title="Aether View">
 
-    <Shell.FlyoutHeader>
-        <Grid
-            Padding="24,30,24,20"
-            BackgroundColor="{AppThemeBinding Light=#E8F4F2, Dark=#15363B}">
-            <VerticalStackLayout Spacing="3">
-                <Label
-                    Text="AETHER VIEW"
-                    Style="{StaticResource FeatureEyebrowLabel}" />
-                <Label
-                    Text="Offline ARV workspace"
-                    FontAttributes="Bold"
-                    FontSize="18" />
-            </VerticalStackLayout>
-        </Grid>
-    </Shell.FlyoutHeader>
-
-    <FlyoutItem Title="Start" Route="Start">
-        <ShellContent
-            x:Name="StartContent"
-            Title="Start"
-            Route="StartPage" />
-    </FlyoutItem>
-
-    <FlyoutItem Title="Dashboard" Route="Dashboard">
+    <TabBar Route="Main">
         <ShellContent
             x:Name="HomeContent"
-            Title="Dashboard"
+            Title="Home"
             Route="HomePage" />
-    </FlyoutItem>
-
-    <FlyoutItem Title="Historia" Route="History">
-        <ShellContent
-            x:Name="HistoryContent"
-            Title="Historia"
-            Route="HistoryPage" />
-    </FlyoutItem>
-
-    <FlyoutItem Title="Projekty" Route="Projects">
         <ShellContent
             x:Name="ProjectsContent"
-            Title="Projekty"
+            Title="Projects"
             Route="ProjectsPage" />
         <ShellContent
-            x:Name="ProjectEditorContent"
-            Title="Edytor projektu"
-            Route="ProjectEditorPage" />
-    </FlyoutItem>
-
-    <FlyoutItem Title="Workflow" Route="Workflow">
-        <ShellContent
-            x:Name="SessionContent"
-            Title="Sesja"
-            Route="SessionPage" />
-        <ShellContent
-            x:Name="JudgingContent"
-            Title="Self-judging"
-            Route="JudgingPage" />
-        <ShellContent
-            x:Name="FeedbackContent"
-            Title="Feedback"
-            Route="FeedbackPage" />
-    </FlyoutItem>
-
-    <FlyoutItem Title="Wyniki" Route="Results">
+            x:Name="PreparationContent"
+            Title="Session"
+            Route="PreparationSessionPage" />
         <ShellContent
             x:Name="StatisticsContent"
-            Title="Statystyki"
+            Title="Stats"
             Route="StatisticsPage" />
-    </FlyoutItem>
-
-    <FlyoutItem Title="Ustawienia" Route="Settings">
         <ShellContent
             x:Name="SettingsContent"
-            Title="Ustawienia"
+            Title="Settings"
             Route="SettingsPage" />
-    </FlyoutItem>
+    </TabBar>
 
 </Shell>

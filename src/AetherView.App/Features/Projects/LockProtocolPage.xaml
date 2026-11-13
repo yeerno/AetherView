@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AetherView.App.Features.Projects.LockProtocolPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:projects="clr-namespace:AetherView.App.Features.Projects"
+    x:DataType="projects:LockProtocolViewModel"
+    Shell.NavBarIsVisible="False"
+    Title="Lock Protocol">
+
+    <ContentPage.Background>
+        <StaticResource Key="AetherPageBackground" />
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22,28,22,36" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <Border Style="{StaticResource AetherIconWell}">
+                    <Label Text="‹" FontSize="28" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                    <Label Text="Lock Protocol" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Review everything before the blind assignment is created" Style="{StaticResource FeatureMutedLabel}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Border Padding="16" BackgroundColor="#2B201B" Stroke="#7A5631" StrokeShape="RoundRectangle 17">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Label Text="!" TextColor="#FFB65A" FontAttributes="Bold" FontSize="22" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="This action is irreversible" TextColor="#FFD19A" FontAttributes="Bold" />
+                        <Label Text="After locking, the outcomes, dates and assigned image pair cannot be changed." TextColor="#CEB89D" FontSize="13" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="Protocol review" Style="{StaticResource AetherSectionLabel}" />
+            <Border Style="{StaticResource AetherCard}">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="{Binding ProjectName}" Style="{StaticResource FeatureCardTitle}" />
+                    <Label Text="{Binding Question}" TextColor="#DCE3F8" FontSize="15" />
+                    <BoxView HeightRequest="1" Color="#293653" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="OUTCOME A" Style="{StaticResource FeatureEyebrowLabel}" />
+                            <Label Text="{Binding OutcomeAName}" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="OUTCOME B" Style="{StaticResource FeatureEyebrowLabel}" />
+                            <Label Text="{Binding OutcomeBName}" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="10">
+                        <Label Text="Event start" Style="{StaticResource FeatureMutedLabel}" />
+                        <Label Grid.Column="1" Text="{Binding EventStartsAt}" />
+                        <Label Grid.Row="1" Text="Feedback time" Style="{StaticResource FeatureMutedLabel}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding FeedbackAvailableAt}" />
+                        <Label Grid.Row="2" Text="Planned trials" Style="{StaticResource FeatureMutedLabel}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding PlannedTrials}" />
+                        <Label Grid.Row="3" Text="Image pool" Style="{StaticResource FeatureMutedLabel}" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="1 Warm + 1 Cold" TextColor="#8EA6FF" />
+                    </Grid>
+                    <Border Padding="12" BackgroundColor="#111C34" Stroke="#304670" StrokeShape="RoundRectangle 12">
+                        <Label Text="The warm/cold pair will be assigned randomly. The Outcome mapping remains hidden through trials and judging." TextColor="#AEBDE0" FontSize="12" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Pre-lock validation" Style="{StaticResource AetherSectionLabel}" />
+            <Border Style="{StaticResource AetherCard}">
+                <VerticalStackLayout Spacing="13">
+                    <Label Text="✓  Two distinct outcomes are defined" TextColor="#8FE0BE" />
+                    <Label Text="✓  Event and feedback times are valid" TextColor="#8FE0BE" />
+                    <Label Text="✓  One warm and one cold image are available" TextColor="#8FE0BE" />
+                    <Label Text="✓  Trial count is within protocol limits" TextColor="#8FE0BE" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource AetherCard}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <CheckBox IsChecked="{Binding IsConfirmationAccepted}" />
+                    <Label Grid.Column="1" VerticalOptions="Center" Text="I understand that the protocol becomes immutable after locking." />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="Back" Style="{StaticResource AetherOutlineButton}" />
+                <Button Grid.Column="1" Text="Lock Protocol" Command="{Binding ContinueCommand}" Style="{StaticResource AetherPrimaryButton}" IsEnabled="{Binding IsConfirmationAccepted}" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

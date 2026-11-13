@@ -2,6 +2,7 @@ using AetherView.App.Features.Feedback;
 using AetherView.App.Features.History;
 using AetherView.App.Features.Home;
 using AetherView.App.Features.Judging;
+using AetherView.App.Features.Prediction;
 using AetherView.App.Features.Projects;
 using AetherView.App.Features.Session;
 using AetherView.App.Features.Settings;
@@ -37,6 +38,9 @@ public static class MauiProgram
         builder.Services.AddSingleton<IFeedbackRevealService, FeedbackRevealService>();
         builder.Services.AddSingleton<IRecentProjectService, PreviewRecentProjectService>();
         builder.Services.AddSingleton<IStartNavigationService, ShellStartNavigationService>();
+        builder.Services.AddSingleton<
+            IWorkflowPreviewNavigationService,
+            ShellWorkflowPreviewNavigationService>();
         builder.Services.AddSingleton<AppShell>();
         builder.Services.AddTransient<StartViewModel>();
         builder.Services.AddTransient<StartPage>();
@@ -48,10 +52,16 @@ public static class MauiProgram
         builder.Services.AddTransient<ProjectsPage>();
         builder.Services.AddTransient<ProjectEditorViewModel>();
         builder.Services.AddTransient<ProjectEditorPage>();
+        builder.Services.AddTransient<LockProtocolViewModel>();
+        builder.Services.AddTransient<LockProtocolPage>();
+        builder.Services.AddTransient<PreparationSessionViewModel>();
+        builder.Services.AddTransient<PreparationSessionPage>();
         builder.Services.AddTransient<SessionViewModel>();
         builder.Services.AddTransient<SessionPage>();
         builder.Services.AddTransient<JudgingViewModel>();
         builder.Services.AddTransient<JudgingPage>();
+        builder.Services.AddTransient<PredictionViewModel>();
+        builder.Services.AddTransient<PredictionPage>();
         builder.Services.AddTransient<FeedbackViewModel>();
         builder.Services.AddTransient<FeedbackPage>();
         builder.Services.AddTransient<StatisticsViewModel>();

@@ -5,99 +5,87 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:projects="clr-namespace:AetherView.App.Features.Projects"
     x:DataType="projects:ProjectsViewModel"
-    Title="Projekty">
+    Shell.NavBarIsVisible="False"
+    Title="Projects">
 
-    <CollectionView
-        ItemsSource="{Binding Projects}"
-        SelectionMode="None">
+    <ContentPage.Background>
+        <StaticResource Key="AetherPageBackground" />
+    </ContentPage.Background>
+
+    <CollectionView ItemsSource="{Binding Projects}" SelectionMode="None">
         <CollectionView.Header>
-            <VerticalStackLayout
-                Padding="24,24,24,18"
-                Spacing="14"
-                MaximumWidthRequest="920"
-                HorizontalOptions="Fill">
-                <Border Style="{StaticResource PreviewBadge}">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
-                    <Label Style="{StaticResource PreviewBadgeLabel}" />
+            <VerticalStackLayout Padding="22,27,22,18" Spacing="18" MaximumWidthRequest="920" HorizontalOptions="Fill">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                    <Border Style="{StaticResource AetherIconWell}">
+                        <Label Text="✦" FontSize="20" TextColor="#8EA6FF" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                        <Label Text="Aether View" Style="{StaticResource AetherBrand}" />
+                        <Label Text="ARV WORKSPACE" Style="{StaticResource FeatureEyebrowLabel}" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="2" Style="{StaticResource AetherIconWell}"><Label Text="⌕" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                    <Border Grid.Column="3" Style="{StaticResource AetherIconWell}"><Label Text="≡" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Projects" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
+                    <Button Grid.Column="1" Text="+ New" Command="{Binding CreateProjectCommand}" Style="{StaticResource AetherPrimaryButton}" />
+                </Grid>
+
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Filters}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Border Style="{StaticResource AetherChip}">
+                                    <Label Text="{Binding .}" TextColor="#C4CEE8" FontSize="12" />
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                </ScrollView>
+
+                <Border Style="{StaticResource AetherField}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                        <Label Text="⌕" FontSize="20" TextColor="#8290AB" VerticalOptions="Center" />
+                        <Entry Grid.Column="1" Text="{Binding SearchText}" Placeholder="Search projects" />
+                    </Grid>
                 </Border>
-                <Label
-                    Text="Twoje projekty"
-                    Style="{StaticResource FeaturePageTitle}"
-                    SemanticProperties.HeadingLevel="Level1" />
-                <Label
-                    Text="Kontynuuj aktywną sesję albo przygotuj nowy protokół."
-                    Style="{StaticResource FeaturePageSubtitle}" />
-                <Button
-                    Text="+ Nowy projekt"
-                    IsEnabled="False"
-                    SemanticProperties.Hint="Akcja zostanie podłączona w etapie tworzenia projektu" />
             </VerticalStackLayout>
         </CollectionView.Header>
 
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="projects:ProjectListItemViewModel">
-                <Border
-                    Margin="24,0,24,12"
-                    MaximumWidthRequest="872"
-                    HorizontalOptions="Fill"
-                    Style="{StaticResource FeatureCard}">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="18" />
-                    </Border.StrokeShape>
-                    <Grid
-                        RowDefinitions="Auto,Auto,Auto"
-                        ColumnDefinitions="*,Auto"
-                        RowSpacing="9"
-                        ColumnSpacing="12">
-                        <Label
-                            Grid.Row="0"
-                            Grid.Column="0"
-                            Text="{Binding Name}"
-                            Style="{StaticResource FeatureCardTitle}"
-                            LineBreakMode="TailTruncation"
-                            SemanticProperties.HeadingLevel="Level2" />
-                        <Border
-                            Grid.Row="0"
-                            Grid.Column="1"
-                            Padding="9,4"
-                            BackgroundColor="{Binding StatusBackground}"
-                            StrokeThickness="0">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="10" />
-                            </Border.StrokeShape>
-                            <Label
-                                Text="{Binding Status}"
-                                FontAttributes="Bold"
-                                FontSize="11"
-                                TextColor="{Binding StatusForeground}" />
+                <Border Margin="22,0,22,13" MaximumWidthRequest="876" HorizontalOptions="Fill" Style="{StaticResource AetherCard}">
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto" RowSpacing="12" ColumnSpacing="13">
+                        <Border Grid.RowSpan="2" Style="{StaticResource AetherIconWell}" Stroke="{Binding Accent}">
+                            <Label Text="◈" TextColor="{Binding Accent}" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
-                        <Label
-                            Grid.Row="1"
-                            Grid.ColumnSpan="2"
-                            Text="{Binding EventTime}"
-                            Style="{StaticResource FeatureMutedLabel}" />
-                        <Grid
-                            Grid.Row="2"
-                            Grid.ColumnSpan="2"
-                            ColumnDefinitions="*,Auto">
-                            <Label
-                                Text="Postęp sesji"
-                                Style="{StaticResource FeatureMutedLabel}" />
-                            <Label
-                                Grid.Column="1"
-                                Text="{Binding TrialProgress}"
-                                FontAttributes="Bold"
-                                FontSize="13" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="{Binding Name}" Style="{StaticResource FeatureCardTitle}" />
+                            <Label Text="{Binding EventType}" Style="{StaticResource FeatureMutedLabel}" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="2" Style="{StaticResource AetherChip}" Stroke="{Binding Accent}">
+                            <Label Text="{Binding Status}" TextColor="{Binding Accent}" FontAttributes="Bold" FontSize="10" />
+                        </Border>
+                        <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="EVENT" Style="{StaticResource FeatureEyebrowLabel}" />
+                                <Label Text="{Binding EventTime}" FontSize="12" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="FEEDBACK" Style="{StaticResource FeatureEyebrowLabel}" />
+                                <Label Text="{Binding FeedbackTime}" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <ProgressBar Grid.Row="2" Grid.ColumnSpan="3" Progress="{Binding Progress}" ProgressColor="{Binding Accent}" />
+                        <Grid Grid.Row="3" Grid.ColumnSpan="3" ColumnDefinitions="*,Auto">
+                            <Label Text="Session progress" Style="{StaticResource FeatureMutedLabel}" />
+                            <Label Grid.Column="1" Text="{Binding TrialProgress}" TextColor="#C9D2EA" FontAttributes="Bold" FontSize="12" />
                         </Grid>
                     </Grid>
                 </Border>
             </DataTemplate>
         </CollectionView.ItemTemplate>
-
-        <CollectionView.Footer>
-            <BoxView HeightRequest="24" Opacity="0" />
-        </CollectionView.Footer>
+        <CollectionView.Footer><BoxView HeightRequest="24" Opacity="0" /></CollectionView.Footer>
     </CollectionView>
 </ContentPage>

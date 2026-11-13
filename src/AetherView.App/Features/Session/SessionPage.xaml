@@ -5,142 +5,82 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:session="clr-namespace:AetherView.App.Features.Session"
     x:DataType="session:SessionViewModel"
-    Title="Sesja">
+    Shell.NavBarIsVisible="False"
+    Title="Session">
+
+    <ContentPage.Background><StaticResource Key="AetherPageBackground" /></ContentPage.Background>
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="24"
-            Spacing="18"
-            MaximumWidthRequest="820"
-            HorizontalOptions="Fill">
-            <Border Style="{StaticResource PreviewBadge}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="10" />
-                </Border.StrokeShape>
-                <Label Style="{StaticResource PreviewBadgeLabel}" />
+        <VerticalStackLayout Padding="22,25,22,36" Spacing="17" MaximumWidthRequest="820" HorizontalOptions="Fill">
+            <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                <Label Text="Session" Style="{StaticResource AetherPageHeader}" HorizontalTextAlignment="Center" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="{Binding TrialCounter}" TextColor="#8EA6FF" HorizontalTextAlignment="Center" />
+                <Label Text="{Binding ProjectName}" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Border WidthRequest="220" HeightRequest="220" Padding="12" HorizontalOptions="Center" Stroke="#5E78FF" StrokeThickness="7" StrokeShape="RoundRectangle 110" BackgroundColor="#0B1227">
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="4">
+                    <Label Text="{Binding ElapsedTime}" FontSize="45" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <Label Text="ACTIVE" TextColor="#52D7A7" FontAttributes="Bold" FontSize="11" CharacterSpacing="1.3" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
             </Border>
 
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                <VerticalStackLayout Grid.Column="0" Spacing="3">
-                    <Label
-                        Text="{Binding ProjectName}"
-                        Style="{StaticResource FeatureEyebrowLabel}" />
-                    <Label
-                        Text="Sesja ARV"
-                        Style="{StaticResource FeaturePageTitle}"
-                        SemanticProperties.HeadingLevel="Level1" />
-                </VerticalStackLayout>
-                <Border
-                    Grid.Column="1"
-                    Padding="12,8"
-                    VerticalOptions="Center"
-                    Style="{StaticResource FeatureSoftCard}">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="14" />
-                    </Border.StrokeShape>
-                    <VerticalStackLayout Spacing="1">
-                        <Label
-                            Text="{Binding ElapsedTime}"
-                            FontAttributes="Bold"
-                            FontSize="20"
-                            HorizontalTextAlignment="Center" />
-                        <Label
-                            Text="CZAS"
-                            Style="{StaticResource FeatureEyebrowLabel}"
-                            HorizontalTextAlignment="Center" />
-                    </VerticalStackLayout>
-                </Border>
-            </Grid>
+            <Border Padding="11,8" HorizontalOptions="Center" BackgroundColor="#151F39" Stroke="#33466F" StrokeShape="RoundRectangle 22">
+                <HorizontalStackLayout Spacing="12">
+                    <Label Text="♫" TextColor="#AFC0FF" FontSize="18" />
+                    <Label Text="Deep Focus" VerticalOptions="Center" />
+                    <Label Text="▮▮" TextColor="#8EA6FF" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
 
-            <Border Style="{StaticResource FeatureCard}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18" />
-                </Border.StrokeShape>
+            <Border Style="{StaticResource AetherCard}">
                 <VerticalStackLayout Spacing="10">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label
-                            Text="{Binding TrialCounter}"
-                            Style="{StaticResource FeatureCardTitle}" />
-                        <Label
-                            Grid.Column="1"
-                            Text="W toku"
-                            FontAttributes="Bold"
-                            FontSize="12"
-                            TextColor="{AppThemeBinding Light=#3C6F74, Dark=#8FC5C4}" />
-                    </Grid>
-                    <ProgressBar Progress="{Binding Progress}" />
-                    <Label
-                        Text="Skup się na wrażeniach sensorycznych. Nie próbuj nazywać ani interpretować celu."
-                        Style="{StaticResource FeatureMutedLabel}" />
+                    <Label Text="Sensory notes" Style="{StaticResource AetherSectionLabel}" />
+                    <FlexLayout Direction="Row" Wrap="Wrap" BindableLayout.ItemsSource="{Binding SensoryTags}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Border Margin="0,0,8,8" Style="{StaticResource AetherChip}">
+                                    <Label Text="{Binding .}" TextColor="#B7C3E1" />
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                    <Editor Text="{Binding Notes}" AutoSize="TextChanges" MinimumHeightRequest="85" Placeholder="Record shapes, textures, temperature, movement…" />
                 </VerticalStackLayout>
             </Border>
 
-            <VerticalStackLayout Spacing="8">
-                <Label
-                    Text="Notatki percepcyjne"
-                    Style="{StaticResource FeatureSectionTitle}"
-                    SemanticProperties.HeadingLevel="Level2" />
-                <Border Style="{StaticResource FeatureCard}">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="18" />
-                    </Border.StrokeShape>
-                    <Editor
-                        Text="{Binding Notes}"
-                        AutoSize="TextChanges"
-                        MinimumHeightRequest="150"
-                        Placeholder="Zapisuj kształty, tekstury, temperaturę, ruch i dźwięki…"
-                        SemanticProperties.Description="Notatki z próby" />
-                </Border>
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="8">
-                <Label
-                    Text="Szkic"
-                    Style="{StaticResource FeatureSectionTitle}"
-                    SemanticProperties.HeadingLevel="Level2" />
-                <Border
-                    HeightRequest="250"
-                    Style="{StaticResource FeatureSoftCard}">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="18" />
-                    </Border.StrokeShape>
-                    <Grid>
-                        <BoxView
-                            Color="{AppThemeBinding Light=#D9E7E4, Dark=#365156}"
-                            HeightRequest="1"
-                            VerticalOptions="Center" />
-                        <BoxView
-                            Color="{AppThemeBinding Light=#D9E7E4, Dark=#365156}"
-                            WidthRequest="1"
-                            HorizontalOptions="Center" />
-                        <VerticalStackLayout
-                            Spacing="5"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center">
-                            <Label
-                                Text="Obszar szkicu"
-                                Style="{StaticResource FeatureCardTitle}"
-                                HorizontalTextAlignment="Center" />
-                            <Label
-                                Text="Canvas zostanie dodany w Stage 6"
-                                Style="{StaticResource FeatureMutedLabel}"
-                                HorizontalTextAlignment="Center" />
-                        </VerticalStackLayout>
-                    </Grid>
-                </Border>
-            </VerticalStackLayout>
-
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Button
-                    Text="Wstrzymaj"
-                    IsEnabled="False"
-                    Style="{StaticResource SecondaryActionButton}" />
-                <Button
-                    Grid.Column="1"
-                    Text="Zakończ próbę"
-                    IsEnabled="False" />
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Drawing" Style="{StaticResource AetherSectionLabel}" SemanticProperties.HeadingLevel="Level2" />
+                <Label Grid.Column="1" Text="Canvas preview" Style="{StaticResource FeatureMutedLabel}" />
             </Grid>
-            <BoxView HeightRequest="12" Opacity="0" />
+            <Border HeightRequest="365" Padding="14" BackgroundColor="#0D1529" Stroke="#354569" StrokeShape="RoundRectangle 22">
+                <Grid>
+                    <BoxView HeightRequest="1" Color="#1F2A45" VerticalOptions="Center" />
+                    <BoxView WidthRequest="1" Color="#1F2A45" HorizontalOptions="Center" />
+                    <Path Data="M 20,230 C 75,196 91,120 154,148 C 212,173 208,78 286,93 C 327,102 339,50 374,40"
+                          Stroke="#B8C4E7" StrokeThickness="4" Aspect="Uniform" HorizontalOptions="Fill" VerticalOptions="Fill" />
+                    <Path Data="M 72,46 L 90,75 L 122,82 L 97,104 L 104,136 L 72,120 L 41,137 L 48,104 L 23,82 L 55,76 Z"
+                          Stroke="#7892FF" StrokeThickness="3" Fill="#20325A" Aspect="Uniform" WidthRequest="120" HeightRequest="120" HorizontalOptions="End" VerticalOptions="Start" />
+                </Grid>
+            </Border>
+
+            <HorizontalStackLayout Spacing="9" HorizontalOptions="Center">
+                <Border Style="{StaticResource AetherChip}"><Label Text="✎  Pen" TextColor="#AFC0FF" /></Border>
+                <Border Style="{StaticResource AetherChip}"><Label Text="◇  Erase" /></Border>
+                <Border Style="{StaticResource AetherChip}"><Label Text="×  Clear" /></Border>
+                <Border Style="{StaticResource AetherChip}"><Label Text="↶  Undo" /></Border>
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Button Text="Pause" Style="{StaticResource AetherOutlineButton}" />
+                <Button Grid.Column="1" Text="Save Trial" Style="{StaticResource AetherOutlineButton}" />
+                <Button Grid.Column="2" Text="Open Judging" Command="{Binding OpenJudgingCommand}" Style="{StaticResource AetherPrimaryButton}" />
+            </Grid>
+            <VerticalStackLayout Spacing="7">
+                <Grid ColumnDefinitions="*,Auto"><Label Text="Trial progress" Style="{StaticResource FeatureMutedLabel}" /><Label Grid.Column="1" Text="{Binding TrialCounter}" Style="{StaticResource FeatureMutedLabel}" /></Grid>
+                <ProgressBar Progress="{Binding Progress}" ProgressColor="#6F86FF" />
+            </VerticalStackLayout>
+            <Label Text="Preview layout · timer, canvas and autosave are not connected yet" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

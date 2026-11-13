@@ -4,23 +4,29 @@ public sealed class StatisticsViewModel
 {
     public IReadOnlyList<StatisticMetricViewModel> Metrics { get; } =
     [
-        new("12", "Zakończone"),
-        new("7", "Trafienia"),
-        new("4", "Nietrafienia"),
-        new("1", "Bez prognozy")
+        new("24", "Completed", "#8EA6FF"),
+        new("16", "Hits", "#52D7A7"),
+        new("6", "Misses", "#FF7084"),
+        new("2", "No Prediction", "#B69BFF")
     ];
+
+    public IReadOnlyList<string> Filters { get; } =
+        ["All", "Sports", "Finance", "Training"];
 
     public IReadOnlyList<RecentResultViewModel> RecentResults { get; } =
     [
-        new("Finał turnieju", "Trafienie", "24.07.2026", true),
-        new("Sesja treningowa 11", "Nietrafienie", "21.07.2026", false),
-        new("Prognoza tygodniowa", "Trafienie", "18.07.2026", true)
+        new("Wimbledon Semi-final", "HIT", "11 Jul · 8 trials", true),
+        new("Market Close Direction", "MISS", "08 Jul · 6 trials", false),
+        new("Training Session 11", "HIT", "04 Jul · 10 trials", true)
     ];
 
-    public string HitRate { get; } = "63,6%";
+    public string HitRate { get; } = "67%";
 }
 
-public sealed record StatisticMetricViewModel(string Value, string Label);
+public sealed record StatisticMetricViewModel(
+    string Value,
+    string Label,
+    string Accent);
 
 public sealed record RecentResultViewModel(
     string Name,

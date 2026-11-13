@@ -5,120 +5,116 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:statistics="clr-namespace:AetherView.App.Features.Statistics"
     x:DataType="statistics:StatisticsViewModel"
-    Title="Statystyki">
+    Shell.NavBarIsVisible="False"
+    Title="Stats">
+
+    <ContentPage.Background><StaticResource Key="AetherPageBackground" /></ContentPage.Background>
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="24"
-            Spacing="18"
-            MaximumWidthRequest="900"
-            HorizontalOptions="Fill">
-            <Border Style="{StaticResource PreviewBadge}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="10" />
-                </Border.StrokeShape>
-                <Label Style="{StaticResource PreviewBadgeLabel}" />
-            </Border>
-            <Label
-                Text="Statystyki"
-                Style="{StaticResource FeaturePageTitle}"
-                SemanticProperties.HeadingLevel="Level1" />
-            <Label
-                Text="Opisowe podsumowanie ukończonych projektów. Dane nie stanowią naukowego potwierdzenia skuteczności."
-                Style="{StaticResource FeaturePageSubtitle}" />
+        <VerticalStackLayout Padding="22,27,22,38" Spacing="19" MaximumWidthRequest="920" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <Border Style="{StaticResource AetherIconWell}"><Label Text="✦" FontSize="20" TextColor="#8EA6FF" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                    <Label Text="Aether View" Style="{StaticResource AetherBrand}" />
+                    <Label Text="STATISTICS" Style="{StaticResource FeatureEyebrowLabel}" />
+                </VerticalStackLayout>
+            </Grid>
 
-            <Border Style="{StaticResource FeatureSoftCard}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="22" />
-                </Border.StrokeShape>
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="Wskaźnik trafień" Style="{StaticResource FeatureEyebrowLabel}" />
-                        <Label
-                            Text="{Binding HitRate}"
-                            FontAttributes="Bold"
-                            FontSize="38"
-                            TextColor="{AppThemeBinding Light=#285D59, Dark=#A6D4D0}" />
-                        <Label
-                            Text="Trafienia spośród projektów z prognozą"
-                            Style="{StaticResource FeatureMutedLabel}" />
-                    </VerticalStackLayout>
-                    <ProgressBar
-                        Grid.Column="1"
-                        WidthRequest="120"
-                        Progress="0.636"
-                        Rotation="-90"
-                        VerticalOptions="Center" />
-                </Grid>
-            </Border>
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Your Performance" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Descriptive results from completed local projects" Style="{StaticResource FeatureMutedLabel}" />
+                </VerticalStackLayout>
+                <Border Grid.Column="1" Style="{StaticResource AetherChip}" VerticalOptions="Center"><Label Text="Last 90 days" TextColor="#AFC0FF" /></Border>
+            </Grid>
 
-            <FlexLayout
-                Direction="Row"
-                Wrap="Wrap"
-                JustifyContent="SpaceBetween"
-                AlignItems="Stretch"
-                BindableLayout.ItemsSource="{Binding Metrics}">
+            <FlexLayout Direction="Row" Wrap="Wrap" BindableLayout.ItemsSource="{Binding Metrics}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="statistics:StatisticMetricViewModel">
-                        <Border
-                            Margin="0,0,10,10"
-                            Padding="16"
-                            MinimumWidthRequest="145"
-                            Style="{StaticResource FeatureCard}"
-                            FlexLayout.Grow="1">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="16" />
-                            </Border.StrokeShape>
-                            <VerticalStackLayout Spacing="3">
-                                <Label
-                                    Text="{Binding Value}"
-                                    FontAttributes="Bold"
-                                    FontSize="26" />
-                                <Label
-                                    Text="{Binding Label}"
-                                    Style="{StaticResource FeatureMutedLabel}" />
+                        <Border Margin="0,0,10,10" Padding="15" MinimumWidthRequest="150" FlexLayout.Grow="1" Style="{StaticResource AetherCard}">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding Value}" TextColor="{Binding Accent}" FontSize="29" FontAttributes="Bold" />
+                                <Label Text="{Binding Label}" Style="{StaticResource FeatureMutedLabel}" />
                             </VerticalStackLayout>
                         </Border>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </FlexLayout>
 
-            <Label
-                Text="Ostatnie wyniki"
-                Style="{StaticResource FeatureSectionTitle}"
-                SemanticProperties.HeadingLevel="Level2" />
-            <VerticalStackLayout
-                Spacing="10"
-                BindableLayout.ItemsSource="{Binding RecentResults}">
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Filters}">
+                    <BindableLayout.ItemTemplate><DataTemplate x:DataType="x:String"><Border Style="{StaticResource AetherChip}"><Label Text="{Binding .}" TextColor="#C5CEE5" /></Border></DataTemplate></BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <Border Style="{StaticResource AetherCard}">
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Hit Rate" Style="{StaticResource AetherSectionLabel}" />
+                            <Label Text="Rolling completed predictions" Style="{StaticResource FeatureMutedLabel}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding HitRate}" TextColor="#52D7A7" FontSize="28" FontAttributes="Bold" />
+                    </Grid>
+                    <Grid HeightRequest="190">
+                        <BoxView HeightRequest="1" Color="#26324D" VerticalOptions="Start" />
+                        <BoxView HeightRequest="1" Color="#26324D" VerticalOptions="Center" />
+                        <BoxView HeightRequest="1" Color="#26324D" VerticalOptions="End" />
+                        <Path Data="M 0,142 C 48,128 70,155 112,112 C 152,71 186,113 226,75 C 270,34 310,78 350,42 C 390,18 430,31 468,14"
+                              Stroke="#657EFF" StrokeThickness="5" Aspect="Uniform" HorizontalOptions="Fill" VerticalOptions="Fill" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*,*,*">
+                        <Label Text="APR" Style="{StaticResource FeatureMutedLabel}" />
+                        <Label Grid.Column="1" Text="MAY" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="2" Text="JUN" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="3" Text="JUL" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="End" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Style="{StaticResource AetherCard}">
+                    <VerticalStackLayout Spacing="13">
+                        <Label Text="Results by Trial Count" Style="{StaticResource FeatureCardTitle}" />
+                        <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="12" ColumnSpacing="10">
+                            <Label Text="4–6" Style="{StaticResource FeatureMutedLabel}" /><ProgressBar Grid.Column="1" Progress="0.58" ProgressColor="#8B5CF6" />
+                            <Label Grid.Row="1" Text="7–9" Style="{StaticResource FeatureMutedLabel}" /><ProgressBar Grid.Row="1" Grid.Column="1" Progress="0.71" ProgressColor="#536FFF" />
+                            <Label Grid.Row="2" Text="10+" Style="{StaticResource FeatureMutedLabel}" /><ProgressBar Grid.Row="2" Grid.Column="1" Progress="0.76" ProgressColor="#39D8FF" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource AetherCard}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Prediction Breakdown" Style="{StaticResource FeatureCardTitle}" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="13">
+                            <Border WidthRequest="92" HeightRequest="92" Padding="0" Stroke="#52D7A7" StrokeThickness="12" StrokeShape="RoundRectangle 46">
+                                <Label Text="24" HorizontalOptions="Center" VerticalOptions="Center" FontSize="24" FontAttributes="Bold" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="6">
+                                <Label Text="●  Hits  16" TextColor="#52D7A7" />
+                                <Label Text="●  Misses  6" TextColor="#FF7084" />
+                                <Label Text="●  No Prediction  2" TextColor="#B69BFF" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Recent Performance" Style="{StaticResource AetherSectionLabel}" />
+            <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding RecentResults}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="statistics:RecentResultViewModel">
-                        <Border Style="{StaticResource FeatureCard}">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="16" />
-                            </Border.StrokeShape>
-                            <Grid
-                                RowDefinitions="Auto,Auto"
-                                ColumnDefinitions="*,Auto"
-                                RowSpacing="4">
-                                <Label
-                                    Text="{Binding Name}"
-                                    Style="{StaticResource FeatureCardTitle}" />
-                                <Label
-                                    Grid.Column="1"
-                                    Text="{Binding Result}"
-                                    FontAttributes="Bold"
-                                    FontSize="12"
-                                    TextColor="{AppThemeBinding Light=#3C6F74, Dark=#8FC5C4}" />
-                                <Label
-                                    Grid.Row="1"
-                                    Text="{Binding Date}"
-                                    Style="{StaticResource FeatureMutedLabel}" />
+                        <Border Style="{StaticResource AetherCard}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <Border Style="{StaticResource AetherIconWell}"><Label Text="◈" TextColor="#7892FF" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2"><Label Text="{Binding Name}" FontAttributes="Bold" /><Label Text="{Binding Date}" Style="{StaticResource FeatureMutedLabel}" /></VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding Result}" FontAttributes="Bold" TextColor="#8EA6FF" VerticalOptions="Center" />
                             </Grid>
                         </Border>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
-            <BoxView HeightRequest="12" Opacity="0" />
+            <Label Text="Preview values only; statistics will be reconstructed from persisted projects." Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

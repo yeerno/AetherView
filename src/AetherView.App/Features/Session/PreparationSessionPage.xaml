@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AetherView.App.Features.Session.PreparationSessionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:session="clr-namespace:AetherView.App.Features.Session"
+    x:DataType="session:PreparationSessionViewModel"
+    Shell.NavBarIsVisible="False"
+    Title="Prepare Session">
+
+    <ContentPage.Background>
+        <StaticResource Key="AetherPageBackground" />
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22,28,22,38" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Fill">
+            <VerticalStackLayout Spacing="3">
+                <Label Text="AETHER VIEW" Style="{StaticResource FeatureEyebrowLabel}" />
+                <Label Text="Prepare Session" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="{Binding ProjectName}" Style="{StaticResource FeaturePageSubtitle}" />
+            </VerticalStackLayout>
+
+            <Border Padding="16" BackgroundColor="#111D38" Stroke="#355286" StrokeShape="RoundRectangle 17">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Label Text="◉" TextColor="#8EA6FF" FontSize="22" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                        <Label Text="Blind protocol active" TextColor="#DCE4FF" FontAttributes="Bold" />
+                        <Label Text="Target assignments remain protected during preparation and the entire session." Style="{StaticResource FeatureMutedLabel}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource AetherCard}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Audio track" Style="{StaticResource AetherSectionLabel}" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Border Style="{StaticResource AetherIconWell}">
+                            <Label Text="♫" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="{Binding AudioTrack}" FontAttributes="Bold" />
+                            <Label Text="Audio playback will be connected in Stage 10" Style="{StaticResource FeatureMutedLabel}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="2" Text="Change" Style="{StaticResource AetherOutlineButton}" IsEnabled="False" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Style="{StaticResource AetherCard}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Session duration" Style="{StaticResource FeatureCardTitle}" />
+                        <Label Text="{Binding SessionDuration, StringFormat='{0:0} min'}" TextColor="#8EA6FF" FontSize="25" FontAttributes="Bold" />
+                        <Slider Minimum="5" Maximum="45" Value="{Binding SessionDuration}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource AetherCard}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Planned trials" Style="{StaticResource FeatureCardTitle}" />
+                        <Label Text="{Binding PlannedTrials}" TextColor="#B69BFF" FontSize="25" FontAttributes="Bold" />
+                        <Label Text="Defined by the locked protocol" Style="{StaticResource FeatureMutedLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Environment checklist" Style="{StaticResource AetherSectionLabel}" />
+            <Border Style="{StaticResource AetherCard}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*"><CheckBox IsChecked="{Binding IsQuietPlaceReady}" /><Label Grid.Column="1" Text="Quiet and comfortable place" VerticalOptions="Center" /></Grid>
+                    <Grid ColumnDefinitions="Auto,*"><CheckBox IsChecked="{Binding AreNotificationsOff}" /><Label Grid.Column="1" Text="Phone notifications are silenced" VerticalOptions="Center" /></Grid>
+                    <Grid ColumnDefinitions="Auto,*"><CheckBox IsChecked="{Binding IsWaterReady}" /><Label Grid.Column="1" Text="Water and drawing posture are ready" VerticalOptions="Center" /></Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Quick checks" Style="{StaticResource AetherSectionLabel}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Style="{StaticResource AetherCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="✎" TextColor="#52D7A7" FontSize="25" />
+                        <Label Text="Note template" Style="{StaticResource FeatureCardTitle}" />
+                        <Label Text="Ready for session notes" Style="{StaticResource FeatureMutedLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource AetherCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="⌁" TextColor="#39D8FF" FontSize="25" />
+                        <Label Text="Drawing canvas" Style="{StaticResource FeatureCardTitle}" />
+                        <Label Text="Visual preview; persistence follows in Stage 6" Style="{StaticResource FeatureMutedLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Button Text="Start Session  →" Command="{Binding StartSessionCommand}" Style="{StaticResource AetherPrimaryButton}" />
+            <Button Text="Save for later" Style="{StaticResource AetherOutlineButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
