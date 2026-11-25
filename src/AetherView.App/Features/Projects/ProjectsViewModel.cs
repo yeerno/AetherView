@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using AetherView.App.Services.Navigation;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -7,12 +8,22 @@ namespace AetherView.App.Features.Projects;
 public sealed partial class ProjectsViewModel : ObservableObject
 {
     private readonly IWorkflowPreviewNavigationService? navigationService;
+    private readonly IReadOnlyList<ProjectListItemViewModel> allProjects = SampleProjects.All;
 
     public ProjectsViewModel()
     {
+        Filters =
+        [
+            new ProjectFilterViewModel("All", null, true),
+            new ProjectFilterViewModel("Active", ProjectFilterGroup.Active, false),
+            new ProjectFilterViewModel("Awaiting Feedback", ProjectFilterGroup.AwaitingFeedback, false),
+            new ProjectFilterViewModel("Completed", ProjectFilterGroup.Completed, false)
+        ];
+        ApplyFilter();
     }
 
     public ProjectsViewModel(IWorkflowPreviewNavigationService navigationService)
+        : this()
     {
         ArgumentNullException.ThrowIfNull(navigationService);
         this.navigationService = navigationService;
@@ -21,18 +32,30 @@ public sealed partial class ProjectsViewModel : ObservableObject
     [ObservableProperty]
     public partial string SearchText { get; set; } = string.Empty;
 
-    public IReadOnlyList<string> Filters { get; } =
-        ["All", "Active", "Awaiting Feedback", "Completed"];
+    public IReadOnlyList<ProjectFilterViewModel> Filters { get; }
 
-    public IReadOnlyList<ProjectListItemViewModel> Projects { get; } =
-    [
-        new("Wimbledon Final", "Tennis", "Awaiting Feedback", "14 Jul · 15:00", "Feedback 18:30", "8 / 8 trials", 1.0, "#FFB65A"),
-        new("Market Close Direction", "Finance", "Judging", "15 Jul · 16:00", "Feedback 17:15", "6 / 8 trials", 0.75, "#B69BFF"),
-        new("Championship Match", "Football", "Session Active", "16 Jul · 20:00", "Feedback 22:30", "3 / 10 trials", 0.3, "#52D7A7"),
-        new("Election Runoff", "Politics", "Protocol Locked", "18 Jul · 08:00", "Feedback 23:00", "0 / 6 trials", 0.05, "#7892FF"),
-        new("Training Session 12", "Training", "Draft", "20 Jul · 12:00", "Not scheduled", "0 / 8 trials", 0.0, "#96A3BE"),
-        new("Wimbledon Semi-final", "Tennis", "Completed · Hit", "11 Jul · 14:00", "Revealed 17:42", "8 / 8 trials", 1.0, "#52D7A7")
-    ];
+    public ObservableCollection<ProjectListItemViewModel> Projects { get; } = [];
+
+    partial void OnSearchTextChanged(string value)
+    {
+        ApplyFilter();
+    }
+
+    [RelayCommand]
+    private void SelectFilter(ProjectFilterViewModel? filter)
+    {
+        if (filter is null)
+        {
+            return;
+        }
+
+        foreach (ProjectFilterViewModel candidate in Filters)
+        {
+            candidate.IsSelected = ReferenceEquals(candidate, filter);
+        }
+
+        ApplyFilter();
+    }
 
     [RelayCommand(AllowConcurrentExecutions = false)]
     private Task CreateProjectAsync(CancellationToken cancellationToken)
@@ -41,14 +64,36 @@ public sealed partial class ProjectsViewModel : ObservableObject
             WorkflowPreviewDestination.NewProject,
             cancellationToken) ?? Task.CompletedTask;
     }
+
+    private void ApplyFilter()
+    {
+        ProjectFilterGroup? group = Filters.FirstOrDefault(filter => filter.IsSelected)?.Group;
+        string query = SearchText.Trim();
+
+        IEnumerable<ProjectListItemViewModel> matches = allProjects
+            .Where(project => group is null || project.Group == group)
+            .Where(project => query.Length == 0
+                || project.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase)
+                || project.Category.Contains(query, StringComparison.CurrentCultureIgnoreCase));
+
+        Projects.Clear();
+
+        foreach (ProjectListItemViewModel project in matches)
+        {
+            Projects.Add(project);
+        }
+    }
 }
 
-public sealed record ProjectListItemViewModel(
-    string Name,
-    string EventType,
-    string Status,
-    string EventTime,
-    string FeedbackTime,
-    string TrialProgress,
-    double Progress,
-    string Accent);
+public sealed partial class ProjectFilterViewModel(
+    string title,
+    ProjectFilterGroup? group,
+    bool isSelected) : ObservableObject
+{
+    public string Title { get; } = title;
+
+    public ProjectFilterGroup? Group { get; } = group;
+
+    [ObservableProperty]
+    public partial bool IsSelected { get; set; } = isSelected;
+}

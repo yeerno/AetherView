@@ -12,6 +12,9 @@ public partial class App : Application
 
         InitializeComponent();
 
+        // The Docs/Layout mockups are dark-only, so the app opts into the dark palette.
+        UserAppTheme = AppTheme.Dark;
+
         this.services = services;
     }
 

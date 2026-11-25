@@ -34,6 +34,8 @@ public static class MauiProgram
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                fonts.AddFont("CrimsonText-Regular.ttf", "SerifRegular");
+                fonts.AddFont("CrimsonText-SemiBold.ttf", "SerifSemibold");
             });
 
         builder.Services.AddSingleton<IClock, SystemClock>();

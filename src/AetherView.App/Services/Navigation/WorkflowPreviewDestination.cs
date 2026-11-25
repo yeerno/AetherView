@@ -8,5 +8,7 @@ public enum WorkflowPreviewDestination
     Session,
     Judging,
     Prediction,
-    Feedback
+    Feedback,
+    Projects,
+    Back
 }

@@ -5,91 +5,149 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:judging="clr-namespace:AetherView.App.Features.Judging"
     x:DataType="judging:JudgingViewModel"
-    Shell.NavBarIsVisible="True"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark={StaticResource LayoutPageColor}}"
     Title="Self-Judging">
 
-    <ContentPage.Background><StaticResource Key="AetherPageBackground" /></ContentPage.Background>
-
     <ScrollView>
-        <VerticalStackLayout Padding="22,27,22,38" Spacing="18" MaximumWidthRequest="900" HorizontalOptions="Fill">
-            <Grid ColumnDefinitions="*,Auto">
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="Self-Judging" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
-                    <Label Text="{Binding ProjectName}" Style="{StaticResource FeatureMutedLabel}" />
+        <VerticalStackLayout Padding="18,22,18,28" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                <Border Style="{StaticResource LayoutIconWell}" WidthRequest="64" HeightRequest="64" StrokeShape="RoundRectangle 32" Stroke="#4F63D9">
+                    <Label Text="✦" FontSize="32" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                    <Label Text="Self-Judging" Style="{StaticResource LayoutPageTitle}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="{Binding TrialCounter}" Style="{StaticResource LayoutEyebrow}" FontSize="16" CharacterSpacing="2" />
                 </VerticalStackLayout>
-                <Border Grid.Column="1" Style="{StaticResource AetherChip}" VerticalOptions="Center">
-                    <Label Text="{Binding TrialCounter}" TextColor="#AFC0FF" FontAttributes="Bold" />
+                <Border Grid.Column="2" Style="{StaticResource LayoutRoundButton}">
+                    <Label Text="•••" FontSize="18" Style="{StaticResource LayoutIconGlyph}" />
                 </Border>
             </Grid>
 
-            <Border Padding="15" BackgroundColor="#111D38" Stroke="#355286" StrokeShape="RoundRectangle 16">
-                <Label Text="Compare your trial material with both neutral images. Outcome labels and the warm/cold mapping remain hidden." TextColor="#AEBDE0" />
+            <Border Style="{StaticResource LayoutPanel}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" VerticalOptions="Start" StrokeShape="RoundRectangle 14"><Label Text="▤" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Your trial note" TextColor="#8A7BFF" FontSize="15" />
+                            <Label Text="{Binding TrialNotes}" Style="{StaticResource LayoutBody}" FontSize="16" />
+                            <Label Text="{Binding TrialTimestamp}" Style="{StaticResource LayoutMuted}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6" WidthRequest="120">
+                        <Label Text="Your Sketch" TextColor="#8A7BFF" FontSize="15" />
+                        <Border HeightRequest="86" BackgroundColor="#E9E4D8" Stroke="Transparent" StrokeShape="RoundRectangle 8">
+                            <Label Text="∿" FontSize="40" TextColor="#5E5A52" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
             </Border>
 
-            <Label Text="Your trial" Style="{StaticResource AetherSectionLabel}" />
-            <Border Style="{StaticResource AetherCard}">
-                <Grid ColumnDefinitions="*,190" ColumnSpacing="15">
-                    <VerticalStackLayout Spacing="7">
-                        <Label Text="NOTES" Style="{StaticResource FeatureEyebrowLabel}" />
-                        <Label Text="{Binding TrialNotes}" TextColor="#D7DFF2" LineHeight="1.25" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <Border Style="{StaticResource LayoutPanel}" Padding="12">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Image 1" Style="{StaticResource LayoutCardTitle}" HorizontalTextAlignment="Center" />
+                        <Border HeightRequest="300" Stroke="Transparent" StrokeShape="RoundRectangle 12" SemanticProperties.Description="Image 1">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#5B3A5E" Offset="0.0" />
+                                    <GradientStop Color="#2A3A66" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Label Text="1" FontFamily="SerifSemibold" FontSize="64" TextColor="#FFFFFF" Opacity="0.35" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
                     </VerticalStackLayout>
-                    <Border Grid.Column="1" HeightRequest="135" BackgroundColor="#0C1428" Stroke="#324363" StrokeShape="RoundRectangle 13">
-                        <Grid>
-                            <Path Data="M 10,90 C 45,85 56,30 96,57 C 124,76 141,29 180,20" Stroke="#B6C1DF" StrokeThickness="3" Aspect="Uniform" />
-                            <Label Text="SKETCH" Style="{StaticResource FeatureEyebrowLabel}" HorizontalOptions="End" VerticalOptions="End" Margin="8" />
-                        </Grid>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource LayoutPanel}" Padding="12">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Image 2" Style="{StaticResource LayoutCardTitle}" HorizontalTextAlignment="Center" />
+                        <Border HeightRequest="300" Stroke="Transparent" StrokeShape="RoundRectangle 12" SemanticProperties.Description="Image 2">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#2F5B73" Offset="0.0" />
+                                    <GradientStop Color="#3B2F78" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Label Text="2" FontFamily="SerifSemibold" FontSize="64" TextColor="#FFFFFF" Opacity="0.35" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Best match" Style="{StaticResource LayoutHeading}" SemanticProperties.HeadingLevel="Level2" />
+
+            <Border Style="{StaticResource LayoutPanel}" Padding="0" StrokeShape="RoundRectangle 18">
+                <Grid ColumnDefinitions="*,*">
+                    <Border Padding="14,18" BackgroundColor="Transparent" Stroke="Transparent" StrokeShape="RoundRectangle 18" SemanticProperties.Description="Select Image 1">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding FirstImageSelected}" Value="True">
+                                <Setter Property="BackgroundColor" Value="#211C57" />
+                                <Setter Property="Stroke" Value="#5B4FE0" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectImageCommand}" CommandParameter="1" />
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="14" HorizontalOptions="Center">
+                            <Border WidthRequest="40" HeightRequest="40" Padding="0" BackgroundColor="#6A4DE8" Stroke="Transparent" StrokeShape="RoundRectangle 20" IsVisible="{Binding FirstImageSelected}">
+                                <Label Text="✓" TextColor="White" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Image 1" Style="{StaticResource LayoutCardTitle}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Padding="14,18" BackgroundColor="Transparent" Stroke="Transparent" StrokeShape="RoundRectangle 18" SemanticProperties.Description="Select Image 2">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding SecondImageSelected}" Value="True">
+                                <Setter Property="BackgroundColor" Value="#211C57" />
+                                <Setter Property="Stroke" Value="#5B4FE0" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectImageCommand}" CommandParameter="2" />
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="14" HorizontalOptions="Center">
+                            <Border WidthRequest="40" HeightRequest="40" Padding="0" BackgroundColor="#6A4DE8" Stroke="Transparent" StrokeShape="RoundRectangle 20" IsVisible="{Binding SecondImageSelected}">
+                                <Label Text="✓" TextColor="White" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Image 2" Style="{StaticResource LayoutCardTitle}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
                     </Border>
                 </Grid>
             </Border>
 
-            <Label Text="Which image is the best match?" Style="{StaticResource AetherSectionLabel}" />
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Border Padding="9" Stroke="#6D83FF" StrokeThickness="3" BackgroundColor="#111A30" StrokeShape="RoundRectangle 20">
-                    <VerticalStackLayout Spacing="10">
-                        <Border HeightRequest="285" BackgroundColor="#17243C" StrokeThickness="0" StrokeShape="RoundRectangle 14">
-                            <Grid>
-                                <BoxView Background="#21345A" WidthRequest="95" HeightRequest="220" Rotation="32" HorizontalOptions="Start" VerticalOptions="Center" Margin="20" />
-                                <Border WidthRequest="105" HeightRequest="105" BackgroundColor="#6D83FF" StrokeThickness="0" StrokeShape="RoundRectangle 53" HorizontalOptions="End" VerticalOptions="Start" Margin="18">
-                                    <Label Text="✦" FontSize="42" HorizontalOptions="Center" VerticalOptions="Center" />
-                                </Border>
-                                <Label Text="1" FontSize="54" FontAttributes="Bold" Opacity="0.35" HorizontalOptions="Center" VerticalOptions="Center" SemanticProperties.Description="Neutral image one" />
-                            </Grid>
-                        </Border>
-                        <RadioButton Content="Image 1" IsChecked="{Binding FirstImageSelected}" GroupName="JudgementImage" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border Grid.Column="1" Padding="9" Style="{StaticResource AetherCard}">
-                    <VerticalStackLayout Spacing="10">
-                        <Border HeightRequest="285" BackgroundColor="#291D35" StrokeThickness="0" StrokeShape="RoundRectangle 14">
-                            <Grid>
-                                <BoxView Background="#6B3D63" HeightRequest="90" Rotation="-18" VerticalOptions="End" Margin="-20,0" />
-                                <Border WidthRequest="120" HeightRequest="120" BackgroundColor="#B86A8A" StrokeThickness="0" StrokeShape="RoundRectangle 18" Rotation="20" HorizontalOptions="Center" VerticalOptions="Center" />
-                                <Label Text="2" FontSize="54" FontAttributes="Bold" Opacity="0.35" HorizontalOptions="Center" VerticalOptions="Center" SemanticProperties.Description="Neutral image two" />
-                            </Grid>
-                        </Border>
-                        <RadioButton Content="Image 2" IsChecked="{Binding SecondImageSelected}" GroupName="JudgementImage" />
-                    </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="Confidence" Style="{StaticResource LayoutHeading}" />
+                    <Label Text="ⓘ" TextColor="#8EA6FF" FontSize="20" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <Border Grid.Column="1" Style="{StaticResource LayoutChip}" Padding="16,6" StrokeShape="RoundRectangle 10">
+                    <Label Text="{Binding ConfidenceDisplay}" TextColor="#8A7BFF" FontSize="22" FontFamily="SerifSemibold" />
                 </Border>
             </Grid>
 
-            <Border Style="{StaticResource AetherCard}">
-                <VerticalStackLayout Spacing="11">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Confidence" Style="{StaticResource AetherSectionLabel}" />
-                        <Border Grid.Column="1" Style="{StaticResource AetherChip}"><Label Text="{Binding ConfidenceDisplay}" TextColor="#AFC0FF" FontSize="18" FontAttributes="Bold" /></Border>
-                    </Grid>
-                    <Slider Minimum="0.1" Maximum="4" Value="{Binding Confidence}" />
-                    <Grid ColumnDefinitions="*,Auto"><Label Text="0.1 · weak signal" Style="{StaticResource FeatureMutedLabel}" /><Label Grid.Column="1" Text="4.0 · strong signal" Style="{StaticResource FeatureMutedLabel}" /></Grid>
-                </VerticalStackLayout>
-            </Border>
+            <VerticalStackLayout Spacing="4">
+                <Slider Minimum="0.1" Maximum="4.0" Value="{Binding Confidence}" Style="{StaticResource LayoutSlider}" SemanticProperties.Description="Confidence" />
+                <Grid ColumnDefinitions="*,*,*">
+                    <VerticalStackLayout>
+                        <Label Text="0.1" FontFamily="SerifSemibold" FontSize="20" Style="{StaticResource LayoutBody}" />
+                        <Label Text="Low confidence" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="2.0" FontFamily="SerifSemibold" FontSize="20" Style="{StaticResource LayoutBody}" HorizontalTextAlignment="Center" />
+                        <Label Text="Moderate" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2">
+                        <Label Text="4.0" FontFamily="SerifSemibold" FontSize="20" Style="{StaticResource LayoutBody}" HorizontalTextAlignment="End" />
+                        <Label Text="Very confident" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="End" />
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
 
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
-                <Button Text="Previous" Style="{StaticResource AetherOutlineButton}" />
-                <Button Grid.Column="1" Text="Save" Style="{StaticResource AetherOutlineButton}" />
-                <Button Grid.Column="2" Text="Prediction" Command="{Binding OpenPredictionCommand}" Style="{StaticResource AetherPrimaryButton}" />
+            <Grid ColumnDefinitions="*,*,1.35*" ColumnSpacing="10" Margin="0,6,0,0">
+                <Button Text="← Previous" Style="{StaticResource LayoutOutlineButton}" FontSize="14" Padding="4,10" Command="{Binding PreviousTrialCommand}" />
+                <Button Grid.Column="1" Text="Save" Style="{StaticResource LayoutOutlineButton}" FontSize="14" Padding="4,10" Command="{Binding SaveCommand}" />
+                <Button Grid.Column="2" Text="{Binding NextText}" Style="{StaticResource LayoutPrimaryButton}" FontSize="16" Command="{Binding NextTrialCommand}" />
             </Grid>
-            <Label Text="Preview layout · scoring and image loading are not connected yet" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

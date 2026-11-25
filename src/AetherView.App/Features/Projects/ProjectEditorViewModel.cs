@@ -4,48 +4,71 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace AetherView.App.Features.Projects;
 
-public sealed partial class ProjectEditorViewModel : ObservableObject
+public sealed partial class ProjectEditorViewModel : WorkflowViewModelBase
 {
-    private readonly IWorkflowPreviewNavigationService? navigationService;
-
     public ProjectEditorViewModel()
+        : this(null)
     {
     }
 
-    public ProjectEditorViewModel(IWorkflowPreviewNavigationService navigationService)
+    public ProjectEditorViewModel(IWorkflowPreviewNavigationService? navigationService)
+        : base(navigationService)
     {
-        ArgumentNullException.ThrowIfNull(navigationService);
-        this.navigationService = navigationService;
+        DateTime start = DateTime.Today.AddDays(1);
+
+        EventStartDate = start;
+        EventStartTime = new TimeSpan(10, 0, 0);
+        FeedbackDate = start.AddDays(1);
+        FeedbackTime = new TimeSpan(10, 0, 0);
     }
 
-    [ObservableProperty]
-    public partial string Name { get; set; } = "Mecz pokazowy";
+    public IReadOnlyList<string> EventTypes { get; } =
+        ["Sports", "Finance / Markets", "Politics", "Technology", "Environment", "Other"];
+
+    public IReadOnlyList<string> ProtocolSummary { get; } =
+        ["Offline", "Blind Assignment", "Manual Feedback"];
 
     [ObservableProperty]
-    public partial string EventType { get; set; } = "Sports";
+    public partial string Name { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string Question { get; set; } =
-        "Który zawodnik wygra spotkanie?";
+    [NotifyPropertyChangedFor(nameof(IsEventTypeMissing))]
+    public partial string? EventType { get; set; }
+
+    public bool IsEventTypeMissing => EventType is null;
 
     [ObservableProperty]
-    public partial string OutcomeAName { get; set; } = "Zawodnik A";
+    public partial string Question { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string OutcomeBName { get; set; } = "Zawodnik B";
+    public partial string OutcomeAName { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial int PlannedTrialCount { get; set; } = 8;
+    public partial string OutcomeBName { get; set; } = string.Empty;
 
-    public string EventStartsAtDisplay { get; } = "30.07.2026 · 18:00";
+    [ObservableProperty]
+    public partial DateTime EventStartDate { get; set; }
 
-    public string FeedbackAvailableAtDisplay { get; } = "30.07.2026 · 21:30";
+    [ObservableProperty]
+    public partial TimeSpan EventStartTime { get; set; }
+
+    [ObservableProperty]
+    public partial DateTime FeedbackDate { get; set; }
+
+    [ObservableProperty]
+    public partial TimeSpan FeedbackTime { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PlannedTrialCount))]
+    public partial double PlannedTrialsValue { get; set; } = 12;
+
+    public int PlannedTrialCount => (int)Math.Round(PlannedTrialsValue);
+
+    public bool CanSaveDraft => false;
 
     [RelayCommand(AllowConcurrentExecutions = false)]
     private Task ContinueAsync(CancellationToken cancellationToken)
     {
-        return navigationService?.NavigateAsync(
-            WorkflowPreviewDestination.LockProtocol,
-            cancellationToken) ?? Task.CompletedTask;
+        return NavigateAsync(WorkflowPreviewDestination.LockProtocol, cancellationToken);
     }
 }

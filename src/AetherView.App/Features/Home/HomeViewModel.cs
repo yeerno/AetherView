@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using AetherView.App.Features.Projects;
 using AetherView.App.Services.Navigation;
 using AetherView.App.Services.Projects;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -26,9 +27,35 @@ public partial class HomeViewModel : ObservableObject
 
         this.recentProjectService = recentProjectService;
         this.navigationService = navigationService;
+
+        foreach (ProjectListItemViewModel sample in SampleProjects.All
+            .Where(project => project.Group is not ProjectFilterGroup.Completed)
+            .Take(3))
+        {
+            ActiveProjects.Add(sample);
+        }
     }
 
     public ObservableCollection<RecentSessionItemViewModel> RecentSessions { get; } = [];
+
+    public ObservableCollection<ProjectListItemViewModel> ActiveProjects { get; } = [];
+
+    public IReadOnlyList<HomeSummaryItemViewModel> Summary { get; } =
+    [
+        new(0, "✓", "Completed Projects", "24", "Total", "#5AA8FF"),
+        new(1, "◎", "Hit Rate", "67%", "Overall", "#39D8FF"),
+        new(2, "▭", "Pending Feedback", "8", "Projects", "#B69BFF"),
+        new(3, "◌", "No Prediction", "12%", "Of Trials", "#7EA6FF")
+    ];
+
+    public IReadOnlyList<double> HitRateTrend { get; } =
+        [0.38, 0.45, 0.58, 0.72, 0.55, 0.43, 0.5, 0.58, 0.67, 0.6, 0.67, 0.72];
+
+    public IReadOnlyList<HomeResultItemViewModel> RecentResults { get; } =
+    [
+        new("Renewable Energy Policy", "Completed May 18, 2025", "Hit", "72%", true, "#52D7A7", "❦"),
+        new("Mars Mission Launch Window", "Completed May 15, 2025", "Miss", "38%", false, "#FF7084", "➶")
+    ];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasEmptyState))]
@@ -93,6 +120,18 @@ public partial class HomeViewModel : ObservableObject
                 RecentSessions.Add(session);
             }
 
+            if (projects.Count > 0)
+            {
+                ActiveProjects.Clear();
+
+                foreach (RecentProjectSummary project in projects
+                    .OrderByDescending(project => project.UpdatedAt)
+                    .Take(3))
+                {
+                    ActiveProjects.Add(ProjectListItemViewModel.FromSummary(project));
+                }
+            }
+
             OnPropertyChanged(nameof(HasEmptyState));
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -117,3 +156,20 @@ public partial class HomeViewModel : ObservableObject
             ?? Task.CompletedTask;
     }
 }
+
+public sealed record HomeSummaryItemViewModel(
+    int Column,
+    string Glyph,
+    string Title,
+    string Value,
+    string Caption,
+    string Accent);
+
+public sealed record HomeResultItemViewModel(
+    string Name,
+    string CompletedOn,
+    string Outcome,
+    string Score,
+    bool IsHit,
+    string Accent,
+    string Glyph);

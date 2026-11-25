@@ -6,91 +6,161 @@
     xmlns:session="clr-namespace:AetherView.App.Features.Session"
     x:DataType="session:PreparationSessionViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark=#030918}"
-    Title="Prepare Session">
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark={StaticResource LayoutPageColor}}"
+    Title="Session">
 
     <ScrollView>
-        <VerticalStackLayout Padding="22,28,22,38" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Fill">
-            <VerticalStackLayout Spacing="3">
-                <Label Text="AETHER VIEW" Style="{StaticResource FeatureEyebrowLabel}" />
-                <Label Text="Prepare Session" Style="{StaticResource DashboardTitle}" SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="{Binding ProjectName}" Style="{StaticResource FeaturePageSubtitle}" />
-            </VerticalStackLayout>
+        <VerticalStackLayout Padding="18,22,18,28" Spacing="14" MaximumWidthRequest="720" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <Border Style="{StaticResource LayoutIconWell}" WidthRequest="64" HeightRequest="64" StrokeShape="RoundRectangle 32" Stroke="#4F63D9">
+                    <Label Text="✦" FontSize="32" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                    <Label Text="Prepare Session" Style="{StaticResource LayoutPageTitle}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="{Binding ProjectName}" Style="{StaticResource LayoutEyebrow}" FontSize="16" CharacterSpacing="2" />
+                </VerticalStackLayout>
+            </Grid>
 
-            <Border Style="{StaticResource PreviewBadge}"><Label Style="{StaticResource PreviewBadgeLabel}" /></Border>
-
-            <Border Padding="16" BackgroundColor="{AppThemeBinding Light=#EAF0FF, Dark=#111D38}" Stroke="{AppThemeBinding Light=#CDDAF5, Dark=#355286}" StrokeShape="RoundRectangle 17">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                    <Label Text="◉" TextColor="#8EA6FF" FontSize="22" />
+            <Border Style="{StaticResource LayoutPanel}" BackgroundColor="#14120F" Stroke="#4A3B1B">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                    <Label Text="🛡" FontSize="34" VerticalOptions="Center" />
                     <VerticalStackLayout Grid.Column="1" Spacing="3">
-                        <Label Text="Blind protocol active" TextColor="{AppThemeBinding Light=#263F7E, Dark=#DCE4FF}" FontAttributes="Bold" />
-                        <Label Text="Target assignments remain protected during preparation and the entire session." Style="{StaticResource FeatureMutedLabel}" />
+                        <Label Text="Target assignment remains hidden" Style="{StaticResource LayoutCardTitle}" FontSize="20" />
+                        <Label Text="Warm / Cold allocation is private and revealed after completion." Style="{StaticResource LayoutMuted}" FontSize="14" />
                     </VerticalStackLayout>
                 </Grid>
             </Border>
 
-            <Border Style="{StaticResource DashboardCard}">
-                <VerticalStackLayout Spacing="14">
-                    <Label Text="Audio track" Style="{StaticResource DashboardSection}" SemanticProperties.HeadingLevel="Level2" />
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                        <Border Style="{StaticResource DashboardIcon}">
-                            <Label Text="♫" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="12">
+                <Border Style="{StaticResource LayoutPanel}">
+                    <VerticalStackLayout Spacing="8">
+                        <HorizontalStackLayout Spacing="10">
+                            <Border Style="{StaticResource LayoutIconWell}" WidthRequest="38" HeightRequest="38" StrokeShape="RoundRectangle 19"><Label Text="⫴" FontSize="18" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                            <Label Text="Audio Track" Style="{StaticResource LayoutBody}" FontSize="14" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Label Text="{Binding AudioTrack}" Style="{StaticResource LayoutHeading}" FontSize="24" />
+                        <Label Text="{Binding AudioSeries}" Style="{StaticResource LayoutMuted}" FontSize="15" />
+                        <Border Style="{StaticResource LayoutRowPanel}" Padding="12,10" StrokeShape="RoundRectangle 12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangeTrackCommand}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Change Track" Style="{StaticResource LayoutLink}" />
+                                <Label Grid.Column="1" Text="›" Style="{StaticResource LayoutMuted}" FontSize="18" />
+                            </Grid>
                         </Border>
-                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
-                            <Label Text="{Binding AudioTrack}" FontAttributes="Bold" />
-                            <Label Text="Audio playback will be connected in Stage 10" Style="{StaticResource FeatureMutedLabel}" />
-                        </VerticalStackLayout>
-                        <Button Grid.Column="2" Text="Change" Style="{StaticResource SecondaryActionButton}" IsEnabled="False" />
-                    </Grid>
-                </VerticalStackLayout>
-            </Border>
-
-            <FlexLayout Direction="Row" Wrap="Wrap" AlignItems="Stretch">
-                <Border Style="{StaticResource DashboardCard}" WidthRequest="240" MinimumWidthRequest="210" Margin="0,0,10,10" FlexLayout.Grow="1">
-                    <VerticalStackLayout Spacing="10">
-                        <Label Text="Session duration" Style="{StaticResource FeatureCardTitle}" />
-                        <Label Text="{Binding SessionDuration, StringFormat='{0:0} min'}" TextColor="#8EA6FF" FontSize="25" FontAttributes="Bold" />
-                        <Slider Minimum="5" Maximum="45" Value="{Binding SessionDuration}" SemanticProperties.Description="Długość sesji w minutach" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Style="{StaticResource DashboardCard}" WidthRequest="240" MinimumWidthRequest="210" Margin="0,0,0,10" FlexLayout.Grow="1">
-                    <VerticalStackLayout Spacing="10">
-                        <Label Text="Planned trials" Style="{StaticResource FeatureCardTitle}" />
-                        <Label Text="{Binding PlannedTrials}" TextColor="#B69BFF" FontSize="25" FontAttributes="Bold" />
-                        <Label Text="Defined by the locked protocol" Style="{StaticResource FeatureMutedLabel}" />
+
+                <Border Grid.Column="1" Grid.RowSpan="2" Style="{StaticResource LayoutPanel}">
+                    <VerticalStackLayout Spacing="14">
+                        <HorizontalStackLayout Spacing="10">
+                            <Border Style="{StaticResource LayoutIconWell}" WidthRequest="38" HeightRequest="38" StrokeShape="RoundRectangle 19"><Label Text="◷" FontSize="18" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                            <Label Text="Session Duration" Style="{StaticResource LayoutBody}" FontSize="14" VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="{Binding SessionDurationDisplay}" Style="{StaticResource LayoutValue}" FontSize="44" />
+                            <Label Text="minutes" Style="{StaticResource LayoutMuted}" FontSize="15" VerticalOptions="End" Margin="0,0,0,10" />
+                        </HorizontalStackLayout>
+                        <Slider Minimum="5" Maximum="20" Value="{Binding SessionDuration}" Style="{StaticResource LayoutSlider}" SemanticProperties.Description="Session duration in minutes" />
+                        <Grid ColumnDefinitions="*,*,*,*">
+                            <Label Text="5" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                            <Label Grid.Column="1" Text="10" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="2" Text="15" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="3" Text="20 min" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="End" />
+                        </Grid>
                     </VerticalStackLayout>
                 </Border>
-            </FlexLayout>
 
-            <Label Text="Environment checklist" Style="{StaticResource DashboardSection}" SemanticProperties.HeadingLevel="Level2" />
-            <Border Style="{StaticResource DashboardCard}">
+                <Border Grid.Row="1" Style="{StaticResource LayoutPanel}">
+                    <VerticalStackLayout Spacing="8">
+                        <HorizontalStackLayout Spacing="10">
+                            <Border Style="{StaticResource LayoutIconWell}" WidthRequest="38" HeightRequest="38" StrokeShape="RoundRectangle 19"><Label Text="▦" FontSize="16" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                            <Label Text="Planned Trials" Style="{StaticResource LayoutBody}" FontSize="14" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                                <Label Text="{Binding PlannedTrials}" Style="{StaticResource LayoutValue}" FontSize="32" />
+                                <Label Text="trials" Style="{StaticResource LayoutMuted}" FontSize="14" VerticalOptions="End" Margin="0,0,0,8" />
+                            </HorizontalStackLayout>
+                            <Border Grid.Column="1" Style="{StaticResource LayoutChip}" Padding="1" StrokeShape="RoundRectangle 20">
+                                <HorizontalStackLayout>
+                                    <Button Text="−" Command="{Binding DecreaseTrialsCommand}" BackgroundColor="Transparent" TextColor="#8A7BFF" FontSize="20" WidthRequest="34" MinimumWidthRequest="34" Padding="0" SemanticProperties.Description="Decrease planned trials" />
+                                    <Button Text="+" Command="{Binding IncreaseTrialsCommand}" BackgroundColor="Transparent" TextColor="#8A7BFF" FontSize="20" WidthRequest="34" MinimumWidthRequest="34" Padding="0" SemanticProperties.Description="Increase planned trials" />
+                                </HorizontalStackLayout>
+                            </Border>
+                        </Grid>
+                        <Label Text="{Binding EstimatedTime}" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource LayoutPanel}">
                 <VerticalStackLayout Spacing="10">
-                    <Grid ColumnDefinitions="Auto,*"><CheckBox IsChecked="{Binding IsQuietPlaceReady}" SemanticProperties.Description="Ciche i wygodne miejsce" /><Label Grid.Column="1" Text="Quiet and comfortable place" VerticalOptions="Center" /></Grid>
-                    <Grid ColumnDefinitions="Auto,*"><CheckBox IsChecked="{Binding AreNotificationsOff}" SemanticProperties.Description="Powiadomienia telefonu są wyciszone" /><Label Grid.Column="1" Text="Phone notifications are silenced" VerticalOptions="Center" /></Grid>
-                    <Grid ColumnDefinitions="Auto,*"><CheckBox IsChecked="{Binding IsWaterReady}" SemanticProperties.Description="Woda i miejsce do rysowania są gotowe" /><Label Grid.Column="1" Text="Water and drawing posture are ready" VerticalOptions="Center" /></Grid>
+                    <HorizontalStackLayout Spacing="10">
+                        <Border Style="{StaticResource LayoutIconWell}" WidthRequest="38" HeightRequest="38" StrokeShape="RoundRectangle 19"><Label Text="☰" FontSize="16" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <Label Text="Environment Checklist" Style="{StaticResource LayoutCardTitle}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Checklist}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="session:ChecklistItemViewModel">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Padding="0,4">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                                    </Grid.GestureRecognizers>
+                                    <Border WidthRequest="30" HeightRequest="30" Padding="0" BackgroundColor="Transparent" Stroke="#2EB5A8" StrokeShape="RoundRectangle 15" VerticalOptions="Center">
+                                        <Label Text="✓" TextColor="#52D7C7" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" IsVisible="{Binding IsChecked}" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                        <Label Text="{Binding Title}" Style="{StaticResource LayoutCardTitle}" FontSize="18" />
+                                        <Label Text="{Binding Description}" Style="{StaticResource LayoutMuted}" FontSize="13" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
 
-            <Label Text="Quick checks" Style="{StaticResource DashboardSection}" SemanticProperties.HeadingLevel="Level2" />
-            <FlexLayout Direction="Row" Wrap="Wrap" AlignItems="Stretch">
-                <Border Style="{StaticResource DashboardCard}" WidthRequest="240" MinimumWidthRequest="210" Margin="0,0,10,10" FlexLayout.Grow="1">
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="✎" TextColor="#52D7A7" FontSize="25" />
-                        <Label Text="Note template" Style="{StaticResource FeatureCardTitle}" />
-                        <Label Text="Ready for session notes" Style="{StaticResource FeatureMutedLabel}" />
-                    </VerticalStackLayout>
-                </Border>
-                <Border Style="{StaticResource DashboardCard}" WidthRequest="240" MinimumWidthRequest="210" Margin="0,0,0,10" FlexLayout.Grow="1">
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="⌁" TextColor="#39D8FF" FontSize="25" />
-                        <Label Text="Drawing canvas" Style="{StaticResource FeatureCardTitle}" />
-                        <Label Text="Visual preview; persistence follows in Stage 6" Style="{StaticResource FeatureMutedLabel}" />
-                    </VerticalStackLayout>
-                </Border>
-            </FlexLayout>
+            <Border Style="{StaticResource LayoutPanel}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Preview &amp; Test" Style="{StaticResource LayoutCardTitle}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Border Style="{StaticResource LayoutRowPanel}" HeightRequest="130">
+                            <VerticalStackLayout Spacing="8">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="▤" TextColor="#8A7BFF" />
+                                    <Label Text="Note Template Preview" Style="{StaticResource LayoutBody}" FontSize="13" />
+                                </HorizontalStackLayout>
+                                <Label Text="Trial Notes" Style="{StaticResource LayoutMuted}" FontSize="11" />
+                                <BoxView Style="{StaticResource LayoutDivider}" Margin="0,6,0,0" />
+                                <BoxView Style="{StaticResource LayoutDivider}" Margin="0,6,0,0" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource LayoutRowPanel}" HeightRequest="130">
+                            <VerticalStackLayout Spacing="8">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="✎" TextColor="#5AA8FF" />
+                                    <Label Text="Drawing Canvas Test" Style="{StaticResource LayoutBody}" FontSize="13" />
+                                </HorizontalStackLayout>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                    <Label Text="Tap to test your canvas" Style="{StaticResource LayoutMuted}" FontSize="12" VerticalOptions="Center" />
+                                    <Border Grid.Column="1" HeightRequest="70" BackgroundColor="Transparent" Stroke="#4F63D9" StrokeDashArray="3,3" StrokeShape="RoundRectangle 8">
+                                        <Label Text="∿" FontSize="30" TextColor="#5AA8FF" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="ⓘ" TextColor="#8A7BFF" VerticalOptions="Center" />
+                        <Label Text="You can adjust these settings before starting." TextColor="#8EA6FF" FontSize="14" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
 
-            <Button Text="Start Session  →" Command="{Binding StartSessionCommand}" Style="{StaticResource AetherPrimaryButton}" />
-            <Button Text="Save for later" Style="{StaticResource SecondaryActionButton}" />
+            <Button Text="✦  Start Session" Style="{StaticResource LayoutPrimaryButton}" Background="{StaticResource LayoutStartGradient}" CornerRadius="30" MinimumHeightRequest="64" FontFamily="SerifSemibold" FontSize="24" Command="{Binding StartSessionCommand}" />
+            <Button Text="Save for later" Style="{StaticResource LayoutGhostButton}" Command="{Binding SaveForLaterCommand}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

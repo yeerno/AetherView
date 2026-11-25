@@ -5,126 +5,50 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:start="clr-namespace:AetherView.App.Features.Start"
     x:DataType="start:StartViewModel"
-    Shell.NavBarIsVisible="True"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark={StaticResource LayoutPageColor}}"
     Title="Start">
 
-    <ContentPage.Background>
-        <StaticResource Key="AetherPageBackground" />
-    </ContentPage.Background>
-
     <ScrollView>
-        <VerticalStackLayout
-            Padding="24,30,24,38"
-            Spacing="22"
-            MaximumWidthRequest="820"
-            HorizontalOptions="Fill">
-            <VerticalStackLayout Spacing="7">
-                <Label Text="AETHER VIEW  ·  ARV WORKSPACE" Style="{StaticResource FeatureEyebrowLabel}" />
-                <Label
-                    Text="Rozpocznij świadomą sesję ARV"
-                    Style="{StaticResource FeaturePageTitle}"
-                    SemanticProperties.HeadingLevel="Level1" />
-                <Label
-                    Text="Nowa sesja, historia i dashboard są dostępne bezpośrednio z tego ekranu."
-                    Style="{StaticResource FeaturePageSubtitle}" />
-            </VerticalStackLayout>
+        <VerticalStackLayout Padding="18,22,18,32" Spacing="18" MaximumWidthRequest="720" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <Border Style="{StaticResource LayoutIconWell}" WidthRequest="64" HeightRequest="64" StrokeShape="RoundRectangle 32" Stroke="#4F63D9">
+                    <Label Text="✦" FontSize="32" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                    <Label Text="Aether View" Style="{StaticResource LayoutPageTitle}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="ARV Workspace" Style="{StaticResource LayoutEyebrow}" />
+                </VerticalStackLayout>
+            </Grid>
 
-            <Border
-                Padding="24"
-                BackgroundColor="{AppThemeBinding Light=#E8EDFF, Dark=#17264A}"
-                Stroke="{AppThemeBinding Light=#CDD7FF, Dark=#354B80}"
-                StrokeThickness="1">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="24" />
-                </Border.StrokeShape>
-                <VerticalStackLayout Spacing="16">
-                    <Border
-                        Padding="10,5"
-                        HorizontalOptions="Start"
-                        BackgroundColor="{AppThemeBinding Light=#D8E0FF, Dark=#263A68}"
-                        StrokeThickness="0">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="11" />
-                        </Border.StrokeShape>
-                        <Label
-                            Text="GŁÓWNA AKCJA"
-                            Style="{StaticResource FeatureEyebrowLabel}" />
-                    </Border>
-                    <VerticalStackLayout Spacing="6">
-                        <Label
-                            Text="Utwórz nową sesję"
-                            FontAttributes="Bold"
-                            FontSize="26"
-                            TextColor="{AppThemeBinding Light=#1B2854, Dark=#F2F5FF}"
-                            SemanticProperties.HeadingLevel="Level2" />
-                        <Label
-                            Text="Zdefiniuj pytanie, Outcome A i Outcome B oraz czas feedbacku."
-                            Style="{StaticResource FeaturePageSubtitle}" />
-                    </VerticalStackLayout>
+            <Border Style="{StaticResource LayoutHeroPanel}" Padding="22">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Utwórz nową sesję" Style="{StaticResource LayoutHeading}" FontSize="28" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="Zdefiniuj pytanie, Outcome A i Outcome B oraz czas feedbacku." Style="{StaticResource LayoutMuted}" FontSize="15" />
                     <Button
                         Text="＋  Rozpocznij nową sesję"
                         Command="{Binding CreateSessionCommand}"
-                        Style="{StaticResource AetherPrimaryButton}"
+                        Style="{StaticResource LayoutPrimaryButton}"
                         SemanticProperties.Hint="Przechodzi do formularza nowego projektu" />
                 </VerticalStackLayout>
             </Border>
 
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Border
-                    Grid.Column="0"
-                    Style="{StaticResource FeatureCard}">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="18" />
-                    </Border.StrokeShape>
+                <Border Style="{StaticResource LayoutPanel}">
                     <VerticalStackLayout Spacing="12">
-                        <VerticalStackLayout Spacing="5">
-                            <Label
-                                Text="Historia"
-                                Style="{StaticResource FeatureCardTitle}"
-                                SemanticProperties.HeadingLevel="Level2" />
-                            <Label
-                                Text="Przegląd zakończonych sesji i ich wyników."
-                                Style="{StaticResource FeatureMutedLabel}" />
-                        </VerticalStackLayout>
-                        <Button
-                            Text="Otwórz historię"
-                            Command="{Binding OpenHistoryCommand}"
-                            Style="{StaticResource SecondaryActionButton}"
-                            SemanticProperties.Hint="Przechodzi do historii sesji" />
+                        <Label Text="Historia" Style="{StaticResource LayoutCardTitle}" SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="Przegląd zakończonych sesji i ich wyników." Style="{StaticResource LayoutMuted}" />
+                        <Button Text="Otwórz historię" Command="{Binding OpenHistoryCommand}" Style="{StaticResource LayoutOutlineButton}" FontSize="14" Padding="4,10" SemanticProperties.Hint="Przechodzi do historii sesji" />
                     </VerticalStackLayout>
                 </Border>
-
-                <Border
-                    Grid.Column="1"
-                    Style="{StaticResource FeatureCard}">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="18" />
-                    </Border.StrokeShape>
+                <Border Grid.Column="1" Style="{StaticResource LayoutPanel}">
                     <VerticalStackLayout Spacing="12">
-                        <VerticalStackLayout Spacing="5">
-                            <Label
-                                Text="Dashboard"
-                                Style="{StaticResource FeatureCardTitle}"
-                                SemanticProperties.HeadingLevel="Level2" />
-                            <Label
-                                Text="Ostatnie sesje i aktywne etapy workflow."
-                                Style="{StaticResource FeatureMutedLabel}" />
-                        </VerticalStackLayout>
-                        <Button
-                            Text="Otwórz dashboard"
-                            Command="{Binding OpenDashboardCommand}"
-                            Style="{StaticResource SecondaryActionButton}"
-                            SemanticProperties.Hint="Przechodzi do dashboardu" />
+                        <Label Text="Dashboard" Style="{StaticResource LayoutCardTitle}" SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="Ostatnie sesje i aktywne etapy workflow." Style="{StaticResource LayoutMuted}" />
+                        <Button Text="Otwórz dashboard" Command="{Binding OpenDashboardCommand}" Style="{StaticResource LayoutOutlineButton}" FontSize="14" Padding="4,10" SemanticProperties.Hint="Przechodzi do dashboardu" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>
-
-            <Border Style="{StaticResource PreviewBadge}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="10" />
-                </Border.StrokeShape>
-                <Label Style="{StaticResource PreviewBadgeLabel}" />
-            </Border>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

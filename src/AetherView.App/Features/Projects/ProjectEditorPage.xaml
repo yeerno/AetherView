@@ -5,106 +5,148 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:projects="clr-namespace:AetherView.App.Features.Projects"
     x:DataType="projects:ProjectEditorViewModel"
-    Shell.NavBarIsVisible="True"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark={StaticResource LayoutPageColor}}"
     Title="New Project">
 
-    <ContentPage.Background><StaticResource Key="AetherPageBackground" /></ContentPage.Background>
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="18,22,18,24" Spacing="12" MaximumWidthRequest="720" HorizontalOptions="Fill">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Margin="0,0,0,6">
+                    <Border Style="{StaticResource LayoutRoundButton}" Stroke="#4F63D9" SemanticProperties.Description="Back">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                        </Border.GestureRecognizers>
+                        <Label Text="←" FontSize="24" Style="{StaticResource LayoutIconGlyph}" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                        <Label Text="New Project" Style="{StaticResource LayoutPageTitle}" SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="Create a new ARV project" Style="{StaticResource LayoutEyebrow}" CharacterSpacing="1.5" />
+                    </VerticalStackLayout>
+                </Grid>
 
-    <ScrollView>
-        <VerticalStackLayout Padding="22,27,22,38" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Fill">
-            <Grid ColumnDefinitions="*">
-                <VerticalStackLayout Spacing="1">
-                    <Label Text="New Project" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
-                    <Label Text="Define a binary event for an ARV protocol" Style="{StaticResource FeatureMutedLabel}" />
-                </VerticalStackLayout>
-            </Grid>
-
-            <VerticalStackLayout Spacing="7">
-                <Label Text="Project Name" Style="{StaticResource FeatureEyebrowLabel}" />
-                <Border Style="{StaticResource AetherField}"><Entry Text="{Binding Name}" Placeholder="e.g. Wimbledon Final" /></Border>
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="7">
-                <Label Text="Event Type" Style="{StaticResource FeatureEyebrowLabel}" />
-                <Border Style="{StaticResource AetherField}">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Entry Text="{Binding EventType}" />
-                        <Label Grid.Column="1" Text="⌄" VerticalOptions="Center" TextColor="#8EA6FF" />
+                <Border Style="{StaticResource LayoutRowPanel}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#4F63D9"><Label Text="▤" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                            <Label Text="Project Name" Style="{StaticResource LayoutCardTitle}" />
+                            <Entry Style="{StaticResource LayoutEntry}" Text="{Binding Name}" Placeholder="e.g. Global Peace Summit 2025" SemanticProperties.Description="Project name" />
+                        </VerticalStackLayout>
                     </Grid>
                 </Border>
-            </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="7">
-                <Label Text="Binary Question" Style="{StaticResource FeatureEyebrowLabel}" />
-                <Border Style="{StaticResource AetherField}">
-                    <Editor Text="{Binding Question}" AutoSize="TextChanges" MinimumHeightRequest="82" Placeholder="Who or what will win?" />
+                <Border Style="{StaticResource LayoutRowPanel}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#2EB5C8"><Label Text="◎" TextColor="#39D8FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                            <Label Text="Event Type" Style="{StaticResource LayoutCardTitle}" />
+                            <Grid>
+                                <Label Text="Select event type" Style="{StaticResource LayoutMuted}" FontSize="15" VerticalOptions="Center" IsVisible="{Binding IsEventTypeMissing}" InputTransparent="True" Margin="4,0,0,0" />
+                                <Picker Style="{StaticResource LayoutPicker}" ItemsSource="{Binding EventTypes}" SelectedItem="{Binding EventType}" SemanticProperties.Description="Event type" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Grid>
                 </Border>
-            </VerticalStackLayout>
 
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <VerticalStackLayout Spacing="7">
-                    <Label Text="Outcome A" Style="{StaticResource FeatureEyebrowLabel}" />
-                    <Border Style="{StaticResource AetherField}"><Entry Text="{Binding OutcomeAName}" /></Border>
-                </VerticalStackLayout>
-                <VerticalStackLayout Grid.Column="1" Spacing="7">
-                    <Label Text="Outcome B" Style="{StaticResource FeatureEyebrowLabel}" />
-                    <Border Style="{StaticResource AetherField}"><Entry Text="{Binding OutcomeBName}" /></Border>
-                </VerticalStackLayout>
-            </Grid>
-
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <VerticalStackLayout Spacing="7">
-                    <Label Text="Event Start" Style="{StaticResource FeatureEyebrowLabel}" />
-                    <Border Style="{StaticResource AetherField}">
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="{Binding EventStartsAtDisplay}" FontAttributes="Bold" />
-                            <Label Text="Local event time" Style="{StaticResource FeatureMutedLabel}" />
+                <Border Style="{StaticResource LayoutRowPanel}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#7A55E0"><Label Text="◌" TextColor="#9D84FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                            <Label Text="Binary Question" Style="{StaticResource LayoutCardTitle}" />
+                            <Entry Style="{StaticResource LayoutEntry}" Text="{Binding Question}" Placeholder="e.g. Which solution will have the greater impact?" SemanticProperties.Description="Binary question" />
                         </VerticalStackLayout>
-                    </Border>
-                </VerticalStackLayout>
-                <VerticalStackLayout Grid.Column="1" Spacing="7">
-                    <Label Text="Feedback Time" Style="{StaticResource FeatureEyebrowLabel}" />
-                    <Border Style="{StaticResource AetherField}">
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="{Binding FeedbackAvailableAtDisplay}" FontAttributes="Bold" />
-                            <Label Text="Earliest reveal" Style="{StaticResource FeatureMutedLabel}" />
-                        </VerticalStackLayout>
-                    </Border>
-                </VerticalStackLayout>
-            </Grid>
+                    </Grid>
+                </Border>
 
-            <Border Style="{StaticResource AetherCard}">
-                <VerticalStackLayout Spacing="11">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Planned Trials" Style="{StaticResource FeatureCardTitle}" />
-                        <Border Grid.Column="1" Style="{StaticResource AetherChip}">
-                            <Label Text="{Binding PlannedTrialCount, StringFormat='{0} trials'}" TextColor="#AFC0FF" FontAttributes="Bold" />
+                <Border Style="{StaticResource LayoutRowPanel}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#2EB5C8"><Label Text="A" FontFamily="SerifSemibold" FontSize="26" TextColor="#39D8FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                            <Label Text="Outcome A" Style="{StaticResource LayoutCardTitle}" />
+                            <Entry Style="{StaticResource LayoutEntry}" Text="{Binding OutcomeAName}" Placeholder="e.g. Community-led initiatives" SemanticProperties.Description="Outcome A" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource LayoutRowPanel}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#7A55E0"><Label Text="B" FontFamily="SerifSemibold" FontSize="26" TextColor="#9D84FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                            <Label Text="Outcome B" Style="{StaticResource LayoutCardTitle}" />
+                            <Entry Style="{StaticResource LayoutEntry}" Text="{Binding OutcomeBName}" Placeholder="e.g. Government-led programs" SemanticProperties.Description="Outcome B" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource LayoutRowPanel}">
+                    <Grid ColumnDefinitions="Auto,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+                        <Border Grid.RowSpan="2" Style="{StaticResource LayoutIconWell}" Stroke="#2EB5C8" VerticalOptions="Start"><Label Text="▭" TextColor="#39D8FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <Label Grid.Column="1" Grid.ColumnSpan="2" Text="Event Start" Style="{StaticResource LayoutCardTitle}" VerticalOptions="Center" />
+                        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource LayoutChip}" Padding="8,0" HorizontalOptions="Fill"><DatePicker Date="{Binding EventStartDate}" SemanticProperties.Description="Event start date" /></Border>
+                        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource LayoutChip}" Padding="8,0" HorizontalOptions="Fill"><TimePicker Time="{Binding EventStartTime}" SemanticProperties.Description="Event start time" /></Border>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource LayoutRowPanel}">
+                    <Grid ColumnDefinitions="Auto,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+                        <Border Grid.RowSpan="2" Style="{StaticResource LayoutIconWell}" Stroke="#7A55E0" VerticalOptions="Start"><Label Text="◷" TextColor="#9D84FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <Label Grid.Column="1" Grid.ColumnSpan="2" Text="Feedback Time" Style="{StaticResource LayoutCardTitle}" VerticalOptions="Center" />
+                        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource LayoutChip}" Padding="8,0" HorizontalOptions="Fill"><DatePicker Date="{Binding FeedbackDate}" SemanticProperties.Description="Feedback date" /></Border>
+                        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource LayoutChip}" Padding="8,0" HorizontalOptions="Fill"><TimePicker Time="{Binding FeedbackTime}" SemanticProperties.Description="Feedback time" /></Border>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource LayoutRowPanel}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#4F63D9" VerticalOptions="Start"><Label Text="∿" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Planned Trials" Style="{StaticResource LayoutCardTitle}" />
+                            <Slider Minimum="5" Maximum="30" Value="{Binding PlannedTrialsValue}" Style="{StaticResource LayoutSlider}" SemanticProperties.Description="Planned trials" />
+                            <Grid ColumnDefinitions="*,*,*,*,*,*">
+                                <Label Text="5" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                                <Label Grid.Column="1" Text="10" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="2" Text="15" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="3" Text="20" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="4" Text="25" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="5" Text="30" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="End" />
+                            </Grid>
+                        </VerticalStackLayout>
+                        <Border Grid.Column="2" Style="{StaticResource LayoutChip}" Padding="16,8" VerticalOptions="Center">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding PlannedTrialCount}" Style="{StaticResource LayoutValue}" FontSize="28" HorizontalTextAlignment="Center" />
+                                <Label Text="Trials" Style="{StaticResource LayoutMuted}" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
                         </Border>
                     </Grid>
-                    <Slider Minimum="1" Maximum="20" Value="{Binding PlannedTrialCount}" />
-                    <Grid ColumnDefinitions="*,Auto"><Label Text="1" Style="{StaticResource FeatureMutedLabel}" /><Label Grid.Column="1" Text="20" Style="{StaticResource FeatureMutedLabel}" /></Grid>
-                </VerticalStackLayout>
-            </Border>
+                </Border>
 
-            <Border Padding="15" BackgroundColor="#111D38" Stroke="#355286" StrokeShape="RoundRectangle 16">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="11">
-                    <Label Text="◉" TextColor="#8EA6FF" FontSize="21" />
-                    <Label Grid.Column="1" Text="One warm and one cold image will be assigned randomly. The mapping stays hidden until valid feedback reveal." TextColor="#AEBDE0" FontSize="12" />
-                </Grid>
-            </Border>
+                <Border Style="{StaticResource LayoutRowPanel}" BackgroundColor="#0A1633" Stroke="#1D3566">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Label Text="ⓘ" FontSize="26" Style="{StaticResource LayoutIconGlyph}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Warm / Cold image assignment will be hidden until feedback collection begins to preserve blinding." TextColor="#8EA6FF" FontSize="14" />
+                    </Grid>
+                </Border>
 
-            <Label Text="Protocol Summary" Style="{StaticResource AetherSectionLabel}" />
-            <HorizontalStackLayout Spacing="8">
-                <Border Style="{StaticResource AetherChip}"><Label Text="●  Offline" TextColor="#8FE0BE" /></Border>
-                <Border Style="{StaticResource AetherChip}"><Label Text="◉  Blind Assignment" TextColor="#AFC0FF" /></Border>
-                <Border Style="{StaticResource AetherChip}"><Label Text="✓  Manual Feedback" TextColor="#D0B8FF" /></Border>
-            </HorizontalStackLayout>
+                <Border Style="{StaticResource LayoutPanel}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Protocol Summary" Style="{StaticResource LayoutCardTitle}" />
+                        <FlexLayout Wrap="Wrap" BindableLayout.ItemsSource="{Binding ProtocolSummary}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Border Style="{StaticResource LayoutChip}" Margin="0,0,8,8" Padding="14,10">
+                                        <Label Text="{Binding .}" Style="{StaticResource LayoutBody}" FontSize="14" />
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
 
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Button Text="Save Draft" Style="{StaticResource AetherOutlineButton}" />
-                <Button Grid.Column="1" Text="Continue  →" Command="{Binding ContinueCommand}" Style="{StaticResource AetherPrimaryButton}" />
-            </Grid>
-            <Label Text="Preview layout · saving is not connected yet" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
-        </VerticalStackLayout>
-    </ScrollView>
+        <Grid Grid.Row="1" Padding="18,12,18,16" ColumnDefinitions="*,1.35*" ColumnSpacing="14" MaximumWidthRequest="720" HorizontalOptions="Fill">
+            <Button Text="Save Draft" Style="{StaticResource LayoutOutlineButton}" IsEnabled="{Binding CanSaveDraft}" SemanticProperties.Hint="Available once local persistence is connected" />
+            <Button Grid.Column="1" Text="✦  Continue" Style="{StaticResource LayoutPrimaryButton}" Command="{Binding ContinueCommand}" />
+        </Grid>
+    </Grid>
 </ContentPage>

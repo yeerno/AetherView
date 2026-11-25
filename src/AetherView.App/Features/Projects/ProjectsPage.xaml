@@ -6,47 +6,70 @@
     xmlns:projects="clr-namespace:AetherView.App.Features.Projects"
     x:DataType="projects:ProjectsViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark=#030918}"
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark={StaticResource LayoutPageColor}}"
     Title="Projects">
 
     <CollectionView ItemsSource="{Binding Projects}" SelectionMode="None">
         <CollectionView.Header>
-            <VerticalStackLayout Padding="22,27,22,18" Spacing="18" MaximumWidthRequest="920" HorizontalOptions="Fill">
-                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
-                    <Border Style="{StaticResource DashboardIcon}">
-                        <Label Text="✦" FontSize="20" TextColor="#8EA6FF" HorizontalOptions="Center" VerticalOptions="Center" />
+            <VerticalStackLayout Padding="18,22,18,14" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Fill">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                    <Border Style="{StaticResource LayoutIconWell}" WidthRequest="58" HeightRequest="58" StrokeShape="RoundRectangle 29">
+                        <Label Text="✦" FontSize="28" Style="{StaticResource LayoutIconGlyph}" />
                     </Border>
-                    <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
-                        <Label Text="Aether View" Style="{StaticResource DashboardTitle}" FontSize="24" />
-                        <Label Text="ARV WORKSPACE" Style="{StaticResource FeatureEyebrowLabel}" />
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                        <Label Text="Aether View" Style="{StaticResource LayoutPageTitle}" FontSize="30" />
+                        <Label Text="ARV Workspace" Style="{StaticResource LayoutEyebrow}" FontSize="14" />
                     </VerticalStackLayout>
-                    <Border Grid.Column="2" Style="{StaticResource DashboardIcon}"><Label Text="⌕" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
-                    <Border Grid.Column="3" Style="{StaticResource DashboardIcon}"><Label Text="≡" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                    <Border Grid.Column="2" Style="{StaticResource LayoutRoundButton}" SemanticProperties.Description="Search">
+                        <Label Text="⌕" FontSize="24" Style="{StaticResource LayoutIconGlyph}" />
+                    </Border>
+                    <Border Grid.Column="3" Style="{StaticResource LayoutRoundButton}" SemanticProperties.Description="Filter">
+                        <Label Text="⛉" FontSize="20" Style="{StaticResource LayoutIconGlyph}" />
+                    </Border>
                 </Grid>
 
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="Projects" Style="{StaticResource DashboardTitle}" SemanticProperties.HeadingLevel="Level1" />
-                    <Button Grid.Column="1" Text="+ New" Command="{Binding CreateProjectCommand}" Style="{StaticResource AetherPrimaryButton}" />
-                </Grid>
+                <Label Text="Projects" Style="{StaticResource LayoutPageTitle}" SemanticProperties.HeadingLevel="Level1" />
 
-                <Border Style="{StaticResource PreviewBadge}"><Label Style="{StaticResource PreviewBadgeLabel}" /></Border>
+                <Border Style="{StaticResource LayoutPanel}" Padding="6" StrokeShape="RoundRectangle 26">
+                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                        <HorizontalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding Filters}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="projects:ProjectFilterViewModel">
+                                    <Border Padding="14,10" BackgroundColor="Transparent" StrokeThickness="1" Stroke="Transparent" StrokeShape="RoundRectangle 20">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#E1E9FF, Dark=#0E2A55}" />
+                                                <Setter Property="Stroke" Value="{AppThemeBinding Light=#4F75FF, Dark=#2F6BDC}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type projects:ProjectsViewModel}}, Path=SelectFilterCommand, x:DataType=projects:ProjectsViewModel}"
+                                                CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{Binding Title}" FontSize="15" HorizontalTextAlignment="Center" Style="{StaticResource LayoutBody}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="TextColor" Value="#5FA4FF" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </ScrollView>
+                </Border>
 
-                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                    <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Filters}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="x:String">
-                                <Border Style="{StaticResource DashboardChip}">
-                                    <Label Text="{Binding .}" TextColor="{AppThemeBinding Light=#435479, Dark=#C4CEE8}" FontSize="12" />
-                                </Border>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </HorizontalStackLayout>
-                </ScrollView>
-
-                <Border Style="{StaticResource DashboardField}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                        <Label Text="⌕" FontSize="20" TextColor="#8290AB" VerticalOptions="Center" />
-                        <Entry Grid.Column="1" Text="{Binding SearchText}" Placeholder="Search projects" SemanticProperties.Description="Szukaj projektów" />
+                <Border Style="{StaticResource LayoutRowPanel}" Padding="16,4">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Label Text="⌕" FontSize="22" Style="{StaticResource LayoutMuted}" VerticalOptions="Center" />
+                        <Entry
+                            Grid.Column="1"
+                            Style="{StaticResource LayoutEntry}"
+                            Text="{Binding SearchText}"
+                            Placeholder="Search projects..."
+                            SemanticProperties.Description="Search projects" />
                     </Grid>
                 </Border>
             </VerticalStackLayout>
@@ -54,37 +77,61 @@
 
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="projects:ProjectListItemViewModel">
-                <Border Margin="22,0,22,13" MaximumWidthRequest="876" HorizontalOptions="Fill" Style="{StaticResource DashboardCard}">
-                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto" RowSpacing="12" ColumnSpacing="13">
-                        <Border Grid.RowSpan="2" Style="{StaticResource DashboardIcon}" Stroke="{Binding Accent}">
-                            <Label Text="◈" TextColor="{Binding Accent}" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
-                        <VerticalStackLayout Grid.Column="1" Spacing="2">
-                            <Label Text="{Binding Name}" Style="{StaticResource FeatureCardTitle}" />
-                            <Label Text="{Binding EventType}" Style="{StaticResource FeatureMutedLabel}" />
-                        </VerticalStackLayout>
-                        <Border Grid.Column="2" Style="{StaticResource DashboardChip}" Stroke="{Binding Accent}">
-                            <Label Text="{Binding Status}" TextColor="{AppThemeBinding Light=#415376, Dark=#D7E0F6}" FontAttributes="Bold" FontSize="10" />
-                        </Border>
-                        <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*" ColumnSpacing="12">
-                            <VerticalStackLayout Spacing="2">
-                                <Label Text="EVENT" Style="{StaticResource FeatureEyebrowLabel}" />
-                                <Label Text="{Binding EventTime}" FontSize="12" />
-                            </VerticalStackLayout>
-                            <VerticalStackLayout Grid.Column="1" Spacing="2">
-                                <Label Text="FEEDBACK" Style="{StaticResource FeatureEyebrowLabel}" />
-                                <Label Text="{Binding FeedbackTime}" FontSize="12" />
-                            </VerticalStackLayout>
+                <Grid Padding="18,0,18,12" MaximumWidthRequest="720" HorizontalOptions="Fill">
+                    <Border Style="{StaticResource LayoutPanel}" Padding="0">
+                        <Grid ColumnDefinitions="4,*">
+                            <BoxView Color="{Binding Accent}" />
+                            <Grid Grid.Column="1" Padding="14,14,14,14" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" VerticalOptions="Start">
+                                    <Border Style="{StaticResource LayoutIconWell}" WidthRequest="44" HeightRequest="44" Stroke="{Binding Accent}" StrokeShape="RoundRectangle 22" VerticalOptions="Start">
+                                        <Label Text="{Binding Glyph}" FontSize="19" TextColor="{Binding Accent}" Style="{StaticResource LayoutIconGlyph}" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" Style="{StaticResource LayoutCardTitle}" FontSize="19" />
+                                        <Label Text="Event Type" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                                        <Label Text="{Binding Category}" TextColor="{Binding Accent}" FontSize="13" />
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="5" WidthRequest="132">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="Trials" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                                        <Label Grid.Column="1" Text="{Binding TrialsText}" Style="{StaticResource LayoutCardTitle}" FontSize="18" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <ProgressBar Progress="{Binding Progress}" Style="{StaticResource LayoutProgress}" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding ProgressText}" TextColor="#4F9BFF" FontSize="12" />
+                                    </Grid>
+                                </VerticalStackLayout>
+
+                                <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12">
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="▭  Event Date" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                                        <Label Text="{Binding EventDate}" Style="{StaticResource LayoutBody}" FontSize="13" />
+                                        <Label Text="{Binding EventTime}" Style="{StaticResource LayoutBody}" FontSize="13" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                        <Label Text="◌  Feedback" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                                        <Label Text="{Binding FeedbackDate}" Style="{StaticResource LayoutBody}" FontSize="13" />
+                                        <Label Text="{Binding FeedbackTime}" Style="{StaticResource LayoutBody}" FontSize="13" />
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource LayoutChip}" Padding="9,7" VerticalOptions="End" HorizontalOptions="Fill" Stroke="{Binding StatusAccent}" BackgroundColor="Transparent">
+                                    <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
+                                        <Label Text="{Binding StatusGlyph}" TextColor="{Binding StatusAccent}" FontSize="13" VerticalOptions="Center" />
+                                        <Label Text="{Binding Status}" TextColor="{Binding StatusAccent}" FontSize="12" LineBreakMode="TailTruncation" />
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </Grid>
                         </Grid>
-                        <ProgressBar Grid.Row="2" Grid.ColumnSpan="3" Progress="{Binding Progress}" ProgressColor="{Binding Accent}" />
-                        <Grid Grid.Row="3" Grid.ColumnSpan="3" ColumnDefinitions="*,Auto">
-                            <Label Text="Session progress" Style="{StaticResource FeatureMutedLabel}" />
-                            <Label Grid.Column="1" Text="{Binding TrialProgress}" TextColor="{AppThemeBinding Light=#405074, Dark=#C9D2EA}" FontAttributes="Bold" FontSize="12" />
-                        </Grid>
-                    </Grid>
-                </Border>
+                    </Border>
+                </Grid>
             </DataTemplate>
         </CollectionView.ItemTemplate>
-        <CollectionView.Footer><BoxView HeightRequest="24" Opacity="0" /></CollectionView.Footer>
+
+        <CollectionView.Footer>
+            <BoxView HeightRequest="24" Color="Transparent" />
+        </CollectionView.Footer>
     </CollectionView>
 </ContentPage>

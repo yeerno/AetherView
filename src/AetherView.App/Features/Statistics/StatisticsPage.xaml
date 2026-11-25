@@ -3,119 +3,196 @@
     x:Class="AetherView.App.Features.Statistics.StatisticsPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:AetherView.App.Controls"
     xmlns:statistics="clr-namespace:AetherView.App.Features.Statistics"
     x:DataType="statistics:StatisticsViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark=#030918}"
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark={StaticResource LayoutPageColor}}"
     Title="Stats">
 
     <ScrollView>
-        <VerticalStackLayout Padding="22,27,22,38" Spacing="19" MaximumWidthRequest="920" HorizontalOptions="Fill">
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                <Border Style="{StaticResource DashboardIcon}"><Label Text="✦" FontSize="20" TextColor="#8EA6FF" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+        <VerticalStackLayout Padding="18,22,18,32" Spacing="18" MaximumWidthRequest="720" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                <Border Style="{StaticResource LayoutIconWell}" WidthRequest="62" HeightRequest="62" StrokeShape="RoundRectangle 31" Stroke="#4F63D9">
+                    <Label Text="✦" FontSize="30" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
-                    <Label Text="Aether View" Style="{StaticResource DashboardTitle}" FontSize="24" />
-                    <Label Text="STATISTICS" Style="{StaticResource FeatureEyebrowLabel}" />
+                    <Label Text="Aether View" Style="{StaticResource LayoutPageTitle}" FontSize="34" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Statistics" Style="{StaticResource LayoutEyebrow}" FontSize="15" />
                 </VerticalStackLayout>
+                <Border Grid.Column="2" Style="{StaticResource LayoutRoundButton}">
+                    <Label Text="✦" FontSize="22" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
             </Grid>
 
-            <Grid ColumnDefinitions="*,Auto">
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="Your Performance" Style="{StaticResource DashboardTitle}" SemanticProperties.HeadingLevel="Level1" />
-                    <Label Text="Descriptive results from completed local projects" Style="{StaticResource FeatureMutedLabel}" />
-                </VerticalStackLayout>
-                <Border Grid.Column="1" Style="{StaticResource DashboardChip}" VerticalOptions="Center"><Label Text="Last 90 days" TextColor="{AppThemeBinding Light=#405DBD, Dark=#AFC0FF}" /></Border>
-            </Grid>
-
-            <Border Style="{StaticResource PreviewBadge}"><Label Style="{StaticResource PreviewBadgeLabel}" /></Border>
-
-            <FlexLayout Direction="Row" Wrap="Wrap" BindableLayout.ItemsSource="{Binding Metrics}">
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8" BindableLayout.ItemsSource="{Binding Metrics}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="statistics:StatisticMetricViewModel">
-                        <Border Margin="0,0,10,10" Padding="15" MinimumWidthRequest="140" FlexLayout.Grow="1" Style="{StaticResource DashboardCard}">
+                        <Border
+                            Grid.Column="{Binding Column}"
+                            Style="{StaticResource LayoutHeroPanel}"
+                            Padding="10,12"
+                            Stroke="{Binding Stroke}">
                             <VerticalStackLayout Spacing="5">
-                                <Label Text="{Binding Value}" TextColor="{Binding Accent}" FontSize="29" FontAttributes="Bold" />
-                                <Label Text="{Binding Label}" Style="{StaticResource FeatureMutedLabel}" />
+                                <Border Style="{StaticResource LayoutIconWell}" WidthRequest="40" HeightRequest="40" HorizontalOptions="Start" StrokeShape="RoundRectangle 20" Stroke="{Binding Accent}">
+                                    <Label Text="{Binding Glyph}" FontSize="18" TextColor="{Binding Accent}" Style="{StaticResource LayoutIconGlyph}" />
+                                </Border>
+                                <Label Text="{Binding Title}" Style="{StaticResource LayoutBody}" FontSize="11" />
+                                <Label Text="{Binding Value}" Style="{StaticResource LayoutValue}" FontSize="26" />
+                                <Label Text="{Binding Caption}" Style="{StaticResource LayoutMuted}" FontSize="10" />
                             </VerticalStackLayout>
                         </Border>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
-            </FlexLayout>
+            </Grid>
 
-            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Filters}">
-                    <BindableLayout.ItemTemplate><DataTemplate x:DataType="x:String"><Border Style="{StaticResource DashboardChip}"><Label Text="{Binding .}" TextColor="{AppThemeBinding Light=#435479, Dark=#C5CEE5}" /></Border></DataTemplate></BindableLayout.ItemTemplate>
+            <Border Style="{StaticResource LayoutPanel}" Padding="6" StrokeShape="RoundRectangle 26">
+                <HorizontalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding Filters}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="statistics:StatisticsFilterViewModel">
+                            <Border Padding="18,10" BackgroundColor="Transparent" Stroke="Transparent" StrokeShape="RoundRectangle 20">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#E9E2FF, Dark=#241E58}" />
+                                        <Setter Property="Stroke" Value="#7652C7" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type statistics:StatisticsViewModel}}, Path=SelectFilterCommand, x:DataType=statistics:StatisticsViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
+                                    <Label Text="{Binding Glyph}" Style="{StaticResource LayoutMuted}" VerticalOptions="Center" />
+                                    <Label Text="{Binding Title}" Style="{StaticResource LayoutBody}" FontSize="14" />
+                                </HorizontalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
                 </HorizontalStackLayout>
-            </ScrollView>
+            </Border>
 
-            <Border Style="{StaticResource DashboardCard}">
-                <VerticalStackLayout Spacing="14">
+            <Border Style="{StaticResource LayoutPanel}">
+                <VerticalStackLayout Spacing="12">
                     <Grid ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="Hit Rate" Style="{StaticResource DashboardSection}" SemanticProperties.HeadingLevel="Level2" />
-                            <Label Text="Rolling completed predictions" Style="{StaticResource FeatureMutedLabel}" />
-                        </VerticalStackLayout>
-                        <Label Grid.Column="1" Text="{Binding HitRate}" TextColor="#52D7A7" FontSize="28" FontAttributes="Bold" />
+                        <Label Text="Hit Rate Over Time  ⓘ" Style="{StaticResource LayoutCardTitle}" SemanticProperties.HeadingLevel="Level2" />
+                        <Label Grid.Column="1" Text="Last 30 Days  ⌄" TextColor="#5AA8FF" FontSize="13" VerticalOptions="Center" />
                     </Grid>
-                    <Grid HeightRequest="190">
-                        <BoxView HeightRequest="1" Color="#26324D" VerticalOptions="Start" />
-                        <BoxView HeightRequest="1" Color="#26324D" VerticalOptions="Center" />
-                        <BoxView HeightRequest="1" Color="#26324D" VerticalOptions="End" />
-                        <Path Data="M 0,142 C 48,128 70,155 112,112 C 152,71 186,113 226,75 C 270,34 310,78 350,42 C 390,18 430,31 468,14"
-                              Stroke="#657EFF" StrokeThickness="5" Aspect="Uniform" HorizontalOptions="Fill" VerticalOptions="Fill" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" HeightRequest="190">
+                        <Grid RowDefinitions="*,*,*,*,*" WidthRequest="38">
+                            <Label Text="100%" Style="{StaticResource LayoutMuted}" FontSize="11" />
+                            <Label Grid.Row="1" Text="75%" Style="{StaticResource LayoutMuted}" FontSize="11" VerticalOptions="Center" />
+                            <Label Grid.Row="2" Text="50%" Style="{StaticResource LayoutMuted}" FontSize="11" VerticalOptions="Center" />
+                            <Label Grid.Row="3" Text="25%" Style="{StaticResource LayoutMuted}" FontSize="11" VerticalOptions="Center" />
+                            <Label Grid.Row="4" Text="0%" Style="{StaticResource LayoutMuted}" FontSize="11" VerticalOptions="End" />
+                        </Grid>
+                        <controls:LineChartView Grid.Column="1" Values="{Binding HitRateTrend}" SemanticProperties.Description="Hit rate over the last 30 days" />
                     </Grid>
-                    <Grid ColumnDefinitions="*,*,*,*">
-                        <Label Text="APR" Style="{StaticResource FeatureMutedLabel}" />
-                        <Label Grid.Column="1" Text="MAY" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
-                        <Label Grid.Column="2" Text="JUN" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
-                        <Label Grid.Column="3" Text="JUL" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="End" />
+                    <Grid ColumnDefinitions="*,*,*,*,*,*,*" Margin="46,0,0,0">
+                        <Label Text="Apr 24" Style="{StaticResource LayoutMuted}" FontSize="11" />
+                        <Label Grid.Column="1" Text="Apr 29" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="2" Text="May 4" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="3" Text="May 9" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="4" Text="May 14" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="5" Text="May 19" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="6" Text="May 24" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="End" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
 
-            <FlexLayout Direction="Row" Wrap="Wrap" AlignItems="Stretch">
-                <Border Style="{StaticResource DashboardCard}" WidthRequest="290" MinimumWidthRequest="250" Margin="0,0,10,10" FlexLayout.Grow="1">
-                    <VerticalStackLayout Spacing="13">
-                        <Label Text="Results by Trial Count" Style="{StaticResource FeatureCardTitle}" />
-                        <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="12" ColumnSpacing="10">
-                            <Label Text="4–6" Style="{StaticResource FeatureMutedLabel}" /><ProgressBar Grid.Column="1" Progress="0.58" ProgressColor="#8B5CF6" />
-                            <Label Grid.Row="1" Text="7–9" Style="{StaticResource FeatureMutedLabel}" /><ProgressBar Grid.Row="1" Grid.Column="1" Progress="0.71" ProgressColor="#536FFF" />
-                            <Label Grid.Row="2" Text="10+" Style="{StaticResource FeatureMutedLabel}" /><ProgressBar Grid.Row="2" Grid.Column="1" Progress="0.76" ProgressColor="#39D8FF" />
-                        </Grid>
-                    </VerticalStackLayout>
-                </Border>
-                <Border Style="{StaticResource DashboardCard}" WidthRequest="290" MinimumWidthRequest="250" Margin="0,0,0,10" FlexLayout.Grow="1">
-                    <VerticalStackLayout Spacing="12">
-                        <Label Text="Prediction Breakdown" Style="{StaticResource FeatureCardTitle}" />
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="13">
-                            <Border WidthRequest="92" HeightRequest="92" Padding="0" Stroke="#52D7A7" StrokeThickness="12" StrokeShape="RoundRectangle 46">
-                                <Label Text="24" HorizontalOptions="Center" VerticalOptions="Center" FontSize="24" FontAttributes="Bold" />
-                            </Border>
-                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="6">
-                                <Label Text="●  Hits  16" TextColor="#52D7A7" />
-                                <Label Text="●  Misses  6" TextColor="#FF7084" />
-                                <Label Text="●  No Prediction  2" TextColor="#B69BFF" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Border Style="{StaticResource LayoutPanel}" Padding="14">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Results by Trial Count" Style="{StaticResource LayoutCardTitle}" FontSize="16" LineBreakMode="WordWrap" />
+                            <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
+                                <Label Text="Total Trials" Style="{StaticResource LayoutMuted}" FontSize="10" HorizontalTextAlignment="End" />
+                                <Label Text="148" Style="{StaticResource LayoutBody}" HorizontalTextAlignment="End" />
                             </VerticalStackLayout>
                         </Grid>
+                        <controls:BarChartView Items="{Binding TrialCountBars}" HeightRequest="190" SemanticProperties.Description="Results grouped by trial count" />
                     </VerticalStackLayout>
                 </Border>
-            </FlexLayout>
 
-            <Label Text="Recent Performance" Style="{StaticResource DashboardSection}" SemanticProperties.HeadingLevel="Level2" />
-            <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding RecentResults}">
+                <Border Grid.Column="1" Style="{StaticResource LayoutPanel}" Padding="14">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Prediction Breakdown" Style="{StaticResource LayoutCardTitle}" FontSize="16" LineBreakMode="WordWrap" />
+                            <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
+                                <Label Text="Total" Style="{StaticResource LayoutMuted}" FontSize="10" HorizontalTextAlignment="End" />
+                                <Label Text="1,248" Style="{StaticResource LayoutBody}" HorizontalTextAlignment="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid HeightRequest="130" WidthRequest="130">
+                            <controls:DonutChartView Segments="{Binding BreakdownSegments}" SemanticProperties.Description="Prediction breakdown" />
+                            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" InputTransparent="True">
+                                <Label Text="1,248" Style="{StaticResource LayoutCardTitle}" HorizontalTextAlignment="Center" />
+                                <Label Text="Total" Style="{StaticResource LayoutMuted}" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding BreakdownLegend}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="statistics:BreakdownLegendViewModel">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                        <BoxView WidthRequest="10" HeightRequest="10" CornerRadius="5" Color="{Binding Accent}" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding Label}" Style="{StaticResource LayoutBody}" FontSize="12" />
+                                        <VerticalStackLayout Grid.Column="2">
+                                            <Label Text="{Binding Percent}" Style="{StaticResource LayoutBody}" FontSize="12" HorizontalTextAlignment="End" />
+                                            <Label Text="{Binding Count}" Style="{StaticResource LayoutMuted}" FontSize="10" HorizontalTextAlignment="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Recent Performance" Style="{StaticResource LayoutHeading}" SemanticProperties.HeadingLevel="Level2" />
+                <Label Grid.Column="1" Text="View All  ›" Style="{StaticResource LayoutLink}" VerticalOptions="Center" />
+            </Grid>
+
+            <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding RecentPerformance}">
                 <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="statistics:RecentResultViewModel">
-                        <Border Style="{StaticResource DashboardCard}">
-                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                                <Border Style="{StaticResource DashboardIcon}"><Label Text="◈" TextColor="#7892FF" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
-                                <VerticalStackLayout Grid.Column="1" Spacing="2"><Label Text="{Binding Name}" FontAttributes="Bold" /><Label Text="{Binding Date}" Style="{StaticResource FeatureMutedLabel}" /></VerticalStackLayout>
-                                <Label Grid.Column="2" Text="{Binding Result}" FontAttributes="Bold" TextColor="#8EA6FF" VerticalOptions="Center" />
+                    <DataTemplate x:DataType="statistics:RecentPerformanceViewModel">
+                        <Border Style="{StaticResource LayoutPanel}" Padding="0">
+                            <Grid ColumnDefinitions="4,*">
+                                <BoxView Color="{Binding Accent}" />
+                                <Grid Grid.Column="1" Padding="12,10" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalOptions="Center">
+                                        <Border Style="{StaticResource LayoutIconWell}" WidthRequest="42" HeightRequest="42" StrokeShape="RoundRectangle 21" Stroke="{Binding Accent}">
+                                            <Label Text="{Binding Glyph}" FontSize="18" TextColor="{Binding Accent}" Style="{StaticResource LayoutIconGlyph}" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                            <Label Text="{Binding Name}" Style="{StaticResource LayoutBody}" FontSize="14" />
+                                            <Label Text="{Binding Category}" TextColor="{Binding Accent}" FontSize="12" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                        <Label Text="Result" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="End" />
+                                        <Label Text="{Binding Result}" TextColor="{Binding ResultAccent}" FontSize="15" HorizontalTextAlignment="End" />
+                                    </VerticalStackLayout>
+                                    <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="1.4*,*,*">
+                                        <VerticalStackLayout>
+                                            <Label Text="▭ Completed" Style="{StaticResource LayoutMuted}" FontSize="11" />
+                                            <Label Text="{Binding CompletedOn}" Style="{StaticResource LayoutBody}" FontSize="12" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="1">
+                                            <Label Text="Hit Rate" Style="{StaticResource LayoutMuted}" FontSize="11" />
+                                            <Label Text="{Binding HitRate}" TextColor="{Binding ResultAccent}" FontSize="16" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="2">
+                                            <Label Text="Trials" Style="{StaticResource LayoutMuted}" FontSize="11" />
+                                            <Label Text="{Binding Trials}" Style="{StaticResource LayoutBody}" FontSize="13" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Grid>
                             </Grid>
                         </Border>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
-            <Label Text="Preview values only; statistics will be reconstructed from persisted projects." Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

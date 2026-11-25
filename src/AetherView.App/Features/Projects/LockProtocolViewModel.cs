@@ -4,42 +4,47 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace AetherView.App.Features.Projects;
 
-public sealed partial class LockProtocolViewModel : ObservableObject
+public sealed partial class LockProtocolViewModel : WorkflowViewModelBase
 {
-    private readonly IWorkflowPreviewNavigationService? navigationService;
-
     public LockProtocolViewModel()
+        : this(null)
     {
     }
 
-    public LockProtocolViewModel(IWorkflowPreviewNavigationService navigationService)
+    public LockProtocolViewModel(IWorkflowPreviewNavigationService? navigationService)
+        : base(navigationService)
     {
-        ArgumentNullException.ThrowIfNull(navigationService);
-        this.navigationService = navigationService;
     }
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(LockProtocolCommand))]
     public partial bool IsConfirmationAccepted { get; set; }
 
-    public string ProjectName { get; } = "Wimbledon Final";
+    public string Question { get; } = "Who will win? Djokovic vs Alcaraz";
 
-    public string Question { get; } = "Who will win the Wimbledon men's final?";
+    public string OutcomeAName { get; } = "Djokovic";
 
-    public string OutcomeAName { get; } = "Carlos Alcaraz";
+    public string OutcomeBName { get; } = "Alcaraz";
 
-    public string OutcomeBName { get; } = "Novak Djokovic";
+    public string EventStartsAt { get; } = "May 22, 2025  ·  10:00 AM";
 
-    public string EventStartsAt { get; } = "14 Jul 2026 · 15:00";
+    public string FeedbackAvailableAt { get; } = "24 Hours";
 
-    public string FeedbackAvailableAt { get; } = "14 Jul 2026 · 18:30";
+    public string PlannedTrials { get; } = "30";
 
-    public string PlannedTrials { get; } = "8 trials";
+    public string ImagePool { get; } = "1 Warm + 1 Cold image";
 
-    [RelayCommand(AllowConcurrentExecutions = false)]
-    private Task ContinueAsync(CancellationToken cancellationToken)
+    public IReadOnlyList<string> ValidationChecks { get; } =
+    [
+        "Outcomes are different",
+        "Feedback time is valid",
+        "Image library available",
+        "Ready for trials"
+    ];
+
+    [RelayCommand(CanExecute = nameof(IsConfirmationAccepted), AllowConcurrentExecutions = false)]
+    private Task LockProtocolAsync(CancellationToken cancellationToken)
     {
-        return navigationService?.NavigateAsync(
-            WorkflowPreviewDestination.Preparation,
-            cancellationToken) ?? Task.CompletedTask;
+        return NavigateAsync(WorkflowPreviewDestination.Preparation, cancellationToken);
     }
 }

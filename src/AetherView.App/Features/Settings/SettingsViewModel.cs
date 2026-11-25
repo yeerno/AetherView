@@ -13,7 +13,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     public partial bool ConfirmBeforeReveal { get; set; } = true;
 
-    public string ThemeName { get; } = "Zgodny z systemem";
+    public string ThemeName { get; } = "Ciemny";
 
     public string ProtocolVersion { get; } = "protocol-v1";
 

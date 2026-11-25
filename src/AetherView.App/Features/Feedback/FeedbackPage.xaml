@@ -5,94 +5,143 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:feedback="clr-namespace:AetherView.App.Features.Feedback"
     x:DataType="feedback:FeedbackViewModel"
-    Shell.NavBarIsVisible="True"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark={StaticResource LayoutPageColor}}"
     Title="Feedback">
 
-    <ContentPage.Background><StaticResource Key="AetherPageBackground" /></ContentPage.Background>
-
     <ScrollView>
-        <VerticalStackLayout Padding="22,27,22,38" Spacing="18" MaximumWidthRequest="780" HorizontalOptions="Fill">
-            <Grid ColumnDefinitions="*,Auto">
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="Feedback" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
-                    <Label Text="{Binding ProjectName}" Style="{StaticResource FeatureMutedLabel}" />
+        <VerticalStackLayout Padding="18,22,18,28" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="14">
+                <Border Style="{StaticResource LayoutRoundButton}" Stroke="#4F63D9" SemanticProperties.Description="Back">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label Text="←" FontSize="24" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource LayoutIconWell}" WidthRequest="62" HeightRequest="62" StrokeShape="RoundRectangle 31" Stroke="#7A55E0">
+                    <Label Text="◌" FontSize="28" TextColor="#9D84FF" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
+                <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="0">
+                    <Label Text="Feedback" Style="{StaticResource LayoutPageTitle}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Available now" Style="{StaticResource LayoutEyebrow}" FontSize="16" CharacterSpacing="2" />
                 </VerticalStackLayout>
-                <Border Grid.Column="1" Padding="12,7" BackgroundColor="#173328" Stroke="#34765D" StrokeShape="RoundRectangle 15" VerticalOptions="Center">
-                    <Label Text="AVAILABLE NOW" TextColor="#75E0B4" FontAttributes="Bold" FontSize="10" />
+                <Border Grid.Column="3" Style="{StaticResource LayoutRoundButton}">
+                    <Label Text="•••" FontSize="18" Style="{StaticResource LayoutIconGlyph}" />
                 </Border>
             </Grid>
 
-            <Border Padding="17" BackgroundColor="#12283A" Stroke="#2F6E83" StrokeShape="RoundRectangle 18">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="13">
-                    <Border Style="{StaticResource AetherIconWell}" Stroke="#39D8FF"><Label Text="✓" TextColor="#39D8FF" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
-                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
-                        <Label Text="Your feedback window is open" TextColor="#D7F6FF" FontAttributes="Bold" />
-                        <Label Text="{Binding FeedbackAvailableAt}" TextColor="#9BC2D0" FontSize="12" />
+            <Border Style="{StaticResource LayoutPanel}" Padding="14">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                    <Border Style="{StaticResource LayoutIconWell}" WidthRequest="64" HeightRequest="64" StrokeShape="RoundRectangle 32" Stroke="#4F63D9">
+                        <Label Text="🔔" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                        <Label Text="Feedback is ready" Style="{StaticResource LayoutCardTitle}" FontSize="21" />
+                        <Label Text="The event is over. You can now reveal the result." Style="{StaticResource LayoutMuted}" FontSize="15" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="now" Style="{StaticResource LayoutMuted}" VerticalOptions="Start" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource LayoutPanel}" Padding="14">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="14">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" WidthRequest="62" HeightRequest="62" StrokeShape="RoundRectangle 31" Stroke="#2EB5A8">
+                            <Label Text="◍" FontSize="28" TextColor="#52D7C7" Style="{StaticResource LayoutIconGlyph}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="{Binding ProjectName}" Style="{StaticResource LayoutCardTitle}" FontSize="21" />
+                            <Label Text="{Binding Category}" TextColor="#39A8FF" FontSize="14" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                        <Label Text="Ended" Style="{StaticResource LayoutMuted}" />
+                        <Label Text="{Binding EndedOn, StringFormat='▭ {0}'}" Style="{StaticResource LayoutBody}" FontSize="14" />
+                        <Label Text="{Binding EndedAt}" Style="{StaticResource LayoutBody}" FontSize="14" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="1">
+                        <Label Text="Trials" Style="{StaticResource LayoutMuted}" />
+                        <Label Text="{Binding Trials}" Style="{StaticResource LayoutCardTitle}" FontSize="22" />
                     </VerticalStackLayout>
                 </Grid>
             </Border>
 
-            <Border Style="{StaticResource AetherCard}">
-                <VerticalStackLayout Spacing="12">
-                    <Label Text="Project summary" Style="{StaticResource AetherSectionLabel}" />
-                    <Label Text="{Binding Question}" Style="{StaticResource FeatureCardTitle}" />
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Recorded prediction" Style="{StaticResource FeatureMutedLabel}" />
-                        <Label Grid.Column="1" Text="{Binding Prediction}" TextColor="#AFC0FF" FontAttributes="Bold" />
-                    </Grid>
+            <VerticalStackLayout Spacing="2">
+                <Label Text="1. Enter the actual result" Style="{StaticResource LayoutHeading}" SemanticProperties.HeadingLevel="Level2" />
+                <Label Text="Select the real-world outcome of the event." Style="{StaticResource LayoutMuted}" FontSize="14" />
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <Border Style="{StaticResource LayoutPanel}" Padding="14,18" BackgroundColor="#0A1B38" Stroke="#1E4F8F" IsEnabled="{Binding IsNotRevealed}" SemanticProperties.Description="Outcome A won">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ConfirmOutcomeCommand}" CommandParameter="{Binding OutcomeAName}" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+                        <Label Text="◍" FontSize="24" TextColor="#39D8FF" VerticalOptions="Center" />
+                        <Label Text="{Binding OutcomeAName, StringFormat='{0} won'}" Style="{StaticResource LayoutBody}" FontSize="19" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource LayoutPanel}" Padding="14,18" BackgroundColor="#140F36" Stroke="#4B3C91" IsEnabled="{Binding IsNotRevealed}" SemanticProperties.Description="Outcome B won">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ConfirmOutcomeCommand}" CommandParameter="{Binding OutcomeBName}" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+                        <Label Text="◍" FontSize="24" TextColor="#9D84FF" VerticalOptions="Center" />
+                        <Label Text="{Binding OutcomeBName, StringFormat='{0} won'}" Style="{StaticResource LayoutBody}" FontSize="19" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="2. Revealed result" Style="{StaticResource LayoutHeading}" SemanticProperties.HeadingLevel="Level2" />
+
+            <Border Style="{StaticResource LayoutPanel}" Padding="14" IsVisible="{Binding IsNotRevealed}">
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center" Padding="0,34">
+                    <Label Text="🔒" FontSize="34" HorizontalTextAlignment="Center" />
+                    <Label Text="Result hidden" Style="{StaticResource LayoutCardTitle}" HorizontalTextAlignment="Center" />
+                    <Label Text="Confirm the actual outcome above to reveal the feedback image." Style="{StaticResource LayoutMuted}" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
             </Border>
 
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                <Border WidthRequest="35" HeightRequest="35" Padding="0" BackgroundColor="#536FFF" StrokeThickness="0" StrokeShape="RoundRectangle 18">
-                    <Label Text="1" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold" />
-                </Border>
-                <VerticalStackLayout Grid.Column="1" Spacing="2">
-                    <Label Text="Confirm the actual result" Style="{StaticResource AetherSectionLabel}" />
-                    <Label Text="This choice is irreversible and is required before image resolution." Style="{StaticResource FeatureMutedLabel}" />
-                </VerticalStackLayout>
-            </Grid>
-
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Border Style="{StaticResource AetherCard}" Stroke="#42547D">
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="OUTCOME A" Style="{StaticResource FeatureEyebrowLabel}" />
-                        <Label Text="{Binding OutcomeAName}" Style="{StaticResource FeatureCardTitle}" />
-                        <RadioButton Content="Actual winner" GroupName="ActualOutcome" />
-                    </VerticalStackLayout>
-                </Border>
-                <Border Grid.Column="1" Style="{StaticResource AetherCard}" Stroke="#42547D">
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="OUTCOME B" Style="{StaticResource FeatureEyebrowLabel}" />
-                        <Label Text="{Binding OutcomeBName}" Style="{StaticResource FeatureCardTitle}" />
-                        <RadioButton Content="Actual winner" GroupName="ActualOutcome" />
-                    </VerticalStackLayout>
-                </Border>
-            </Grid>
-
-            <Button Text="Confirm Actual Winner" Style="{StaticResource AetherPrimaryButton}" IsEnabled="False" SemanticProperties.Hint="Disabled until the domain feedback workflow is connected" />
-
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                <Border WidthRequest="35" HeightRequest="35" Padding="0" BackgroundColor="#273453" Stroke="#42547D" StrokeShape="RoundRectangle 18">
-                    <Label Text="2" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold" />
-                </Border>
-                <VerticalStackLayout Grid.Column="1" Spacing="2">
-                    <Label Text="Reveal feedback image" Style="{StaticResource AetherSectionLabel}" />
-                    <Label Text="The assigned winner image appears only after valid confirmation." Style="{StaticResource FeatureMutedLabel}" />
-                </VerticalStackLayout>
-            </Grid>
-
-            <Border HeightRequest="390" Padding="18" BackgroundColor="#0D1426" Stroke="#354569" StrokeDashArray="6,5" StrokeShape="RoundRectangle 22">
-                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
-                    <Border WidthRequest="86" HeightRequest="86" Padding="0" BackgroundColor="#151F38" Stroke="#40527A" StrokeShape="RoundRectangle 43">
-                        <Label Text="◇" FontSize="38" TextColor="#7892FF" HorizontalOptions="Center" VerticalOptions="Center" />
+            <Border Style="{StaticResource LayoutPanel}" Padding="0" IsVisible="{Binding IsRevealed}" StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout>
+                    <Border HeightRequest="330" Stroke="Transparent" StrokeShape="Rectangle" SemanticProperties.Description="Revealed feedback image">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#1B3F9A" Offset="0.0" />
+                                <GradientStop Color="#0B1B4A" Offset="0.75" />
+                                <GradientStop Color="#060B20" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid>
+                            <Border Style="{StaticResource LayoutChip}" Margin="14,14,0,0" VerticalOptions="Start" BackgroundColor="#80050816" Padding="12,8">
+                                <Label Text="▣  Revealed Feedback Image" Style="{StaticResource LayoutBody}" FontSize="13" />
+                            </Border>
+                            <VerticalStackLayout VerticalOptions="End" Padding="20,0,20,16" Spacing="0">
+                                <Label Text="Winner" TextColor="#4F8CFF" FontFamily="SerifRegular" FontSize="22" />
+                                <Label Text="{Binding WinnerName}" Style="{StaticResource LayoutPageTitle}" FontSize="56" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="✓" TextColor="#B8C2E0" />
+                                    <Label Text="Outcome confirmed" Style="{StaticResource LayoutBody}" FontSize="17" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
                     </Border>
-                    <Label Text="Feedback image protected" Style="{StaticResource FeatureCardTitle}" HorizontalTextAlignment="Center" />
-                    <Label Text="No image identifier, filename, category or Outcome mapping is bound to this preview state." Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" MaximumWidthRequest="400" />
+                    <BoxView Style="{StaticResource LayoutDivider}" />
+                    <FlexLayout Wrap="Wrap" Padding="14,12">
+                        <Border Style="{StaticResource LayoutChip}" Margin="0,0,8,6" Padding="12,10" Stroke="#1F7F78" BackgroundColor="#0B2A33">
+                            <Label Text="✓  Outcome confirmed" TextColor="#52D7C7" FontSize="14" />
+                        </Border>
+                        <Border Style="{StaticResource LayoutChip}" Margin="0,0,8,6" Padding="12,10">
+                            <Label Text="{Binding RevealedAtText, StringFormat='◷  {0}'}" Style="{StaticResource LayoutBody}" FontSize="14" />
+                        </Border>
+                        <Border Style="{StaticResource LayoutChip}" Margin="0,0,0,6" Padding="12,10" Stroke="{Binding PredictionAccent}" BackgroundColor="Transparent">
+                            <Label Text="{Binding PredictionResultText, StringFormat='◎  {0}'}" TextColor="{Binding PredictionAccent}" FontSize="14" />
+                        </Border>
+                    </FlexLayout>
                 </VerticalStackLayout>
             </Border>
-            <Button Text="Complete Project" Style="{StaticResource AetherOutlineButton}" IsEnabled="{Binding IsFeedbackRevealed}" />
-            <Label Text="Preview layout · reveal remains controlled by the domain rule" Style="{StaticResource FeatureMutedLabel}" HorizontalTextAlignment="Center" />
+
+            <Button Text="✓  Complete Project" Style="{StaticResource LayoutPrimaryButton}" FontFamily="SerifSemibold" FontSize="21" Command="{Binding CompleteProjectCommand}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

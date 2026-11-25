@@ -5,126 +5,88 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:settings="clr-namespace:AetherView.App.Features.Settings"
     x:DataType="settings:SettingsViewModel"
-    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark=#030918}"
-    Title="Ustawienia">
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark={StaticResource LayoutPageColor}}"
+    Title="Settings">
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="24"
-            Spacing="18"
-            MaximumWidthRequest="760"
-            HorizontalOptions="Fill">
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                <Border Style="{StaticResource DashboardIcon}"><Label Text="✦" FontSize="20" TextColor="#8EA6FF" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+        <VerticalStackLayout Padding="18,22,18,32" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                <Border Style="{StaticResource LayoutIconWell}" WidthRequest="62" HeightRequest="62" StrokeShape="RoundRectangle 31" Stroke="#4F63D9">
+                    <Label Text="✦" FontSize="30" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
-                    <Label Text="Aether View" Style="{StaticResource DashboardTitle}" FontSize="24" />
-                    <Label Text="SETTINGS" Style="{StaticResource FeatureEyebrowLabel}" />
+                    <Label Text="Aether View" Style="{StaticResource LayoutPageTitle}" FontSize="34" />
+                    <Label Text="Settings" Style="{StaticResource LayoutEyebrow}" FontSize="15" />
                 </VerticalStackLayout>
+                <Border Grid.Column="2" Style="{StaticResource LayoutRoundButton}">
+                    <Label Text="✦" FontSize="22" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
             </Grid>
-            <Label
-                Text="Ustawienia"
-                Style="{StaticResource DashboardTitle}"
-                SemanticProperties.HeadingLevel="Level1" />
-            <Label
-                Text="Dostosuj zachowanie aplikacji i sposób prowadzenia sesji."
-                Style="{StaticResource FeaturePageSubtitle}" />
 
-            <Border Style="{StaticResource PreviewBadge}"><Label Style="{StaticResource PreviewBadgeLabel}" /></Border>
+            <Label Text="Ustawienia" Style="{StaticResource LayoutPageTitle}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Dostosuj zachowanie aplikacji i sposób prowadzenia sesji." Style="{StaticResource LayoutMuted}" FontSize="14" />
 
-            <Border Style="{StaticResource DashboardCard}">
-                <VerticalStackLayout Spacing="16">
-                    <Label
-                        Text="Wygląd"
-                        Style="{StaticResource FeatureSectionTitle}"
-                        SemanticProperties.HeadingLevel="Level2" />
-                    <Grid ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="Motyw aplikacji" Style="{StaticResource FeatureCardTitle}" />
-                            <Label
-                                Text="Jasny, ciemny lub zgodny z systemem"
-                                Style="{StaticResource FeatureMutedLabel}" />
+            <Border Style="{StaticResource LayoutPanel}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Wygląd" Style="{StaticResource LayoutHeading}" SemanticProperties.HeadingLevel="Level2" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#4F63D9"><Label Text="◐" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Motyw aplikacji" Style="{StaticResource LayoutCardTitle}" FontSize="18" />
+                            <Label Text="Wygląd zgodny z projektem układu Aether View" Style="{StaticResource LayoutMuted}" />
                         </VerticalStackLayout>
-                        <Label
-                            Grid.Column="1"
-                            Text="{Binding ThemeName}"
-                            VerticalOptions="Center"
-                            FontAttributes="Bold"
-                            TextColor="{AppThemeBinding Light=#3C6F74, Dark=#8FC5C4}" />
+                        <Label Grid.Column="2" Text="{Binding ThemeName}" TextColor="#8A7BFF" VerticalOptions="Center" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
 
-            <Border Style="{StaticResource DashboardCard}">
-                <VerticalStackLayout Spacing="18">
-                    <Label
-                        Text="Sesje i feedback"
-                        Style="{StaticResource FeatureSectionTitle}"
-                        SemanticProperties.HeadingLevel="Level2" />
-                    <Grid ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="Powiadomienia" Style="{StaticResource FeatureCardTitle}" />
-                            <Label
-                                Text="Przypomnienie, gdy feedback jest dostępny"
-                                Style="{StaticResource FeatureMutedLabel}" />
+            <Border Style="{StaticResource LayoutPanel}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Sesje i feedback" Style="{StaticResource LayoutHeading}" SemanticProperties.HeadingLevel="Level2" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#7A55E0"><Label Text="🔔" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Powiadomienia" Style="{StaticResource LayoutCardTitle}" FontSize="18" />
+                            <Label Text="Przypomnienie, gdy feedback jest dostępny" Style="{StaticResource LayoutMuted}" />
                         </VerticalStackLayout>
-                        <Switch
-                            Grid.Column="1"
-                            IsToggled="{Binding NotificationsEnabled}"
-                            SemanticProperties.Description="Powiadomienia o feedbacku" />
+                        <Switch Grid.Column="2" IsToggled="{Binding NotificationsEnabled}" OnColor="#6A4DE8" SemanticProperties.Description="Powiadomienia o feedbacku" />
                     </Grid>
-                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#E4EBE9, Dark=#344447}" />
-                    <Grid ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="Wibracje" Style="{StaticResource FeatureCardTitle}" />
-                            <Label
-                                Text="Delikatne potwierdzenia ważnych akcji"
-                                Style="{StaticResource FeatureMutedLabel}" />
+                    <BoxView Style="{StaticResource LayoutDivider}" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#2EB5C8"><Label Text="≋" TextColor="#39D8FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Wibracje" Style="{StaticResource LayoutCardTitle}" FontSize="18" />
+                            <Label Text="Delikatne potwierdzenia ważnych akcji" Style="{StaticResource LayoutMuted}" />
                         </VerticalStackLayout>
-                        <Switch
-                            Grid.Column="1"
-                            IsToggled="{Binding HapticsEnabled}"
-                            SemanticProperties.Description="Wibracje interfejsu" />
+                        <Switch Grid.Column="2" IsToggled="{Binding HapticsEnabled}" OnColor="#6A4DE8" SemanticProperties.Description="Wibracje interfejsu" />
                     </Grid>
-                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#E4EBE9, Dark=#344447}" />
-                    <Grid ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout Spacing="2">
-                            <Label
-                                Text="Potwierdzenie przed ujawnieniem"
-                                Style="{StaticResource FeatureCardTitle}" />
-                            <Label
-                                Text="Chroni przed przypadkowym feedbackiem"
-                                Style="{StaticResource FeatureMutedLabel}" />
+                    <BoxView Style="{StaticResource LayoutDivider}" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#2EB58F"><Label Text="🛡" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Potwierdzenie przed ujawnieniem" Style="{StaticResource LayoutCardTitle}" FontSize="18" />
+                            <Label Text="Chroni przed przypadkowym feedbackiem" Style="{StaticResource LayoutMuted}" />
                         </VerticalStackLayout>
-                        <Switch
-                            Grid.Column="1"
-                            IsToggled="{Binding ConfirmBeforeReveal}"
-                            SemanticProperties.Description="Potwierdzenie przed ujawnieniem feedbacku" />
+                        <Switch Grid.Column="2" IsToggled="{Binding ConfirmBeforeReveal}" OnColor="#6A4DE8" SemanticProperties.Description="Potwierdzenie przed ujawnieniem feedbacku" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
 
-            <Border Style="{StaticResource DashboardCard}">
-                <VerticalStackLayout Spacing="10">
-                    <Label
-                        Text="Wersje protokołu"
-                        Style="{StaticResource FeatureSectionTitle}"
-                        SemanticProperties.HeadingLevel="Level2" />
-                    <Grid
-                        RowDefinitions="Auto,Auto"
-                        ColumnDefinitions="*,Auto"
-                        RowSpacing="8">
-                        <Label Text="Protokół" Style="{StaticResource FeatureMutedLabel}" />
-                        <Label Grid.Column="1" Text="{Binding ProtocolVersion}" FontAttributes="Bold" />
-                        <Label Grid.Row="1" Text="Scoring" Style="{StaticResource FeatureMutedLabel}" />
-                        <Label
-                            Grid.Row="1"
-                            Grid.Column="1"
-                            Text="{Binding ScoringVersion}"
-                            FontAttributes="Bold" />
+            <Border Style="{StaticResource LayoutPanel}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Wersje protokołu" Style="{StaticResource LayoutHeading}" SemanticProperties.HeadingLevel="Level2" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Protokół" Style="{StaticResource LayoutMuted}" FontSize="15" />
+                        <Label Grid.Column="1" Text="{Binding ProtocolVersion}" Style="{StaticResource LayoutBody}" />
+                    </Grid>
+                    <BoxView Style="{StaticResource LayoutDivider}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Scoring" Style="{StaticResource LayoutMuted}" FontSize="15" />
+                        <Label Grid.Column="1" Text="{Binding ScoringVersion}" Style="{StaticResource LayoutBody}" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
-            <BoxView HeightRequest="12" Opacity="0" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

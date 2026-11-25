@@ -21,6 +21,8 @@ public sealed class ShellWorkflowPreviewNavigationService
             WorkflowPreviewDestination.Judging => "JudgingPage",
             WorkflowPreviewDestination.Prediction => "PredictionPage",
             WorkflowPreviewDestination.Feedback => "FeedbackPage",
+            WorkflowPreviewDestination.Projects => "//Main/ProjectsPage",
+            WorkflowPreviewDestination.Back => "..",
             _ => throw new ArgumentOutOfRangeException(nameof(destination))
         };
 

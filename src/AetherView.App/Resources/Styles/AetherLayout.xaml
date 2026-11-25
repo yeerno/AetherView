@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Design tokens derived from Docs/Layout. Dark values follow the mockups. -->
+    <Color x:Key="LayoutPageColor">#050816</Color>
+    <Color x:Key="LayoutPanelColor">#0A1226</Color>
+    <Color x:Key="LayoutPanelRaisedColor">#0F1A35</Color>
+    <Color x:Key="LayoutStrokeColor">#1C2A4B</Color>
+    <Color x:Key="LayoutTextColor">#F4F6FF</Color>
+    <Color x:Key="LayoutMutedColor">#8F9BB8</Color>
+    <Color x:Key="LayoutLinkColor">#8A8BFF</Color>
+    <Color x:Key="LayoutBlue">#4F75FF</Color>
+    <Color x:Key="LayoutViolet">#8B5CF6</Color>
+    <Color x:Key="LayoutCyan">#39D8FF</Color>
+    <Color x:Key="LayoutGreen">#52D7A7</Color>
+    <Color x:Key="LayoutAmber">#FFB65A</Color>
+    <Color x:Key="LayoutRed">#FF7084</Color>
+
+    <LinearGradientBrush x:Key="LayoutPrimaryGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#3E63F5" Offset="0.0" />
+        <GradientStop Color="#7C4DE8" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="LayoutHeroGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#0F1A3C" Offset="0.0" />
+        <GradientStop Color="#171B49" Offset="0.55" />
+        <GradientStop Color="#0A1226" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="LayoutStartGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#6A4DE8" Offset="0.0" />
+        <GradientStop Color="#2F8DE6" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Typography -->
+    <Style x:Key="LayoutPageTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="SerifSemibold" />
+        <Setter Property="FontSize" Value="34" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#18213B, Dark={StaticResource LayoutTextColor}}" />
+    </Style>
+
+    <Style x:Key="LayoutHeading" TargetType="Label">
+        <Setter Property="FontFamily" Value="SerifSemibold" />
+        <Setter Property="FontSize" Value="23" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#18213B, Dark={StaticResource LayoutTextColor}}" />
+    </Style>
+
+    <Style x:Key="LayoutCardTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="SerifSemibold" />
+        <Setter Property="FontSize" Value="19" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#18213B, Dark={StaticResource LayoutTextColor}}" />
+    </Style>
+
+    <Style x:Key="LayoutValue" TargetType="Label">
+        <Setter Property="FontFamily" Value="SerifSemibold" />
+        <Setter Property="FontSize" Value="36" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#18213B, Dark={StaticResource LayoutTextColor}}" />
+    </Style>
+
+    <Style x:Key="LayoutBody" TargetType="Label">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#25314E, Dark=#E5E9F7}" />
+    </Style>
+
+    <Style x:Key="LayoutMuted" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#68718A, Dark={StaticResource LayoutMutedColor}}" />
+    </Style>
+
+    <Style x:Key="LayoutEyebrow" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CharacterSpacing" Value="2.5" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#4260CB, Dark={StaticResource LayoutLinkColor}}" />
+    </Style>
+
+    <Style x:Key="LayoutCaps" TargetType="Label">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="CharacterSpacing" Value="1.8" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#68718A, Dark={StaticResource LayoutMutedColor}}" />
+    </Style>
+
+    <Style x:Key="LayoutLink" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#4260CB, Dark={StaticResource LayoutLinkColor}}" />
+    </Style>
+
+    <Style x:Key="LayoutIconGlyph" TargetType="Label">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#4260CB, Dark=#8EA6FF}" />
+    </Style>
+
+    <!-- Surfaces -->
+    <Style x:Key="LayoutPanel" TargetType="Border">
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FFFFFF, Dark={StaticResource LayoutPanelColor}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=#DCE4F3, Dark={StaticResource LayoutStrokeColor}}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+    </Style>
+
+    <Style x:Key="LayoutHeroPanel" TargetType="Border" BasedOn="{StaticResource LayoutPanel}">
+        <Setter Property="Background" Value="{StaticResource LayoutHeroGradient}" />
+        <Setter Property="Padding" Value="18" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 24" />
+    </Style>
+
+    <Style x:Key="LayoutRowPanel" TargetType="Border" BasedOn="{StaticResource LayoutPanel}">
+        <Setter Property="Padding" Value="14,12" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+    </Style>
+
+    <Style x:Key="LayoutChip" TargetType="Border">
+        <Setter Property="Padding" Value="12,7" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#EDF1FC, Dark=#0E1A3A}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=#CCD6F1, Dark=#233A6B}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+    </Style>
+
+    <Style x:Key="LayoutIconWell" TargetType="Border">
+        <Setter Property="WidthRequest" Value="46" />
+        <Setter Property="HeightRequest" Value="46" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#EAF0FF, Dark=#111F3D}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=#C7D5F3, Dark=#2C4678}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 23" />
+    </Style>
+
+    <Style x:Key="LayoutRoundButton" TargetType="Border">
+        <Setter Property="WidthRequest" Value="48" />
+        <Setter Property="HeightRequest" Value="48" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=#D5DFF2, Dark=#2A3A66}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 24" />
+    </Style>
+
+    <Style x:Key="LayoutDivider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Color" Value="{AppThemeBinding Light=#E4E9F4, Dark=#17223F}" />
+    </Style>
+
+    <!-- Buttons -->
+    <Style x:Key="LayoutPrimaryButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource LayoutPrimaryGradient}" />
+        <Setter Property="TextColor" Value="#FFFFFF" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="MinimumHeightRequest" Value="56" />
+        <Setter Property="Padding" Value="18,12" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.45" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LayoutOutlineButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#EDF1FC, Dark=#0A1226}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#304BBD, Dark=#8EA6FF}" />
+        <Setter Property="BorderColor" Value="{AppThemeBinding Light=#CCD6F1, Dark=#2A3A66}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="MinimumHeightRequest" Value="54" />
+    </Style>
+
+    <Style x:Key="LayoutGhostButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#4260CB, Dark={StaticResource LayoutLinkColor}}" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <!-- Form controls -->
+    <Style x:Key="LayoutEntry" TargetType="Entry">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#18213B, Dark=#C7D0E8}" />
+        <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light=#8290AB, Dark=#6C7894}" />
+        <Setter Property="MinimumHeightRequest" Value="28" />
+        <Setter Property="Margin" Value="-4,0,0,0" />
+    </Style>
+
+    <Style x:Key="LayoutPicker" TargetType="Picker">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#18213B, Dark=#C7D0E8}" />
+        <Setter Property="TitleColor" Value="{AppThemeBinding Light=#8290AB, Dark=#6C7894}" />
+        <Setter Property="MinimumHeightRequest" Value="28" />
+    </Style>
+
+    <Style x:Key="LayoutSlider" TargetType="Slider">
+        <Setter Property="MinimumTrackColor" Value="{StaticResource LayoutViolet}" />
+        <Setter Property="MaximumTrackColor" Value="{AppThemeBinding Light=#D5DFF2, Dark=#1D2A4B}" />
+        <Setter Property="ThumbColor" Value="{AppThemeBinding Light=#FFFFFF, Dark=#E7E9FF}" />
+    </Style>
+
+    <Style x:Key="LayoutProgress" TargetType="ProgressBar">
+        <Setter Property="ProgressColor" Value="{StaticResource LayoutBlue}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#E4E9F4, Dark=#1B2747}" />
+        <Setter Property="HeightRequest" Value="5" />
+    </Style>
+
+    <Style x:Key="LayoutSegment" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="7" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Color" Value="{AppThemeBinding Light=#D5DFF2, Dark=#1D2A4B}" />
+    </Style>
+
+</ResourceDictionary>

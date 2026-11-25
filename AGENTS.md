@@ -390,6 +390,10 @@ dotnet build .\src\AetherView.App\AetherView.App.csproj `
   -f net11.0-android
 ```
 
+## UI layout
+
+Pages must follow the mockups in `src/AetherView.App/Docs/Layout`. See `.github/skills/aetherview-ui-layout/SKILL.md` for the page map, shared `Layout*` styles, custom chart controls, known WinUI pitfalls, and the build/screenshot workflow (including the `-p:TargetFrameworks` override needed when MAUI workloads are missing).
+
 ## Change procedure
 
 Before coding:

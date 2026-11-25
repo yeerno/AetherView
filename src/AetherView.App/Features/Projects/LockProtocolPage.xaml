@@ -5,84 +5,120 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:projects="clr-namespace:AetherView.App.Features.Projects"
     x:DataType="projects:LockProtocolViewModel"
-    Shell.NavBarIsVisible="True"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark={StaticResource LayoutPageColor}}"
     Title="Lock Protocol">
 
-    <ContentPage.Background>
-        <StaticResource Key="AetherPageBackground" />
-    </ContentPage.Background>
-
     <ScrollView>
-        <VerticalStackLayout Padding="22,28,22,36" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Fill">
-            <Grid ColumnDefinitions="*">
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="Lock Protocol" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
-                    <Label Text="Review everything before the blind assignment is created" Style="{StaticResource FeatureMutedLabel}" />
+        <VerticalStackLayout Padding="18,22,18,28" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                <Border Style="{StaticResource LayoutRoundButton}" Stroke="#4F63D9" SemanticProperties.Description="Back">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label Text="←" FontSize="24" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                    <Label Text="Lock Protocol" Style="{StaticResource LayoutPageTitle}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Review &amp; confirm your protocol settings" Style="{StaticResource LayoutEyebrow}" CharacterSpacing="1.2" FontSize="14" />
                 </VerticalStackLayout>
+                <Border Grid.Column="2" Style="{StaticResource LayoutRoundButton}">
+                    <Label Text="✦" FontSize="22" Style="{StaticResource LayoutIconGlyph}" />
+                </Border>
             </Grid>
 
-            <Border Padding="16" BackgroundColor="#2B201B" Stroke="#7A5631" StrokeShape="RoundRectangle 17">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                    <Label Text="!" TextColor="#FFB65A" FontAttributes="Bold" FontSize="22" />
-                    <VerticalStackLayout Grid.Column="1" Spacing="4">
-                        <Label Text="This action is irreversible" TextColor="#FFD19A" FontAttributes="Bold" />
-                        <Label Text="After locking, the outcomes, dates and assigned image pair cannot be changed." TextColor="#CEB89D" FontSize="13" />
+            <Border Style="{StaticResource LayoutPanel}" BackgroundColor="#1A1608" Stroke="#6B531D">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Label Text="⚠" FontSize="38" TextColor="#FFB65A" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                        <Label Text="Once locked, your protocol becomes read-only." TextColor="#FFD18A" FontFamily="SerifSemibold" FontSize="19" />
+                        <Label Text="You will not be able to edit question, outcomes, timing, or image assignments after locking." TextColor="#B9A67C" FontSize="14" />
                     </VerticalStackLayout>
                 </Grid>
             </Border>
 
-            <Label Text="Protocol review" Style="{StaticResource AetherSectionLabel}" />
-            <Border Style="{StaticResource AetherCard}">
-                <VerticalStackLayout Spacing="15">
-                    <Label Text="{Binding ProjectName}" Style="{StaticResource FeatureCardTitle}" />
-                    <Label Text="{Binding Question}" TextColor="#DCE3F8" FontSize="15" />
-                    <BoxView HeightRequest="1" Color="#293653" />
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                        <VerticalStackLayout Spacing="4">
-                            <Label Text="OUTCOME A" Style="{StaticResource FeatureEyebrowLabel}" />
-                            <Label Text="{Binding OutcomeAName}" FontAttributes="Bold" />
-                        </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1" Spacing="4">
-                            <Label Text="OUTCOME B" Style="{StaticResource FeatureEyebrowLabel}" />
-                            <Label Text="{Binding OutcomeBName}" FontAttributes="Bold" />
+            <Border Style="{StaticResource LayoutPanel}" Padding="14,6">
+                <VerticalStackLayout>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#4F63D9"><Label Text="◌" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <Label Grid.Column="1" Text="Question" Style="{StaticResource LayoutBody}" FontSize="17" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="{Binding Question}" Style="{StaticResource LayoutBody}" FontSize="15" HorizontalTextAlignment="End" VerticalOptions="Center" MaximumWidthRequest="210" />
+                    </Grid>
+                    <BoxView Style="{StaticResource LayoutDivider}" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#2EB58F"><Label Text="A" FontFamily="SerifSemibold" FontSize="24" TextColor="#52D7A7" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <Label Grid.Column="1" Text="Outcome A" Style="{StaticResource LayoutBody}" FontSize="17" VerticalOptions="Center" />
+                        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                            <Label Text="{Binding OutcomeAName}" Style="{StaticResource LayoutBody}" FontSize="17" />
+                            <BoxView WidthRequest="10" HeightRequest="10" CornerRadius="5" Color="#52D7A7" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Grid>
+                    <BoxView Style="{StaticResource LayoutDivider}" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#7A55E0"><Label Text="B" FontFamily="SerifSemibold" FontSize="24" TextColor="#9D84FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <Label Grid.Column="1" Text="Outcome B" Style="{StaticResource LayoutBody}" FontSize="17" VerticalOptions="Center" />
+                        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                            <Label Text="{Binding OutcomeBName}" Style="{StaticResource LayoutBody}" FontSize="17" />
+                            <BoxView WidthRequest="10" HeightRequest="10" CornerRadius="5" Color="#6B4FE0" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Grid>
+                    <BoxView Style="{StaticResource LayoutDivider}" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#2EB5C8"><Label Text="▭" TextColor="#39D8FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <Label Grid.Column="1" Text="Event Start" Style="{StaticResource LayoutBody}" FontSize="17" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="{Binding EventStartsAt}" Style="{StaticResource LayoutBody}" FontSize="16" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView Style="{StaticResource LayoutDivider}" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#7A55E0"><Label Text="◷" TextColor="#9D84FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <Label Grid.Column="1" Text="Feedback Time" Style="{StaticResource LayoutBody}" FontSize="17" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="{Binding FeedbackAvailableAt}" Style="{StaticResource LayoutBody}" FontSize="16" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView Style="{StaticResource LayoutDivider}" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#2EB5C8"><Label Text="▥" TextColor="#39D8FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <Label Grid.Column="1" Text="Planned Trials" Style="{StaticResource LayoutBody}" FontSize="17" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="{Binding PlannedTrials}" Style="{StaticResource LayoutBody}" FontSize="16" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView Style="{StaticResource LayoutDivider}" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Border Style="{StaticResource LayoutIconWell}" Stroke="#4F63D9"><Label Text="▣" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                        <Label Grid.Column="1" Text="Image Pool" Style="{StaticResource LayoutBody}" FontSize="17" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
+                            <Label Text="{Binding ImagePool}" Style="{StaticResource LayoutBody}" FontSize="15" HorizontalTextAlignment="End" />
+                            <Label Text="will be assigned randomly" Style="{StaticResource LayoutMuted}" FontSize="14" HorizontalTextAlignment="End" />
                         </VerticalStackLayout>
                     </Grid>
-                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="10">
-                        <Label Text="Event start" Style="{StaticResource FeatureMutedLabel}" />
-                        <Label Grid.Column="1" Text="{Binding EventStartsAt}" />
-                        <Label Grid.Row="1" Text="Feedback time" Style="{StaticResource FeatureMutedLabel}" />
-                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding FeedbackAvailableAt}" />
-                        <Label Grid.Row="2" Text="Planned trials" Style="{StaticResource FeatureMutedLabel}" />
-                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding PlannedTrials}" />
-                        <Label Grid.Row="3" Text="Image pool" Style="{StaticResource FeatureMutedLabel}" />
-                        <Label Grid.Row="3" Grid.Column="1" Text="1 Warm + 1 Cold" TextColor="#8EA6FF" />
-                    </Grid>
-                    <Border Padding="12" BackgroundColor="#111C34" Stroke="#304670" StrokeShape="RoundRectangle 12">
-                        <Label Text="The warm/cold pair will be assigned randomly. The Outcome mapping remains hidden through trials and judging." TextColor="#AEBDE0" FontSize="12" />
-                    </Border>
                 </VerticalStackLayout>
             </Border>
 
-            <Label Text="Pre-lock validation" Style="{StaticResource AetherSectionLabel}" />
-            <Border Style="{StaticResource AetherCard}">
-                <VerticalStackLayout Spacing="13">
-                    <Label Text="✓  Two distinct outcomes are defined" TextColor="#8FE0BE" />
-                    <Label Text="✓  Event and feedback times are valid" TextColor="#8FE0BE" />
-                    <Label Text="✓  One warm and one cold image are available" TextColor="#8FE0BE" />
-                    <Label Text="✓  Trial count is within protocol limits" TextColor="#8FE0BE" />
+            <Label Text="Pre-Lock Validation" Style="{StaticResource LayoutHeading}" SemanticProperties.HeadingLevel="Level2" />
+
+            <Border Style="{StaticResource LayoutPanel}" Padding="14,4">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding ValidationChecks}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Padding="0,11">
+                                <Border WidthRequest="30" HeightRequest="30" Padding="0" BackgroundColor="Transparent" Stroke="#2EB58F" StrokeShape="RoundRectangle 15">
+                                    <Label Text="✓" TextColor="#52D7A7" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label Grid.Column="1" Text="{Binding .}" Style="{StaticResource LayoutBody}" FontSize="16" VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
             </Border>
 
-            <Border Style="{StaticResource AetherCard}">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                    <CheckBox IsChecked="{Binding IsConfirmationAccepted}" />
-                    <Label Grid.Column="1" VerticalOptions="Center" Text="I understand that the protocol becomes immutable after locking." />
+            <Border Style="{StaticResource LayoutRowPanel}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <CheckBox IsChecked="{Binding IsConfirmationAccepted}" Color="#8A7BFF" VerticalOptions="Center" SemanticProperties.Description="I understand the blind assignment cannot be changed after lock" />
+                    <Label Grid.Column="1" Text="I understand the blind assignment cannot be changed after lock" Style="{StaticResource LayoutBody}" FontSize="14" VerticalOptions="Center" />
                 </Grid>
             </Border>
 
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Button Text="Back" Style="{StaticResource AetherOutlineButton}" />
-                <Button Grid.Column="1" Text="Lock Protocol" Command="{Binding ContinueCommand}" Style="{StaticResource AetherPrimaryButton}" IsEnabled="{Binding IsConfirmationAccepted}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <Button Text="Back" Style="{StaticResource LayoutOutlineButton}" Command="{Binding GoBackCommand}" />
+                <Button Grid.Column="1" Text="Lock Protocol" Style="{StaticResource LayoutPrimaryButton}" Command="{Binding LockProtocolCommand}" />
             </Grid>
         </VerticalStackLayout>
     </ScrollView>

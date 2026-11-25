@@ -1,44 +1,63 @@
 using AetherView.App.Services.Navigation;
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace AetherView.App.Features.Prediction;
 
-public sealed partial class PredictionViewModel : ObservableObject
+public sealed partial class PredictionViewModel : WorkflowViewModelBase
 {
-    private readonly IWorkflowPreviewNavigationService? navigationService;
-
     public PredictionViewModel()
+        : this(null)
     {
     }
 
-    public PredictionViewModel(IWorkflowPreviewNavigationService navigationService)
+    public PredictionViewModel(IWorkflowPreviewNavigationService? navigationService)
+        : base(navigationService)
     {
-        ArgumentNullException.ThrowIfNull(navigationService);
-        this.navigationService = navigationService;
     }
 
-    public string ProjectName { get; } = "Wimbledon Final";
+    public string QuestionTitle { get; } = "Who will win?";
 
-    public string Question { get; } = "Who will win the Wimbledon men's final?";
+    public string ProjectName { get; } = "Djokovic vs Alcaraz";
 
-    public string PredictedOutcome { get; } = "Outcome A · Carlos Alcaraz";
-
-    public string FeedbackAvailableAt { get; } = "Feedback available 14 Jul · 18:30";
+    public string PredictedWinner { get; } = "Djokovic";
 
     public IReadOnlyList<PredictionScoreViewModel> Scores { get; } =
     [
-        new("Image 1", "18.6", "4 selections · avg 3.1"),
-        new("Image 2", "11.2", "4 selections · avg 2.0")
+        new(0, "▣", "IMAGE 1 TOTAL", "78.2%", "Djokovic", "#4F8CFF"),
+        new(1, "▣", "IMAGE 2 TOTAL", "64.7%", "Alcaraz", "#4F8CFF"),
+        new(2, "∿", "SIGNAL DIFFERENCE", "+13.5%", "Djokovic", "#8A7BFF"),
+        new(3, "⚖", "DECISION RULE", "Majority Margin", "(>10%)", "#8A7BFF", 15)
     ];
+
+    public double SignalStrength { get; } = 0.68;
+
+    public string SignalStrengthText { get; } = "68%";
+
+    public string SignalLabel { get; } = "Medium-Strong";
+
+    public string SignalDescription { get; } =
+        "The judges show a clear leaning toward the predicted outcome with good consistency.";
+
+    public string FeedbackNotice { get; } = "Feedback will be available at 21:30";
+
+    [RelayCommand(AllowConcurrentExecutions = false)]
+    private Task ViewJudgementsAsync(CancellationToken cancellationToken)
+    {
+        return NavigateAsync(WorkflowPreviewDestination.Judging, cancellationToken);
+    }
 
     [RelayCommand(AllowConcurrentExecutions = false)]
     private Task OpenFeedbackAsync(CancellationToken cancellationToken)
     {
-        return navigationService?.NavigateAsync(
-            WorkflowPreviewDestination.Feedback,
-            cancellationToken) ?? Task.CompletedTask;
+        return NavigateAsync(WorkflowPreviewDestination.Feedback, cancellationToken);
     }
 }
 
-public sealed record PredictionScoreViewModel(string ImageLabel, string Total, string Detail);
+public sealed record PredictionScoreViewModel(
+    int Column,
+    string Glyph,
+    string Title,
+    string Value,
+    string Caption,
+    string Accent,
+    double ValueSize = 22);
