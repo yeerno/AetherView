@@ -30,35 +30,18 @@ public partial class HomeViewModel : ObservableObject
 
     public ObservableCollection<RecentSessionItemViewModel> RecentSessions { get; } = [];
 
-    public IReadOnlyList<HomeMetricViewModel> Metrics { get; } =
-    [
-        new("24", "Completed Projects", "#8EA6FF"),
-        new("67%", "Hit Rate", "#52D7A7"),
-        new("8", "Pending Feedback", "#FFB65A"),
-        new("12%", "No Prediction", "#B69BFF")
-    ];
-
-    public IReadOnlyList<HomeQuickActionViewModel> QuickActions { get; } =
-    [
-        new("+", "New Project", "Define a binary event", "#536FFF"),
-        new("▶", "Resume Session", "Continue the latest trial", "#8B5CF6"),
-        new("◇", "Reveal Feedback", "2 projects are ready", "#23AFCF")
-    ];
-
-    public IReadOnlyList<HomeResultViewModel> RecentResults { get; } =
-    [
-        new("Wimbledon Semi-final", "HIT", "Outcome A · 24 Jul", "#52D7A7"),
-        new("Training Session 11", "MISS", "Outcome B · 21 Jul", "#FF7084")
-    ];
-
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasEmptyState))]
     public partial bool IsBusy { get; set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasError))]
+    [NotifyPropertyChangedFor(nameof(HasEmptyState))]
     public partial string? ErrorMessage { get; set; }
 
     public bool HasError => !string.IsNullOrWhiteSpace(ErrorMessage);
+
+    public bool HasEmptyState => !IsBusy && !HasError && RecentSessions.Count == 0;
 
     [RelayCommand(AllowConcurrentExecutions = false)]
     private Task CreateProjectAsync(CancellationToken cancellationToken)
@@ -109,6 +92,8 @@ public partial class HomeViewModel : ObservableObject
             {
                 RecentSessions.Add(session);
             }
+
+            OnPropertyChanged(nameof(HasEmptyState));
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -132,17 +117,3 @@ public partial class HomeViewModel : ObservableObject
             ?? Task.CompletedTask;
     }
 }
-
-public sealed record HomeMetricViewModel(string Value, string Label, string Accent);
-
-public sealed record HomeQuickActionViewModel(
-    string Icon,
-    string Title,
-    string Subtitle,
-    string Accent);
-
-public sealed record HomeResultViewModel(
-    string Name,
-    string Result,
-    string Detail,
-    string Accent);

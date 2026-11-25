@@ -87,6 +87,44 @@
         <Setter Property="CornerRadius" Value="14" />
     </Style>
 
+    <!-- Shared surfaces for the main navigation screens. -->
+    <Style x:Key="DashboardCard" TargetType="Border" BasedOn="{StaticResource FeatureCard}">
+        <Setter Property="Padding" Value="18" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FFFFFF, Dark=#071125}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=#DCE4F3, Dark=#26324D}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 19" />
+    </Style>
+
+    <Style x:Key="DashboardTitle" TargetType="Label" BasedOn="{StaticResource FeaturePageTitle}">
+        <Setter Property="FontSize" Value="29" />
+        <Setter Property="FontAttributes" Value="None" />
+    </Style>
+
+    <Style x:Key="DashboardSection" TargetType="Label" BasedOn="{StaticResource FeatureSectionTitle}">
+        <Setter Property="FontSize" Value="19" />
+    </Style>
+
+    <Style x:Key="DashboardField" TargetType="Border" BasedOn="{StaticResource DashboardCard}">
+        <Setter Property="Padding" Value="14,7" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FFFFFF, Dark=#091329}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 15" />
+    </Style>
+
+    <Style x:Key="DashboardChip" TargetType="Border" BasedOn="{StaticResource DashboardCard}">
+        <Setter Property="Padding" Value="11,6" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#EDF1FC, Dark=#121E3A}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+    </Style>
+
+    <Style x:Key="DashboardIcon" TargetType="Border">
+        <Setter Property="WidthRequest" Value="46" />
+        <Setter Property="HeightRequest" Value="46" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#EAF0FF, Dark=#111F3D}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=#C7D5F3, Dark=#36517E}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 23" />
+    </Style>
+
     <LinearGradientBrush x:Key="AetherPageBackground" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="#080C19" Offset="0.0" />
         <GradientStop Color="#0B1022" Offset="0.55" />

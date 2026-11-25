@@ -177,7 +177,7 @@ through `AppShell`.
 
 | Navigation group | Screen | Page / ViewModel | Responsibility |
 | --- | --- | --- | --- |
-| Primary tab | Home | `Features/Home/HomePage` / `HomeViewModel` | Dashboard and recent project summaries. |
+| Primary tab | Home | `Features/Home/HomePage` / `HomeViewModel` | Statistics-style dashboard and recent project summaries. |
 | Primary tab | Projects | `Features/Projects/ProjectsPage` / `ProjectsViewModel` | Project list and entry to project setup. |
 | Primary tab | Session | `Features/Session/PreparationSessionPage` / `PreparationSessionViewModel` | Session preparation entry point. |
 | Primary tab | Stats | `Features/Statistics/StatisticsPage` / `StatisticsViewModel` | Statistics overview. |
@@ -194,6 +194,11 @@ through `AppShell`.
 The page and ViewModel structure is in place. Several workflows still use preview data or
 placeholder interactions; implementation status is tracked in [PLAN.md](PLAN.md). During
 trials and judging, page bindings must never receive the hidden outcome-to-image mapping.
+Home's charts are illustrative previews until statistics are calculated from completed
+projects; its recent-project list is loaded from local storage.
+The primary navigation screens share a visual system with light and dark surfaces and
+icons for the five Shell destinations. Preview project, session, statistics, and settings
+content is identified in the interface.
 
 ## Key domain concepts
 

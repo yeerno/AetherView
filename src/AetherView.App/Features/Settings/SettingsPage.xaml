@@ -5,11 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:settings="clr-namespace:AetherView.App.Features.Settings"
     x:DataType="settings:SettingsViewModel"
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark=#030918}"
     Title="Ustawienia">
-
-    <ContentPage.Background>
-        <StaticResource Key="AetherPageBackground" />
-    </ContentPage.Background>
 
     <ScrollView>
         <VerticalStackLayout
@@ -17,15 +14,24 @@
             Spacing="18"
             MaximumWidthRequest="760"
             HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <Border Style="{StaticResource DashboardIcon}"><Label Text="✦" FontSize="20" TextColor="#8EA6FF" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                    <Label Text="Aether View" Style="{StaticResource DashboardTitle}" FontSize="24" />
+                    <Label Text="SETTINGS" Style="{StaticResource FeatureEyebrowLabel}" />
+                </VerticalStackLayout>
+            </Grid>
             <Label
                 Text="Ustawienia"
-                Style="{StaticResource AetherPageHeader}"
+                Style="{StaticResource DashboardTitle}"
                 SemanticProperties.HeadingLevel="Level1" />
             <Label
                 Text="Dostosuj zachowanie aplikacji i sposób prowadzenia sesji."
                 Style="{StaticResource FeaturePageSubtitle}" />
 
-            <Border Style="{StaticResource AetherCard}">
+            <Border Style="{StaticResource PreviewBadge}"><Label Style="{StaticResource PreviewBadgeLabel}" /></Border>
+
+            <Border Style="{StaticResource DashboardCard}">
                 <VerticalStackLayout Spacing="16">
                     <Label
                         Text="Wygląd"
@@ -48,7 +54,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Border Style="{StaticResource AetherCard}">
+            <Border Style="{StaticResource DashboardCard}">
                 <VerticalStackLayout Spacing="18">
                     <Label
                         Text="Sesje i feedback"
@@ -97,7 +103,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Border Style="{StaticResource AetherCard}">
+            <Border Style="{StaticResource DashboardCard}">
                 <VerticalStackLayout Spacing="10">
                     <Label
                         Text="Wersje protokołu"

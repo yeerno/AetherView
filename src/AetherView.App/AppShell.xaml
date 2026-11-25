@@ -5,35 +5,40 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     FlyoutBehavior="Disabled"
     Shell.NavBarIsVisible="False"
-    Shell.BackgroundColor="#0B1022"
-    Shell.TitleColor="#F5F7FF"
-    Shell.ForegroundColor="#AFC0FF"
-    Shell.TabBarBackgroundColor="#0B1022"
-    Shell.TabBarForegroundColor="#AFC0FF"
-    Shell.TabBarTitleColor="#AFC0FF"
-    Shell.TabBarUnselectedColor="#7F8AA5"
+    Shell.BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#071125}"
+    Shell.TitleColor="{AppThemeBinding Light=#18213B, Dark=#F5F7FF}"
+    Shell.ForegroundColor="{AppThemeBinding Light=#365FE0, Dark=#80A5FF}"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#071125}"
+    Shell.TabBarForegroundColor="{AppThemeBinding Light=#365FE0, Dark=#54A4FF}"
+    Shell.TabBarTitleColor="{AppThemeBinding Light=#365FE0, Dark=#54A4FF}"
+    Shell.TabBarUnselectedColor="{AppThemeBinding Light=#73809B, Dark=#8D99B4}"
     Title="Aether View">
 
     <TabBar Route="Main">
         <ShellContent
             x:Name="HomeContent"
             Title="Home"
+            Icon="nav_home.png"
             Route="HomePage" />
         <ShellContent
             x:Name="ProjectsContent"
             Title="Projects"
+            Icon="nav_projects.png"
             Route="ProjectsPage" />
         <ShellContent
             x:Name="PreparationContent"
             Title="Session"
+            Icon="nav_session.png"
             Route="PreparationSessionPage" />
         <ShellContent
             x:Name="StatisticsContent"
             Title="Stats"
+            Icon="nav_stats.png"
             Route="StatisticsPage" />
         <ShellContent
             x:Name="SettingsContent"
             Title="Settings"
+            Icon="nav_settings.png"
             Route="SettingsPage" />
     </TabBar>
 

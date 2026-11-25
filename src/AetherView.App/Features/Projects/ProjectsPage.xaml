@@ -6,48 +6,47 @@
     xmlns:projects="clr-namespace:AetherView.App.Features.Projects"
     x:DataType="projects:ProjectsViewModel"
     Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark=#030918}"
     Title="Projects">
-
-    <ContentPage.Background>
-        <StaticResource Key="AetherPageBackground" />
-    </ContentPage.Background>
 
     <CollectionView ItemsSource="{Binding Projects}" SelectionMode="None">
         <CollectionView.Header>
             <VerticalStackLayout Padding="22,27,22,18" Spacing="18" MaximumWidthRequest="920" HorizontalOptions="Fill">
                 <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
-                    <Border Style="{StaticResource AetherIconWell}">
+                    <Border Style="{StaticResource DashboardIcon}">
                         <Label Text="✦" FontSize="20" TextColor="#8EA6FF" HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                     <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
-                        <Label Text="Aether View" Style="{StaticResource AetherBrand}" />
+                        <Label Text="Aether View" Style="{StaticResource DashboardTitle}" FontSize="24" />
                         <Label Text="ARV WORKSPACE" Style="{StaticResource FeatureEyebrowLabel}" />
                     </VerticalStackLayout>
-                    <Border Grid.Column="2" Style="{StaticResource AetherIconWell}"><Label Text="⌕" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
-                    <Border Grid.Column="3" Style="{StaticResource AetherIconWell}"><Label Text="≡" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                    <Border Grid.Column="2" Style="{StaticResource DashboardIcon}"><Label Text="⌕" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
+                    <Border Grid.Column="3" Style="{StaticResource DashboardIcon}"><Label Text="≡" FontSize="21" HorizontalOptions="Center" VerticalOptions="Center" /></Border>
                 </Grid>
 
                 <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="Projects" Style="{StaticResource AetherPageHeader}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Projects" Style="{StaticResource DashboardTitle}" SemanticProperties.HeadingLevel="Level1" />
                     <Button Grid.Column="1" Text="+ New" Command="{Binding CreateProjectCommand}" Style="{StaticResource AetherPrimaryButton}" />
                 </Grid>
+
+                <Border Style="{StaticResource PreviewBadge}"><Label Style="{StaticResource PreviewBadgeLabel}" /></Border>
 
                 <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
                     <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Filters}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="x:String">
-                                <Border Style="{StaticResource AetherChip}">
-                                    <Label Text="{Binding .}" TextColor="#C4CEE8" FontSize="12" />
+                                <Border Style="{StaticResource DashboardChip}">
+                                    <Label Text="{Binding .}" TextColor="{AppThemeBinding Light=#435479, Dark=#C4CEE8}" FontSize="12" />
                                 </Border>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </HorizontalStackLayout>
                 </ScrollView>
 
-                <Border Style="{StaticResource AetherField}">
+                <Border Style="{StaticResource DashboardField}">
                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
                         <Label Text="⌕" FontSize="20" TextColor="#8290AB" VerticalOptions="Center" />
-                        <Entry Grid.Column="1" Text="{Binding SearchText}" Placeholder="Search projects" />
+                        <Entry Grid.Column="1" Text="{Binding SearchText}" Placeholder="Search projects" SemanticProperties.Description="Szukaj projektów" />
                     </Grid>
                 </Border>
             </VerticalStackLayout>
@@ -55,17 +54,17 @@
 
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="projects:ProjectListItemViewModel">
-                <Border Margin="22,0,22,13" MaximumWidthRequest="876" HorizontalOptions="Fill" Style="{StaticResource AetherCard}">
+                <Border Margin="22,0,22,13" MaximumWidthRequest="876" HorizontalOptions="Fill" Style="{StaticResource DashboardCard}">
                     <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto" RowSpacing="12" ColumnSpacing="13">
-                        <Border Grid.RowSpan="2" Style="{StaticResource AetherIconWell}" Stroke="{Binding Accent}">
+                        <Border Grid.RowSpan="2" Style="{StaticResource DashboardIcon}" Stroke="{Binding Accent}">
                             <Label Text="◈" TextColor="{Binding Accent}" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                         <VerticalStackLayout Grid.Column="1" Spacing="2">
                             <Label Text="{Binding Name}" Style="{StaticResource FeatureCardTitle}" />
                             <Label Text="{Binding EventType}" Style="{StaticResource FeatureMutedLabel}" />
                         </VerticalStackLayout>
-                        <Border Grid.Column="2" Style="{StaticResource AetherChip}" Stroke="{Binding Accent}">
-                            <Label Text="{Binding Status}" TextColor="{Binding Accent}" FontAttributes="Bold" FontSize="10" />
+                        <Border Grid.Column="2" Style="{StaticResource DashboardChip}" Stroke="{Binding Accent}">
+                            <Label Text="{Binding Status}" TextColor="{AppThemeBinding Light=#415376, Dark=#D7E0F6}" FontAttributes="Bold" FontSize="10" />
                         </Border>
                         <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*" ColumnSpacing="12">
                             <VerticalStackLayout Spacing="2">
@@ -80,7 +79,7 @@
                         <ProgressBar Grid.Row="2" Grid.ColumnSpan="3" Progress="{Binding Progress}" ProgressColor="{Binding Accent}" />
                         <Grid Grid.Row="3" Grid.ColumnSpan="3" ColumnDefinitions="*,Auto">
                             <Label Text="Session progress" Style="{StaticResource FeatureMutedLabel}" />
-                            <Label Grid.Column="1" Text="{Binding TrialProgress}" TextColor="#C9D2EA" FontAttributes="Bold" FontSize="12" />
+                            <Label Grid.Column="1" Text="{Binding TrialProgress}" TextColor="{AppThemeBinding Light=#405074, Dark=#C9D2EA}" FontAttributes="Bold" FontSize="12" />
                         </Grid>
                     </Grid>
                 </Border>

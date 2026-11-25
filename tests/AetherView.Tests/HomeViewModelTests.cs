@@ -32,6 +32,7 @@ public sealed class HomeViewModelTests
             item => Assert.Equal("Sesja 2", item.Name));
         Assert.False(viewModel.HasError);
         Assert.False(viewModel.IsBusy);
+        Assert.False(viewModel.HasEmptyState);
     }
 
     [Fact]
@@ -45,6 +46,7 @@ public sealed class HomeViewModelTests
         Assert.Empty(viewModel.RecentSessions);
         Assert.False(viewModel.HasError);
         Assert.False(viewModel.IsBusy);
+        Assert.True(viewModel.HasEmptyState);
     }
 
     [Fact]
@@ -61,6 +63,7 @@ public sealed class HomeViewModelTests
             viewModel.ErrorMessage);
         Assert.DoesNotContain("database", viewModel.ErrorMessage, StringComparison.OrdinalIgnoreCase);
         Assert.False(viewModel.IsBusy);
+        Assert.False(viewModel.HasEmptyState);
     }
 
     private static RecentProjectSummary CreateProject(int index)

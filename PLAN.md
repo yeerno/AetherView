@@ -245,7 +245,7 @@ binding, accessibility, and protocol-blindness rules.
 
 | Reference | MAUI feature | Implementation status |
 | --- | --- | --- |
-| `MAIN_VIEW.png` | `Features/Home/HomePage` + `HomeViewModel` | Implemented with dummy dashboard data |
+| `MAIN_VIEW.png` | Previous Home reference | Replaced for Home by the statistics layout at the user's request. |
 | `PROJECTS_VIEW.png` | `Features/Projects/ProjectsPage` + `ProjectsViewModel` | Implemented with dummy project cards |
 | `NEW_PROJECT_VIEW.png` | `Features/Projects/ProjectEditorPage` + `ProjectEditorViewModel` | Implemented as a preview form |
 | `LOCK_PROTOCOL_VIEW.png` | `Features/Projects/LockProtocolPage` + `LockProtocolViewModel` | Implemented as a safe preview |
@@ -254,7 +254,7 @@ binding, accessibility, and protocol-blindness rules.
 | `SELF_JUDGING_VIEW.png` | `Features/Judging/JudgingPage` + `JudgingViewModel` | Implemented with neutral image placeholders |
 | `PREDICTION_VIEW.png` | `Features/Prediction/PredictionPage` + `PredictionViewModel` | Implemented with neutral score cards |
 | `FEEDBACK_VIEW.png` | `Features/Feedback/FeedbackPage` + `FeedbackViewModel` | Implemented with protected reveal state |
-| `AETHER_STATS_VIEW.png` | `Features/Statistics/StatisticsPage` + `StatisticsViewModel` | Implemented with dummy analytics |
+| `AETHER_STATS_VIEW.png` | `Features/Home/HomePage` + `HomeViewModel`; `Features/Statistics/StatisticsPage` + `StatisticsViewModel` | Home uses the statistics layout with clearly marked chart previews and a persisted recent-project list; Statistics uses preview analytics. |
 
 `SettingsPage`, `StartPage`, and `HistoryPage` currently have no dedicated image in
 `Docs/Layout`. They remain supporting screens and use the same shared visual system.
@@ -273,6 +273,10 @@ binding, accessibility, and protocol-blindness rules.
    persistence, scoring, and reveal remain unimplemented.
 7. [ ] Manually validate phone and tablet rendering on Windows and Android. Compiled
    bindings, Windows build, Android build, and unit tests pass in the CLI.
+
+The primary Shell destinations now share navigation icons and a common card, typography,
+and light/dark color treatment. Projects, session preparation, statistics, and settings
+still contain preview content; the remaining workflow pages need the same theme review.
 
 ### Safety adjustments to the references
 
