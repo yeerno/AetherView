@@ -56,6 +56,13 @@ public enum RevealStatus
     Failed
 }
 
+public enum PostponeStatus
+{
+    Postponed,
+    NotAllowed,
+    Failed
+}
+
 public interface IFeedbackService
 {
     Task<Guid?> FindPendingProjectAsync(CancellationToken cancellationToken);
@@ -66,6 +73,15 @@ public interface IFeedbackService
         Guid projectId,
         ActualOutcome actualOutcome,
         CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Moves the feedback time to <paramref name="delay"/> after the later of now and the current
+    /// feedback time. Only postponing is possible, so the timing rule is never weakened.
+    /// </summary>
+    Task<PostponeStatus> PostponeAsync(Guid projectId, TimeSpan delay, CancellationToken cancellationToken);
+
+    /// <summary>Reminds again after <paramref name="delay"/>; the domain state is not changed.</summary>
+    Task<ReminderOutcome> SnoozeReminderAsync(Guid projectId, TimeSpan delay, CancellationToken cancellationToken);
 
     Task<bool> CompleteAsync(Guid projectId, CancellationToken cancellationToken);
 }
@@ -178,6 +194,49 @@ public sealed class FeedbackService(
                 DomainError.InvalidProjectStatus or DomainError.ActualOutcomeRequired => RevealStatus.NotAllowed,
                 _ => RevealStatus.Failed
             };
+    }
+
+public async Task<PostponeStatus> PostponeAsync(
+        Guid projectId,
+        TimeSpan delay,
+        CancellationToken cancellationToken)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(delay, TimeSpan.Zero);
+
+        DomainResult result = await repository.UpdateAsync(
+            projectId,
+            project =>
+            {
+                DateTimeOffset now = clock.UtcNow;
+                DateTimeOffset basis = project.FeedbackAvailableAt > now ? project.FeedbackAvailableAt : now;
+
+                return project.PostponeFeedback(basis + delay, now);
+            },
+            cancellationToken).ConfigureAwait(false);
+
+        if (!result.IsSuccess)
+        {
+            return result.Error is DomainError.InvalidProjectStatus
+                ? PostponeStatus.NotAllowed
+                : PostponeStatus.Failed;
+        }
+
+        if (reminders is not null)
+        {
+            await reminders.ScheduleForProjectAsync(projectId, cancellationToken).ConfigureAwait(false);
+        }
+
+        return PostponeStatus.Postponed;
+    }
+
+    public Task<ReminderOutcome> SnoozeReminderAsync(
+        Guid projectId,
+        TimeSpan delay,
+        CancellationToken cancellationToken)
+    {
+        return reminders is null
+            ? Task.FromResult(ReminderOutcome.Unavailable)
+            : reminders.SnoozeAsync(projectId, delay, cancellationToken);
     }
 
     public async Task<bool> CompleteAsync(Guid projectId, CancellationToken cancellationToken)

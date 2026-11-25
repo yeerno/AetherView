@@ -163,6 +163,28 @@ public sealed class ReminderTests
     }
 
     [Fact]
+    public async Task Snooze_SchedulesAfterTheDelayEvenWhenFeedbackIsAlreadyAvailable()
+    {
+        var (service, scheduler, _, project) = Create(TimeSpan.FromMinutes(-5));
+
+        ReminderOutcome outcome = await service.SnoozeAsync(project.Id, TimeSpan.FromHours(1), CancellationToken.None);
+
+        Assert.Equal(ReminderOutcome.Scheduled, outcome);
+        Assert.Equal(Now.AddHours(1), Assert.Single(scheduler.Scheduled).At);
+    }
+
+    [Fact]
+    public async Task Snooze_RespectsTheNotificationsSetting()
+    {
+        var (service, scheduler, settings, project) = Create(TimeSpan.FromMinutes(-5));
+        settings.NotificationsEnabled = false;
+
+        Assert.Equal(
+            ReminderOutcome.DisabledInSettings,
+            await service.SnoozeAsync(project.Id, TimeSpan.FromHours(1), CancellationToken.None));
+        Assert.Empty(scheduler.Scheduled);
+    }
+    [Fact]
     public void Payload_RoundTripsOnlyTheProjectId()
     {
         Guid id = Guid.NewGuid();

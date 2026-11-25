@@ -20,6 +20,9 @@ public interface IReminderService
     /// <summary>Schedules (or reschedules) the feedback reminder for one project.</summary>
     Task<ReminderOutcome> ScheduleForProjectAsync(Guid projectId, CancellationToken cancellationToken);
 
+    /// <summary>Re-reminds after a delay, e.g. when feedback is available but not yet revealed.</summary>
+    Task<ReminderOutcome> SnoozeAsync(Guid projectId, TimeSpan delay, CancellationToken cancellationToken);
+
     Task CancelForProjectAsync(Guid projectId, CancellationToken cancellationToken);
 
     /// <summary>
@@ -43,7 +46,21 @@ public sealed class ReminderService(
 
         return project is null
             ? ReminderOutcome.ProjectNotFound
-            : await ScheduleAsync(project, cancellationToken).ConfigureAwait(false);
+            : await ScheduleAsync(project, project.FeedbackAvailableAt, cancellationToken).ConfigureAwait(false);
+    }
+
+public async Task<ReminderOutcome> SnoozeAsync(
+        Guid projectId,
+        TimeSpan delay,
+        CancellationToken cancellationToken)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(delay, TimeSpan.Zero);
+
+        ArvProject? project = await repository.GetAsync(projectId, cancellationToken).ConfigureAwait(false);
+
+        return project is null
+            ? ReminderOutcome.ProjectNotFound
+            : await ScheduleAsync(project, clock.UtcNow + delay, cancellationToken).ConfigureAwait(false);
     }
 
     public Task CancelForProjectAsync(Guid projectId, CancellationToken cancellationToken)
@@ -59,11 +76,14 @@ public sealed class ReminderService(
 
         foreach (ArvProject project in waiting)
         {
-            await ScheduleAsync(project, cancellationToken).ConfigureAwait(false);
+            await ScheduleAsync(project, project.FeedbackAvailableAt, cancellationToken).ConfigureAwait(false);
         }
     }
 
-    private async Task<ReminderOutcome> ScheduleAsync(ArvProject project, CancellationToken cancellationToken)
+    private async Task<ReminderOutcome> ScheduleAsync(
+        ArvProject project,
+        DateTimeOffset at,
+        CancellationToken cancellationToken)
     {
         // Always clear first so a changed time or a disabled setting never leaves a stale reminder.
         await scheduler.CancelAsync(project.Id, cancellationToken).ConfigureAwait(false);
@@ -73,7 +93,7 @@ public sealed class ReminderService(
             return ReminderOutcome.DisabledInSettings;
         }
 
-        if (project.FeedbackAvailableAt <= clock.UtcNow)
+        if (at <= clock.UtcNow)
         {
             return ReminderOutcome.AlreadyAvailable;
         }
@@ -83,7 +103,7 @@ public sealed class ReminderService(
                 project.Id,
                 "Feedback is available",
                 $"You can now reveal the result for “{project.Name}”.",
-                project.FeedbackAvailableAt,
+                at,
                 cancellationToken)
             .ConfigureAwait(false);
 

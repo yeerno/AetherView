@@ -2,6 +2,7 @@ using System.Globalization;
 using AetherView.App.Domain.Enums;
 using AetherView.App.Services.Feedback;
 using AetherView.App.Services.Navigation;
+using AetherView.App.Services.Notifications;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -88,6 +89,12 @@ public sealed partial class FeedbackViewModel : WorkflowViewModelBase
     [NotifyCanExecuteChangedFor(nameof(CompleteProjectCommand))]
     public partial bool IsCompleted { get; set; }
 
+    [ObservableProperty]
+    public partial bool CanPostpone { get; set; }
+
+    [ObservableProperty]
+    public partial bool CanSnooze { get; set; }
+
     public bool IsNotRevealed => !IsRevealed;
 
     public bool HasMessage => !string.IsNullOrWhiteSpace(Message);
@@ -141,6 +148,70 @@ public sealed partial class FeedbackViewModel : WorkflowViewModelBase
             _ => null
         };
         ConfirmRevealCommand.NotifyCanExecuteChanged();
+    }
+
+[RelayCommand(AllowConcurrentExecutions = false)]
+    private async Task PostponeAsync(string? hours, CancellationToken cancellationToken)
+    {
+        if (feedbackService is null || !double.TryParse(hours, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) || value <= 0)
+        {
+            return;
+        }
+
+        try
+        {
+            PostponeStatus status = await feedbackService.PostponeAsync(
+                projectId,
+                TimeSpan.FromHours(value),
+                cancellationToken);
+
+            await LoadAsync(projectId, cancellationToken);
+            Message = status switch
+            {
+                PostponeStatus.Postponed => "Feedback time moved. The reminder was rescheduled.",
+                PostponeStatus.NotAllowed => "Feedback time can no longer be changed.",
+                _ => "The feedback time could not be changed. Nothing was changed."
+            };
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+        catch
+        {
+            Message = "The feedback time could not be changed. Nothing was changed.";
+        }
+    }
+
+    [RelayCommand(AllowConcurrentExecutions = false)]
+    private async Task SnoozeAsync(string? hours, CancellationToken cancellationToken)
+    {
+        if (feedbackService is null || !double.TryParse(hours, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) || value <= 0)
+        {
+            return;
+        }
+
+        try
+        {
+            ReminderOutcome outcome = await feedbackService.SnoozeReminderAsync(
+                projectId,
+                TimeSpan.FromHours(value),
+                cancellationToken);
+
+            Message = outcome switch
+            {
+                ReminderOutcome.Scheduled => "We will remind you again later.",
+                ReminderOutcome.DisabledInSettings => "Reminders are turned off in Settings.",
+                ReminderOutcome.PermissionDenied => "Notification permission is denied, so no reminder was set.",
+                _ => "The reminder could not be set. You can still reveal feedback here at any time."
+            };
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+        catch
+        {
+            Message = "The reminder could not be set.";
+        }
     }
 
     [RelayCommand]
@@ -241,6 +312,8 @@ public sealed partial class FeedbackViewModel : WorkflowViewModelBase
         IsRevealed = view.Phase is FeedbackPhase.Revealed or FeedbackPhase.Completed;
         IsCompleted = view.Phase is FeedbackPhase.Completed;
         CanChoose = view.Phase is FeedbackPhase.ReadyToReveal;
+        CanPostpone = view.Phase is FeedbackPhase.ReadyToReveal or FeedbackPhase.WaitingForFeedbackTime;
+        CanSnooze = view.Phase is FeedbackPhase.ReadyToReveal;
 
         (StatusTitle, StatusText) = view.Phase switch
         {

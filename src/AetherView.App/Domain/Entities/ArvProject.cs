@@ -241,6 +241,34 @@ public sealed class ArvProject
             AuditEventType.ProjectCompleted);
     }
 
+/// <summary>
+    /// Moves the feedback time later (for example when the event runs long). Moving it earlier is
+    /// rejected because that would weaken the feedback timing rule.
+    /// </summary>
+    public DomainResult PostponeFeedback(DateTimeOffset newAvailableAt, DateTimeOffset changedAt)
+    {
+        if (Status is not ArvProjectStatus.AwaitingEvent)
+        {
+            return DomainResult.Failure(DomainError.InvalidProjectStatus);
+        }
+
+        if (newAvailableAt <= FeedbackAvailableAt || newAvailableAt <= changedAt)
+        {
+            return DomainResult.Failure(DomainError.FeedbackCanOnlyBePostponed);
+        }
+
+        if (changedAt < UpdatedAt)
+        {
+            return DomainResult.Failure(DomainError.NonMonotonicTimestamp);
+        }
+
+        FeedbackAvailableAt = newAvailableAt;
+        UpdatedAt = changedAt;
+        auditEvents.Add(new AuditEvent(Guid.NewGuid(), Id, AuditEventType.FeedbackPostponed, changedAt));
+
+        return DomainResult.Success();
+    }
+
     public DomainResult Cancel(DateTimeOffset changedAt)
     {
         if (Status is not (ArvProjectStatus.Draft or ArvProjectStatus.AwaitingEvent))

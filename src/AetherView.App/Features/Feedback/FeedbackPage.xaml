@@ -54,6 +54,18 @@
 
             <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextColor="#FFD18A" FontSize="14" />
 
+            <Border Style="{StaticResource LayoutPanel}" Padding="14" IsVisible="{Binding CanPostpone}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Event not over yet?" Style="{StaticResource LayoutCardTitle}" FontSize="17" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="Move the feedback time later and the reminder follows. The time can only be postponed, never moved earlier." Style="{StaticResource LayoutMuted}" FontSize="13" />
+                    <HorizontalStackLayout Spacing="8">
+                        <Button Text="+1 hour" Command="{Binding PostponeCommand}" CommandParameter="1" SemanticProperties.Description="Postpone feedback time by one hour" />
+                        <Button Text="+1 day" Command="{Binding PostponeCommand}" CommandParameter="24" SemanticProperties.Description="Postpone feedback time by one day" />
+                        <Button Text="Remind me in 1 h" Command="{Binding SnoozeCommand}" CommandParameter="1" IsVisible="{Binding CanSnooze}" SemanticProperties.Description="Remind me again in one hour" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
             <VerticalStackLayout Spacing="2">
                 <Label Text="1. Enter the actual result" Style="{StaticResource LayoutHeading}" SemanticProperties.HeadingLevel="Level2" />
                 <Label Text="Select the real-world outcome of the event." Style="{StaticResource LayoutMuted}" FontSize="14" />

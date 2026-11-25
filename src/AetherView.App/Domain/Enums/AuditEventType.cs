@@ -13,5 +13,6 @@ public enum AuditEventType
     FeedbackRevealed,
     ProjectCompleted,
     ProjectCancelled,
-    ProjectInvalidated
+    ProjectInvalidated,
+    FeedbackPostponed
 }

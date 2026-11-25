@@ -18,5 +18,6 @@ public enum DomainError
     NonMonotonicTimestamp,
     InvalidTransition,
     CancellationNotAllowed,
-    InvalidationNotAllowed
+    InvalidationNotAllowed,
+    FeedbackCanOnlyBePostponed
 }

@@ -1,11 +1,13 @@
 using AetherView.App.Data.Repositories;
 using AetherView.App.Domain.Entities;
 using AetherView.App.Domain.Enums;
+using AetherView.App.Domain.Results;
 using AetherView.App.Features.Feedback;
 using AetherView.App.Services.Feedback;
 using AetherView.App.Services.Images;
 using AetherView.App.Services.Judging;
 using AetherView.App.Services.Navigation;
+using AetherView.App.Services.Notifications;
 using AetherView.App.Services.Projects;
 using AetherView.App.Services.Randomization;
 using AetherView.App.Services.Scoring;
@@ -178,6 +180,74 @@ public sealed class FeedbackTests
         Assert.Equal("Other", record.EventTypeLabel);
     }
     [Fact]
+    public async Task Postpone_MovesFeedbackTimeLaterPersistsItAndKeepsRevealBlocked()
+    {
+        await using TestDatabase database = await TestDatabase.CreateAsync();
+        Setup setup = await CreatePredictedProjectAsync(database);
+        DateTimeOffset original = setup.Project.FeedbackAvailableAt;
+        setup.Clock.UtcNow = original.AddMinutes(10);
+
+        PostponeStatus status = await setup.Feedback.PostponeAsync(setup.ProjectId, TimeSpan.FromHours(2), CancellationToken.None);
+
+        ArvProject stored = (await database.Projects.GetByIdAsync(setup.ProjectId))!;
+        Assert.Equal(PostponeStatus.Postponed, status);
+        Assert.Equal(setup.Clock.UtcNow.AddHours(2), stored.FeedbackAvailableAt);
+        Assert.Contains(stored.AuditEvents, auditEvent => auditEvent.Type == AuditEventType.FeedbackPostponed);
+        Assert.Equal(
+            FeedbackPhase.WaitingForFeedbackTime,
+            (await setup.Feedback.GetAsync(setup.ProjectId, CancellationToken.None))!.Phase);
+        Assert.Equal(
+            RevealStatus.NotYetAvailable,
+            await setup.Feedback.RevealAsync(setup.ProjectId, ActualOutcome.OutcomeA, CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task Postpone_IsRejectedAfterTheRevealAndOnTheDomainItCannotMoveEarlier()
+    {
+        await using TestDatabase database = await TestDatabase.CreateAsync();
+        Setup setup = await CreatePredictedProjectAsync(database);
+        setup.Clock.UtcNow = setup.Project.FeedbackAvailableAt.AddMinutes(1);
+
+        ArvProject project = (await database.Projects.GetByIdAsync(setup.ProjectId))!;
+        Assert.Equal(
+            DomainError.FeedbackCanOnlyBePostponed,
+            project.PostponeFeedback(project.FeedbackAvailableAt.AddMinutes(-5), setup.Clock.UtcNow).Error);
+
+        await setup.Feedback.RevealAsync(setup.ProjectId, ActualOutcome.OutcomeA, CancellationToken.None);
+
+        Assert.Equal(
+            PostponeStatus.NotAllowed,
+            await setup.Feedback.PostponeAsync(setup.ProjectId, TimeSpan.FromHours(1), CancellationToken.None));
+    }
+    [Fact]
+    public async Task ViewModel_OffersPostponeAndSnoozeOnlyBeforeTheReveal()
+    {
+        FakeFeedbackService service = new() { Phase = FeedbackPhase.ReadyToReveal };
+        FeedbackViewModel viewModel = new(service, new NoNavigation());
+        await viewModel.LoadAsync(service.ProjectId);
+
+        Assert.True(viewModel.CanPostpone);
+        Assert.True(viewModel.CanSnooze);
+
+        await viewModel.PostponeCommand.ExecuteAsync("24");
+        await viewModel.SnoozeCommand.ExecuteAsync("1");
+
+        Assert.Equal([TimeSpan.FromHours(24)], service.Postponed);
+        Assert.Equal([TimeSpan.FromHours(1)], service.Snoozed);
+
+        service.Phase = FeedbackPhase.WaitingForFeedbackTime;
+        await viewModel.LoadAsync(service.ProjectId);
+        Assert.True(viewModel.CanPostpone);
+        Assert.False(viewModel.CanSnooze);
+
+        await viewModel.PostponeCommand.ExecuteAsync("oops");
+        Assert.Single(service.Postponed);
+
+        service.Phase = FeedbackPhase.Revealed;
+        await viewModel.LoadAsync(service.ProjectId);
+        Assert.False(viewModel.CanPostpone);
+    }
+    [Fact]
     public async Task Complete_AfterRevealFinishesTheProjectOnce()
     {
         await using TestDatabase database = await TestDatabase.CreateAsync();
@@ -301,6 +371,23 @@ public sealed class FeedbackTests
             return Task.FromResult(RevealResult);
         }
 
+        public List<TimeSpan> Postponed { get; } = [];
+
+        public List<TimeSpan> Snoozed { get; } = [];
+
+        public Task<PostponeStatus> PostponeAsync(Guid projectId, TimeSpan delay, CancellationToken cancellationToken)
+        {
+            Postponed.Add(delay);
+
+            return Task.FromResult(PostponeStatus.Postponed);
+        }
+
+        public Task<ReminderOutcome> SnoozeReminderAsync(Guid projectId, TimeSpan delay, CancellationToken cancellationToken)
+        {
+            Snoozed.Add(delay);
+
+            return Task.FromResult(ReminderOutcome.Scheduled);
+        }
         public Task<bool> CompleteAsync(Guid projectId, CancellationToken cancellationToken)
             => Task.FromResult(true);
     }
