@@ -28,4 +28,49 @@ public sealed class ShellWorkflowPreviewNavigationService
 
         return shell.GoToAsync(route);
     }
+
+    public Task NavigateToLockProtocolAsync(
+        Guid projectId,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        Shell shell = Shell.Current
+            ?? throw new InvalidOperationException("Navigation is not available.");
+
+        return shell.GoToAsync($"LockProtocolPage?projectId={projectId:D}");
+    }
+
+    public Task NavigateToSessionAsync(
+        Guid projectId,
+        int trialSeconds,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        Shell shell = Shell.Current
+            ?? throw new InvalidOperationException("Navigation is not available.");
+
+        return shell.GoToAsync($"SessionPage?projectId={projectId:D}&trialSeconds={trialSeconds}");
+    }
+
+    public Task NavigateToProjectPageAsync(
+        ProjectPage page,
+        Guid projectId,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        Shell shell = Shell.Current
+            ?? throw new InvalidOperationException("Navigation is not available.");
+        string route = page switch
+        {
+            ProjectPage.Judging => "JudgingPage",
+            ProjectPage.Prediction => "PredictionPage",
+            ProjectPage.Feedback => "FeedbackPage",
+            _ => throw new ArgumentOutOfRangeException(nameof(page))
+        };
+
+        return shell.GoToAsync($"{route}?projectId={projectId:D}");
+    }
 }

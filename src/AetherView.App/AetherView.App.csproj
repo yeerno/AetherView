@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks>net11.0;net11.0-android</TargetFrameworks>
@@ -49,7 +49,7 @@
 	</PropertyGroup>
 
 	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
-		<Compile Remove="App.xaml.cs;AppShell.xaml.cs;MauiProgram.cs;Controls\**\*.cs;Features\**\*.xaml.cs;Platforms\**\*.cs;Services\Navigation\ShellStartNavigationService.cs" />
+		<Compile Remove="App.xaml.cs;AppShell.xaml.cs;MauiProgram.cs;Controls\**\*.cs;Converters\**\*.cs;Services\Images\PackagedImageSource.cs;Services\Notifications\LocalNotificationScheduler.cs;Services\Notifications\NotificationTapHandler.cs;Services\Settings\PreferencesAppSettings.cs;Features\**\*.xaml.cs;Platforms\**\*.cs;Services\Navigation\ShellStartNavigationService.cs" />
 		<MauiXaml Remove="**\*.xaml" />
 	</ItemGroup>
 
@@ -80,6 +80,7 @@
 		</PackageReference>
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
 		<PackageReference Include="Microsoft.Maui.Controls" />
+		<PackageReference Include="Plugin.LocalNotification" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" />

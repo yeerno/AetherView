@@ -36,8 +36,8 @@
                     </Border>
                     <Label Text="QUESTION" Style="{StaticResource LayoutEyebrow}" HorizontalTextAlignment="Center" FontSize="14" />
                     <VerticalStackLayout Spacing="0">
-                        <Label Text="{Binding QuestionTitle}" Style="{StaticResource LayoutPageTitle}" FontSize="38" HorizontalTextAlignment="Center" />
-                        <Label Text="{Binding ProjectName}" Style="{StaticResource LayoutPageTitle}" FontSize="38" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding Question}" Style="{StaticResource LayoutPageTitle}" FontSize="26" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding ProjectName}" Style="{StaticResource LayoutMuted}" FontSize="15" HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
                     <Label Text="PREDICTED WINNER" Style="{StaticResource LayoutEyebrow}" HorizontalTextAlignment="Center" FontSize="14" Margin="0,8,0,0" />
                     <Border Style="{StaticResource LayoutChip}" HorizontalOptions="Center" Padding="14,10" StrokeShape="RoundRectangle 34" Stroke="#2DB8D8" BackgroundColor="#08203A">
@@ -46,7 +46,7 @@
                                 <Label Text="🏆" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
                             </Border>
                             <HorizontalStackLayout Spacing="6" VerticalOptions="Center" Margin="0,0,8,0">
-                                <Label Text="Predicted Winner:" Style="{StaticResource LayoutBody}" FontFamily="SerifRegular" FontSize="19" VerticalOptions="Center" />
+                                <Label Text="{Binding PredictedCaption}" Style="{StaticResource LayoutBody}" FontFamily="SerifRegular" FontSize="19" VerticalOptions="Center" />
                                 <Label Text="{Binding PredictedWinner}" TextColor="#39D8FF" FontFamily="SerifSemibold" FontSize="21" VerticalOptions="Center" />
                             </HorizontalStackLayout>
                         </HorizontalStackLayout>
@@ -107,10 +107,9 @@
                 </Grid>
             </Border>
 
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
-                <Button Text="☰  View Judgements" Style="{StaticResource LayoutOutlineButton}" TextColor="{AppThemeBinding Light=#18213B, Dark=#E5E9F7}" Command="{Binding ViewJudgementsCommand}" />
-                <Button Grid.Column="1" Text="◷  Await Feedback" Style="{StaticResource LayoutPrimaryButton}" FontSize="16" Command="{Binding OpenFeedbackCommand}" />
-            </Grid>
+            <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextColor="#FFD18A" FontSize="14" />
+
+            <Button Text="◷  Await Feedback" Style="{StaticResource LayoutPrimaryButton}" FontSize="17" Command="{Binding OpenProjectsCommand}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

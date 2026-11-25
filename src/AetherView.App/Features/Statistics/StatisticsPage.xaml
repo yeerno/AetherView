@@ -46,7 +46,11 @@
                 </BindableLayout.ItemTemplate>
             </Grid>
 
+            <Label Text="{Binding ErrorMessage}" TextColor="#FF7084" IsVisible="{Binding HasError}" />
+            <Label Text="Brak zakończonych projektów. Statystyki pojawią się po ujawnieniu feedbacku." Style="{StaticResource LayoutMuted}" IsVisible="{Binding HasNoData}" />
+
             <Border Style="{StaticResource LayoutPanel}" Padding="6" StrokeShape="RoundRectangle 26">
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
                 <HorizontalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding Filters}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="statistics:StatisticsFilterViewModel">
@@ -70,13 +74,14 @@
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </HorizontalStackLayout>
+                </ScrollView>
             </Border>
 
             <Border Style="{StaticResource LayoutPanel}">
                 <VerticalStackLayout Spacing="12">
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Hit Rate Over Time  ⓘ" Style="{StaticResource LayoutCardTitle}" SemanticProperties.HeadingLevel="Level2" />
-                        <Label Grid.Column="1" Text="Last 30 Days  ⌄" TextColor="#5AA8FF" FontSize="13" VerticalOptions="Center" />
+                        <Label Text="Hit Rate Over Time" Style="{StaticResource LayoutCardTitle}" SemanticProperties.HeadingLevel="Level2" />
+                        <Label Grid.Column="1" Text="Cumulative" TextColor="#5AA8FF" FontSize="13" VerticalOptions="Center" />
                     </Grid>
                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" HeightRequest="190">
                         <Grid RowDefinitions="*,*,*,*,*" WidthRequest="38">
@@ -86,16 +91,12 @@
                             <Label Grid.Row="3" Text="25%" Style="{StaticResource LayoutMuted}" FontSize="11" VerticalOptions="Center" />
                             <Label Grid.Row="4" Text="0%" Style="{StaticResource LayoutMuted}" FontSize="11" VerticalOptions="End" />
                         </Grid>
-                        <controls:LineChartView Grid.Column="1" Values="{Binding HitRateTrend}" SemanticProperties.Description="Hit rate over the last 30 days" />
+                        <controls:LineChartView Grid.Column="1" Values="{Binding HitRateTrend}" IsVisible="{Binding HasTrend}" SemanticProperties.Description="Cumulative hit rate over time" />
+                        <Label Grid.Column="1" Text="Not enough predictions yet. At least two projects with a prediction and revealed feedback are needed." Style="{StaticResource LayoutMuted}" IsVisible="{Binding HasNoTrend}" VerticalOptions="Center" HorizontalTextAlignment="Center" />
                     </Grid>
-                    <Grid ColumnDefinitions="*,*,*,*,*,*,*" Margin="46,0,0,0">
-                        <Label Text="Apr 24" Style="{StaticResource LayoutMuted}" FontSize="11" />
-                        <Label Grid.Column="1" Text="Apr 29" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="Center" />
-                        <Label Grid.Column="2" Text="May 4" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="Center" />
-                        <Label Grid.Column="3" Text="May 9" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="Center" />
-                        <Label Grid.Column="4" Text="May 14" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="Center" />
-                        <Label Grid.Column="5" Text="May 19" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="Center" />
-                        <Label Grid.Column="6" Text="May 24" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="End" />
+                    <Grid ColumnDefinitions="*,*" Margin="46,0,0,0">
+                        <Label Text="First prediction" Style="{StaticResource LayoutMuted}" FontSize="11" />
+                        <Label Grid.Column="1" Text="Latest" Style="{StaticResource LayoutMuted}" FontSize="11" HorizontalTextAlignment="End" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
@@ -106,8 +107,8 @@
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="Results by Trial Count" Style="{StaticResource LayoutCardTitle}" FontSize="16" LineBreakMode="WordWrap" />
                             <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
-                                <Label Text="Total Trials" Style="{StaticResource LayoutMuted}" FontSize="10" HorizontalTextAlignment="End" />
-                                <Label Text="148" Style="{StaticResource LayoutBody}" HorizontalTextAlignment="End" />
+                                <Label Text="Planned Trials" Style="{StaticResource LayoutMuted}" FontSize="10" HorizontalTextAlignment="End" />
+                                <Label Text="{Binding TotalTrials}" Style="{StaticResource LayoutBody}" HorizontalTextAlignment="End" />
                             </VerticalStackLayout>
                         </Grid>
                         <controls:BarChartView Items="{Binding TrialCountBars}" HeightRequest="190" SemanticProperties.Description="Results grouped by trial count" />
@@ -120,13 +121,13 @@
                             <Label Text="Prediction Breakdown" Style="{StaticResource LayoutCardTitle}" FontSize="16" LineBreakMode="WordWrap" />
                             <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
                                 <Label Text="Total" Style="{StaticResource LayoutMuted}" FontSize="10" HorizontalTextAlignment="End" />
-                                <Label Text="1,248" Style="{StaticResource LayoutBody}" HorizontalTextAlignment="End" />
+                                <Label Text="{Binding CompletedTotal}" Style="{StaticResource LayoutBody}" HorizontalTextAlignment="End" />
                             </VerticalStackLayout>
                         </Grid>
                         <Grid HeightRequest="130" WidthRequest="130">
                             <controls:DonutChartView Segments="{Binding BreakdownSegments}" SemanticProperties.Description="Prediction breakdown" />
                             <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" InputTransparent="True">
-                                <Label Text="1,248" Style="{StaticResource LayoutCardTitle}" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding CompletedTotal}" Style="{StaticResource LayoutCardTitle}" HorizontalTextAlignment="Center" />
                                 <Label Text="Total" Style="{StaticResource LayoutMuted}" HorizontalTextAlignment="Center" />
                             </VerticalStackLayout>
                         </Grid>
@@ -179,7 +180,7 @@
                                             <Label Text="{Binding CompletedOn}" Style="{StaticResource LayoutBody}" FontSize="12" />
                                         </VerticalStackLayout>
                                         <VerticalStackLayout Grid.Column="1">
-                                            <Label Text="Hit Rate" Style="{StaticResource LayoutMuted}" FontSize="11" />
+                                            <Label Text="Signal" Style="{StaticResource LayoutMuted}" FontSize="11" />
                                             <Label Text="{Binding HitRate}" TextColor="{Binding ResultAccent}" FontSize="16" />
                                         </VerticalStackLayout>
                                         <VerticalStackLayout Grid.Column="2">

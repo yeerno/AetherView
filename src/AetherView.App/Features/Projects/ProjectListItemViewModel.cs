@@ -27,7 +27,8 @@ public sealed record ProjectListItemViewModel(
     string FeedbackTime,
     int CompletedTrials,
     int PlannedTrials,
-    bool IsFeatured = false)
+    bool IsFeatured = false,
+    string CategoryLabel = "Event Type")
 {
     public double Progress => PlannedTrials == 0
         ? 0
@@ -66,11 +67,21 @@ public sealed record ProjectListItemViewModel(
             glyph,
             accent,
             group,
-            project.EventStartsAt.ToString("MMM d, yyyy", CultureInfo.CurrentCulture),
-            project.EventStartsAt.ToString("h:mm tt", CultureInfo.CurrentCulture),
-            "—",
-            string.Empty,
-            0,
-            0);
+            project.EventStartsAt.ToLocalTime().ToString("MMM d, yyyy", CultureInfo.CurrentCulture),
+            project.EventStartsAt.ToLocalTime().ToString("h:mm tt", CultureInfo.CurrentCulture),
+            project.FeedbackAvailableAt?.ToLocalTime().ToString("MMM d, yyyy", CultureInfo.CurrentCulture) ?? "—",
+            project.FeedbackAvailableAt?.ToLocalTime().ToString("h:mm tt", CultureInfo.CurrentCulture) ?? string.Empty,
+            project.PlannedTrialCount > 0 && project.Status is ArvProjectStatus.TrialsCompleted
+                or ArvProjectStatus.JudgingInProgress
+                or ArvProjectStatus.PredictionCalculated
+                or ArvProjectStatus.AwaitingEvent
+                or ArvProjectStatus.AwaitingFeedback
+                or ArvProjectStatus.FeedbackRevealed
+                or ArvProjectStatus.Completed
+                ? project.PlannedTrialCount
+                : 0,
+            project.PlannedTrialCount,
+            false,
+            "Question");
     }
 }

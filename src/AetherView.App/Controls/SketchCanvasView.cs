@@ -1,3 +1,4 @@
+using AetherView.App.Services.Sessions;
 using Microsoft.Maui.Graphics;
 
 namespace AetherView.App.Controls;
@@ -8,13 +9,16 @@ public enum SketchTool
     Eraser
 }
 
-/// <summary>Touch/mouse sketch surface used during a trial. Strokes stay in memory only.</summary>
+/// <summary>
+/// Touch/mouse sketch surface used during a trial. Strokes are held in a normalized 0..1 space so a
+/// saved sketch reloads correctly at any size.
+/// </summary>
 public sealed class SketchCanvasView : GraphicsView
 {
-    private const float EraseRadius = 18f;
+    private const double EraseRadius = 0.04;
 
-    private readonly List<List<PointF>> strokes = [];
-    private List<PointF>? activeStroke;
+    private readonly List<List<(double X, double Y)>> strokes = [];
+    private List<(double X, double Y)>? activeStroke;
 
     public SketchCanvasView()
     {
@@ -24,9 +28,35 @@ public sealed class SketchCanvasView : GraphicsView
         EndInteraction += OnEndInteraction;
     }
 
+    /// <summary>Raised after a stroke is finished, erased, undone, or the canvas is cleared.</summary>
+    public event EventHandler? Changed;
+
     public SketchTool Tool { get; set; } = SketchTool.Pen;
 
+    /// <summary>Read-only canvases ignore input and only display a loaded sketch.</summary>
+    public bool IsReadOnly { get; set; }
+
     public bool HasStrokes => strokes.Count > 0;
+
+    public SketchDocument Export()
+    {
+        return new SketchDocument([.. strokes.Select(stroke =>
+            (IReadOnlyList<double[]>)[.. stroke.Select(point => new[] { point.X, point.Y })])]);
+    }
+
+    public void Load(SketchDocument document)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+
+        strokes.Clear();
+
+        foreach (IReadOnlyList<double[]> stroke in document.Strokes)
+        {
+            strokes.Add([.. stroke.Select(point => (point[0], point[1]))]);
+        }
+
+        Invalidate();
+    }
 
     public void Undo()
     {
@@ -37,17 +67,37 @@ public sealed class SketchCanvasView : GraphicsView
 
         strokes.RemoveAt(strokes.Count - 1);
         Invalidate();
+        Changed?.Invoke(this, EventArgs.Empty);
     }
 
     public void Clear()
     {
+        if (strokes.Count == 0)
+        {
+            return;
+        }
+
         strokes.Clear();
         Invalidate();
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private (double X, double Y) Normalize(PointF point)
+    {
+        double width = Math.Max(1, Width);
+        double height = Math.Max(1, Height);
+
+        return (Math.Clamp(point.X / width, 0, 1), Math.Clamp(point.Y / height, 0, 1));
     }
 
     private void OnStartInteraction(object? sender, TouchEventArgs e)
     {
-        PointF point = e.Touches[0];
+        if (IsReadOnly)
+        {
+            return;
+        }
+
+        (double X, double Y) point = Normalize(e.Touches[0]);
 
         if (Tool == SketchTool.Eraser)
         {
@@ -62,7 +112,12 @@ public sealed class SketchCanvasView : GraphicsView
 
     private void OnDragInteraction(object? sender, TouchEventArgs e)
     {
-        PointF point = e.Touches[0];
+        if (IsReadOnly)
+        {
+            return;
+        }
+
+        (double X, double Y) point = Normalize(e.Touches[0]);
 
         if (Tool == SketchTool.Eraser)
         {
@@ -76,10 +131,14 @@ public sealed class SketchCanvasView : GraphicsView
 
     private void OnEndInteraction(object? sender, TouchEventArgs e)
     {
-        activeStroke = null;
+        if (activeStroke is not null)
+        {
+            activeStroke = null;
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
     }
 
-    private void EraseAt(PointF point)
+    private void EraseAt((double X, double Y) point)
     {
         int removed = strokes.RemoveAll(stroke => stroke.Any(
             p => Math.Abs(p.X - point.X) < EraseRadius && Math.Abs(p.Y - point.Y) < EraseRadius));
@@ -87,6 +146,7 @@ public sealed class SketchCanvasView : GraphicsView
         if (removed > 0)
         {
             Invalidate();
+            Changed?.Invoke(this, EventArgs.Empty);
         }
     }
 
@@ -112,21 +172,30 @@ public sealed class SketchCanvasView : GraphicsView
             canvas.StrokeLineCap = LineCap.Round;
             canvas.StrokeLineJoin = LineJoin.Round;
 
-            foreach (List<PointF> stroke in owner.strokes)
+            foreach (List<(double X, double Y)> stroke in owner.strokes)
             {
+                if (stroke.Count == 0)
+                {
+                    continue;
+                }
+
+                PointF First() => new((float)(stroke[0].X * dirtyRect.Width), (float)(stroke[0].Y * dirtyRect.Height));
+
                 if (stroke.Count == 1)
                 {
                     canvas.FillColor = Color.FromArgb("#6F8BFF");
-                    canvas.FillCircle(stroke[0], 1.5f);
+                    canvas.FillCircle(First(), 1.5f);
                     continue;
                 }
 
                 PathF path = new();
-                path.MoveTo(stroke[0]);
+                path.MoveTo(First());
 
                 for (int index = 1; index < stroke.Count; index++)
                 {
-                    path.LineTo(stroke[index]);
+                    path.LineTo(
+                        (float)(stroke[index].X * dirtyRect.Width),
+                        (float)(stroke[index].Y * dirtyRect.Height));
                 }
 
                 canvas.DrawPath(path);

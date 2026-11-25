@@ -15,6 +15,32 @@ public abstract partial class WorkflowViewModelBase(
             ?? Task.CompletedTask;
     }
 
+    protected Task NavigateToLockProtocolAsync(
+        Guid projectId,
+        CancellationToken cancellationToken)
+    {
+        return navigationService?.NavigateToLockProtocolAsync(projectId, cancellationToken)
+            ?? Task.CompletedTask;
+    }
+
+    protected Task NavigateToSessionAsync(
+        Guid projectId,
+        int trialSeconds,
+        CancellationToken cancellationToken)
+    {
+        return navigationService?.NavigateToSessionAsync(projectId, trialSeconds, cancellationToken)
+            ?? Task.CompletedTask;
+    }
+
+    protected Task NavigateToProjectPageAsync(
+        ProjectPage page,
+        Guid projectId,
+        CancellationToken cancellationToken)
+    {
+        return navigationService?.NavigateToProjectPageAsync(page, projectId, cancellationToken)
+            ?? Task.CompletedTask;
+    }
+
     [RelayCommand(AllowConcurrentExecutions = false)]
     private Task GoBackAsync(CancellationToken cancellationToken)
     {

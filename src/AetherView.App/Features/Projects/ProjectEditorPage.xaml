@@ -127,6 +127,17 @@
                     </Grid>
                 </Border>
 
+                <Border Style="{StaticResource LayoutRowPanel}" BackgroundColor="#2A1219" Stroke="#6B2A3A" IsVisible="{Binding HasValidationMessages}" SemanticProperties.Description="Validation messages">
+                    <VerticalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding ValidationMessages}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding .}" TextColor="#FF8DA0" FontSize="14" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" TextColor="#FF8DA0" FontSize="14" />
                 <Border Style="{StaticResource LayoutPanel}">
                     <VerticalStackLayout Spacing="12">
                         <Label Text="Protocol Summary" Style="{StaticResource LayoutCardTitle}" />
@@ -145,7 +156,7 @@
         </ScrollView>
 
         <Grid Grid.Row="1" Padding="18,12,18,16" ColumnDefinitions="*,1.35*" ColumnSpacing="14" MaximumWidthRequest="720" HorizontalOptions="Fill">
-            <Button Text="Save Draft" Style="{StaticResource LayoutOutlineButton}" IsEnabled="{Binding CanSaveDraft}" SemanticProperties.Hint="Available once local persistence is connected" />
+            <Button Text="Save Draft" Style="{StaticResource LayoutOutlineButton}" Command="{Binding SaveDraftCommand}" />
             <Button Grid.Column="1" Text="✦  Continue" Style="{StaticResource LayoutPrimaryButton}" Command="{Binding ContinueCommand}" />
         </Grid>
     </Grid>

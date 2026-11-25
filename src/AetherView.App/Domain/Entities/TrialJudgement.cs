@@ -38,4 +38,18 @@ public sealed class TrialJudgement
     public DateTimeOffset JudgedAt { get; private set; }
 
     public string? Notes { get; private set; }
+
+    public void Revise(Guid selectedImageId, decimal confidence, DateTimeOffset judgedAt)
+    {
+        DomainGuard.AgainstEmpty(selectedImageId, nameof(selectedImageId));
+
+        if (confidence is < 0.1m or > 4.0m)
+        {
+            throw new ArgumentOutOfRangeException(nameof(confidence));
+        }
+
+        SelectedImageId = selectedImageId;
+        Confidence = confidence;
+        JudgedAt = judgedAt;
+    }
 }

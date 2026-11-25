@@ -12,12 +12,20 @@ using AetherView.App.Data;
 using AetherView.App.Data.Repositories;
 using AetherView.App.Services.Clock;
 using AetherView.App.Services.Feedback;
+using AetherView.App.Services.Images;
+using AetherView.App.Services.Judging;
 using AetherView.App.Services.Navigation;
+using AetherView.App.Services.Notifications;
+using AetherView.App.Services.Settings;
+using AetherView.App.Services.Statistics;
 using AetherView.App.Services.Projects;
 using AetherView.App.Services.Randomization;
+using AetherView.App.Services.Scoring;
+using AetherView.App.Services.Sessions;
 using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
+using Plugin.LocalNotification;
 
 namespace AetherView.App;
 
@@ -30,6 +38,7 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseMauiCommunityToolkit()
+            .UseLocalNotification()
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -45,9 +54,31 @@ public static class MauiProgram
         builder.Services.AddSingleton<IAppDatabaseInitializer, AppDatabaseInitializer>();
         builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
         builder.Services.AddScoped<IImageRepository, ImageRepository>();
+        builder.Services.AddSingleton<IImageStorage>(_ =>
+            new LocalImageStorage(Path.Combine(FileSystem.AppDataDirectory, "images")));
+        builder.Services.AddSingleton<IBundledImageSource, PackagedImageSource>();
+        builder.Services.AddSingleton<IImageLibrary, ImageLibrary>();
         builder.Services.AddSingleton<IBlindAssignmentService, BlindAssignmentService>();
         builder.Services.AddSingleton<IFeedbackRevealService, FeedbackRevealService>();
+        builder.Services.AddScoped<IFeedbackRepository, FeedbackRepository>();
+        builder.Services.AddScoped<IFeedbackService, FeedbackService>();
         builder.Services.AddScoped<IRecentProjectService, RecentProjectService>();
+        builder.Services.AddScoped<IStatisticsRepository, StatisticsRepository>();
+        builder.Services.AddScoped<IStatisticsService, StatisticsService>();
+        builder.Services.AddScoped<IProjectCreationService, ProjectCreationService>();
+        builder.Services.AddScoped<IProtocolLockService, ProtocolLockService>();
+        builder.Services.AddScoped<ITrialRepository, TrialRepository>();
+        builder.Services.AddSingleton<IDrawingStorage>(_ =>
+            new LocalDrawingStorage(Path.Combine(FileSystem.AppDataDirectory, "drawings")));
+        builder.Services.AddSingleton<IAppSettings, PreferencesAppSettings>();
+        builder.Services.AddSingleton<IReminderScheduler, LocalNotificationScheduler>();
+        builder.Services.AddScoped<IReminderService, ReminderService>();
+        builder.Services.AddSingleton<NotificationTapHandler>();
+        builder.Services.AddScoped<ITrialSessionService, TrialSessionService>();
+        builder.Services.AddSingleton<IPredictionScoringService, PredictionScoringV1>();
+        builder.Services.AddScoped<IJudgingRepository, JudgingRepository>();
+        builder.Services.AddScoped<IJudgingService, JudgingService>();
+        builder.Services.AddScoped<IPredictionQueryService, PredictionQueryService>();
         builder.Services.AddSingleton<IStartNavigationService, ShellStartNavigationService>();
         builder.Services.AddSingleton<
             IWorkflowPreviewNavigationService,
@@ -84,6 +115,24 @@ public static class MauiProgram
         builder.Logging.AddDebug();
 #endif
 
-        return builder.Build();
+        MauiApp app = builder.Build();
+        app.Services.GetRequiredService<NotificationTapHandler>().Start();
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await app.Services.GetRequiredService<IImageLibrary>()
+                    .EnsureBundledImagesAsync(CancellationToken.None);
+                await app.Services.GetRequiredService<IReminderService>()
+                    .SynchronizeAsync(CancellationToken.None);
+            }
+            catch (Exception exception)
+            {
+                System.Diagnostics.Debug.WriteLine($"Image library import failed: {exception.GetType().Name}");
+            }
+        });
+
+        return app;
     }
 }

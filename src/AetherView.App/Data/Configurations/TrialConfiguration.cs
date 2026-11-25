@@ -15,6 +15,8 @@ internal sealed class TrialConfiguration : IEntityTypeConfiguration<ArvTrial>
         builder.Property(trial => trial.StartedAt).HasConversion(SqliteConversions.NullableDateTimeOffsetToUtcTicks);
         builder.Property(trial => trial.CompletedAt).HasConversion(SqliteConversions.NullableDateTimeOffsetToUtcTicks);
         builder.Property(trial => trial.Notes).HasMaxLength(10000);
+        builder.Property(trial => trial.ElapsedSeconds).HasDefaultValue(0).IsRequired();
+        builder.Property(trial => trial.DrawingKey).HasMaxLength(100);
         builder.HasIndex(trial => new { trial.ProjectId, trial.SequenceNumber }).IsUnique();
         builder.HasOne<ArvProject>().WithMany().HasForeignKey(trial => trial.ProjectId)
             .OnDelete(DeleteBehavior.Cascade);

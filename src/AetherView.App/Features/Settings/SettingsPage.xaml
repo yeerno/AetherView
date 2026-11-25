@@ -74,6 +74,15 @@
             </Border>
 
             <Border Style="{StaticResource LayoutPanel}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Border Style="{StaticResource LayoutIconWell}" Stroke="#2EB5C8"><Label Text="▣" TextColor="#39D8FF" Style="{StaticResource LayoutIconGlyph}" /></Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                        <Label Text="Biblioteka obrazów" Style="{StaticResource LayoutCardTitle}" FontSize="18" SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="{Binding ImageLibraryStatus}" Style="{StaticResource LayoutMuted}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource LayoutPanel}">
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Wersje protokołu" Style="{StaticResource LayoutHeading}" SemanticProperties.HeadingLevel="Level2" />
                     <Grid ColumnDefinitions="*,Auto">

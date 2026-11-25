@@ -33,4 +33,45 @@ public sealed class ImageRepository(
             .ToArrayAsync(cancellationToken)
             .ConfigureAwait(false);
     }
+
+    public async Task<ImageAsset?> FindByContentHashAsync(
+        string contentHash,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(contentHash);
+        await databaseInitializer.InitializeAsync(cancellationToken).ConfigureAwait(false);
+
+        await using AppDbContext context = await contextFactory
+            .CreateDbContextAsync(cancellationToken)
+            .ConfigureAwait(false);
+        return await context.Images
+            .AsNoTracking()
+            .SingleOrDefaultAsync(image => image.ContentHash == contentHash, cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    public async Task<bool> SetEnabledAsync(
+        Guid imageId,
+        bool isEnabled,
+        CancellationToken cancellationToken = default)
+    {
+        await databaseInitializer.InitializeAsync(cancellationToken).ConfigureAwait(false);
+
+        await using AppDbContext context = await contextFactory
+            .CreateDbContextAsync(cancellationToken)
+            .ConfigureAwait(false);
+        ImageAsset? image = await context.Images
+            .SingleOrDefaultAsync(candidate => candidate.Id == imageId, cancellationToken)
+            .ConfigureAwait(false);
+
+        if (image is null)
+        {
+            return false;
+        }
+
+        image.SetEnabled(isEnabled);
+        await context.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+
+        return true;
+    }
 }

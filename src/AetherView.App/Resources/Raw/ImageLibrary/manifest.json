@@ -1,0 +1,36 @@
+{
+  "images": [
+    {
+      "file": "i01.jpg",
+      "temperature": "warm"
+    },
+    {
+      "file": "i02.jpg",
+      "temperature": "warm"
+    },
+    {
+      "file": "i03.jpg",
+      "temperature": "warm"
+    },
+    {
+      "file": "i04.jpg",
+      "temperature": "warm"
+    },
+    {
+      "file": "i05.jpg",
+      "temperature": "cold"
+    },
+    {
+      "file": "i06.jpg",
+      "temperature": "cold"
+    },
+    {
+      "file": "i07.jpg",
+      "temperature": "cold"
+    },
+    {
+      "file": "i08.jpg",
+      "temperature": "cold"
+    }
+  ]
+}

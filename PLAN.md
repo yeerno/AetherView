@@ -294,15 +294,21 @@ still contain preview content; the remaining workflow pages need the same theme 
 
 ### Current implementation status
 
-Last updated: 2026-11-13.
+Last updated: 2026-11-25.
 
 | Stage | Status | Summary |
 | --- | --- | --- |
 | Stage 0 — Repository bootstrap | In progress | The solution, MAUI project, xUnit project, SDK pinning, central package management, documentation, restore, build, test, and Windows CLI launch flow exist. Manual UI review remains; Android builds report two duplicate SQLite native-library warnings. |
 | Stage 1 — Application shell and navigation | In progress | All ten canonical layouts from `Docs/Layout` have Page/ViewModel mappings, shared Aether styling, DI registration, and a connected preview route. Manual device-size review and real workflow behavior remain. |
 | Stage 2 — Domain model and protocol rules | In progress | The domain foundation now includes audited lifecycle transitions, explicit cancellation/invalidation rules, and monotonic transition timestamps. Scoring policy, remaining validation, and several domain tests are still pending. |
-| Stage 3 — SQLite persistence | In progress | EF Core configurations, initial migration, migration initialization, project/image repositories, atomic protocol locking, and an SQLite integration test are implemented. Project editing and workflow data writes remain. |
-| Stages 4–10 | Not started | Project creation UI, image import, trials, judging, notifications, statistics, audio, and polish remain outside the current implementation. |
+| Stage 3 — SQLite persistence | In progress | EF Core configurations, initial migration, migration initialization, project/image repositories, atomic protocol locking, and SQLite integration tests are implemented. Project creation and protocol lock are now wired to the repositories; trial, judgement, and feedback writes remain. |
+| Stage 4 — Project creation | Mostly done | The editor validates input (`ProjectDraftValidator`), persists drafts, and opens the Lock Protocol page by project id; locking creates and stores the blind assignment atomically (`ProtocolLockService`), and the review never exposes it. Projects and Home list persisted projects. Event Type is persisted (migration `ProjectEventType`). Remaining: editing an existing draft, read-only display of locked fields, and manual device validation. |
+| Stage 5 — Image library | Mostly done | Eight generated abstract images (4 warm, 4 cold, `Resources/Raw/ImageLibrary` + `manifest.json`) are imported once into private storage under opaque GUID names (`ImageLibrary`, `LocalImageStorage`), de-duplicated by SHA-256, with enable flag, usage counter and last-used time (migration `ImageLibraryMetadata`). Locking only uses enabled, readable images and avoids the most recently used one when possible; a library summary shows in Settings. Remaining: user image import, an enable/disable UI, and replacing the generated placeholders with licensed artwork. |
+| Stage 6 — ARV trials | In progress | Preparation derives the per-trial length from the session duration and starts the session (`TrialSessionService`, `TrialRepository`; migration `TrialProgress`). The session page creates the trials, autosaves notes, elapsed time and the normalized sketch (JSON under opaque names), resumes after an app restart, completes trials with timestamps, and finishes the trial phase before opening judging. Trial code never loads the blind assignment. Remaining: audio, resume after OS suspension on mobile devices, and a manual check on Android. |
+| Stage 7 — Self-judging | Mostly done | Decisions for `scoring-v1`: each judged trial credits its confidence (0.1–4.0) to the outcome of the selected image; skipped trials score 0; low-confidence trials are included; signal difference = \|A−B\|/(A+B); a difference below 10 % (or a tie) is `NoPrediction`; at least 3 judged trials are required; judgements can be revised until the final submission; unjudged trials need an explicit "Finish anyway"; recalculation is impossible because the prediction is recorded once and the project moves on (`AwaitingEvent`). Images are shown as "Image 1/2" ordered by opaque id, so the position never reveals the mapping, and the prediction page shows outcome totals instead of image totals. Judging resumes at the first unjudged trial. Remaining: manual Android check and a sketch/notes-free judging layout review on tablets. |
+| Stage 8 — Feedback scheduling and reveal | Mostly done | Feedback is derived from the clock when the screen opens (`FeedbackService`): before `FeedbackAvailableAt` everything stays hidden and early reveal is rejected; after it the user picks the real winner, confirms an irreversible dialog, and the project moves `AwaitingEvent → AwaitingFeedback → FeedbackRevealed` atomically, storing the reveal time, the image assigned to the winner, and hit/miss (`NoPrediction` is stored as neither). Local reminders use `Plugin.LocalNotification` 14.2.0 behind `IReminderScheduler`/`IReminderService`: they are scheduled when a prediction is recorded, cancelled after the reveal, rebuilt for every waiting project at startup (this also covers device restarts), switched by the Settings toggle, and carry only the project id (`feedback:<guid>`); tapping one opens the feedback page, whose state is still derived from the clock. Scheduler failures degrade to no reminder. Remaining: verify delivery on Android/iOS devices and in unpackaged Windows builds. |
+| Stage 9 — Basic statistics | Done | `StatisticsRepository`/`StatisticsService`/`StatisticsCalculator` rebuild all numbers from stored projects: completed projects (revealed feedback; cancelled and invalidated projects are excluded), hits, misses, no-prediction, hit rate (hits ÷ predicted projects, `NoPrediction` is never a miss), average signal, cumulative hit-rate trend, results by planned trial count (5–10, 11–15, 16–20, 21–25, 26–30), results by event type (Event Type is now persisted, migration `ProjectEventType`) and recent history. Empty data yields `—` instead of dividing by zero. Home and Statistics show real data with empty states; labels are descriptive only and imply no scientific validation. |
+| Stage 10 — Audio and polish | Partly done | The preparation page no longer advertises fake audio tracks; sessions run silently. Audio (library, import, playback, timer sync, interruptions) is blocked on the package decision listed in section 12. Empty/error states exist on the data pages; a full accessibility pass and tablet review remain. |
 
 ### Current project résumé
 
@@ -797,26 +803,26 @@ Notification tests should include:
   still pending.
 - [x] Add the initial domain model foundation.
 - [ ] Complete the remaining domain model and protocol state machine; lifecycle cancellation, invalidation, monotonic timestamps, and audit records are implemented, while scoring policy and full transition coverage remain.
-- [ ] Add warm/cold image library selection; assignment of an already selected valid pair is complete.
+- [x] Add warm/cold image library selection.
 - [x] Add secure blind assignment.
 - [x] Add the clock abstraction and feedback reveal domain rule.
-- [ ] Add project CRUD.
-- [ ] Add trial notes.
-- [ ] Add drawing canvas.
-- [ ] Add judging.
-- [ ] Add prediction calculation.
-- [ ] Add local notification.
-- [ ] Add manual winner entry.
-- [ ] Add winner-image reveal UI and persistence; winner-image resolution in the domain is complete.
-- [ ] Add basic statistics.
-- [ ] Complete tests for all critical rules; 34 tests currently pass, including the full lifecycle path, exceptional transitions, timestamp monotonicity, SQLite migration/reload, atomic protocol-lock rollback, and audit coverage.
+- [x] Add project CRUD (creation; editing an existing draft remains).
+- [x] Add trial notes.
+- [x] Add drawing canvas.
+- [x] Add judging.
+- [x] Add prediction calculation.
+- [x] Add local notification (delivery on Windows and mobile devices still needs verification).
+- [x] Add manual winner entry.
+- [x] Add winner-image reveal UI and persistence.
+- [x] Add basic statistics.
+- [ ] Complete tests for all critical rules; 100 tests currently pass, including the full lifecycle path, exceptional transitions, timestamp monotonicity, SQLite migration/reload, atomic protocol-lock rollback, and audit coverage.
 
 ### Should have
 
 - [ ] Audio playback.
-- [ ] Autosave indicator.
-- [ ] Trial recovery.
-- [ ] Recently used image avoidance.
+- [ ] Autosave indicator (autosave itself is implemented).
+- [x] Trial recovery after an app restart.
+- [x] Recently used image avoidance.
 - [ ] Export to JSON.
 - [ ] Export to CSV.
 - [ ] Backup to a local archive.
@@ -842,3 +848,16 @@ A feature is complete when:
 - platform permissions are handled;
 - public behavior is documented;
 - `dotnet build` and `dotnet test` pass.
+
+## 12. User action items
+
+Things only the project owner can do or decide (the Windows build does not depend on them):
+
+1. **Images** — replace the 8 generated placeholders in `src/AetherView.App/Resources/Raw/ImageLibrary` (and `manifest.json`) with licensed warm/cold artwork you are allowed to ship.
+2. **Audio package decision** — choose how playback should work (e.g. `CommunityToolkit.Maui.MediaElement` matching the installed CommunityToolkit.Maui 15.0.0, or `Plugin.Maui.Audio`) and say so; then audio import (user-provided files only), playback controls, timer sync and interruption handling can be added. Do not bundle commercial recordings.
+3. **Device testing** — build and run on a real Android device and on iOS/Mac (this machine lacks the MAUI Android/iOS workloads: run `dotnet workload restore`). Check: notification permission prompt (Android 13+), exact-alarm permission, reminder delivery at `FeedbackAvailableAt`, reminders after a reboot/reinstall, tapping a reminder opens Feedback, session resume after OS suspension.
+4. **Windows toasts** — confirm that reminders appear in the unpackaged Windows build; if not, package the app (MSIX) or accept in-app-only reminders on Windows.
+5. **Tablet/large-screen review** — check every page at tablet sizes and in light mode (the app currently forces the dark theme).
+6. **Test runner** — `dotnet test` finds no tests (the xUnit adapter does not load on this SDK, also on a clean checkout); the tests currently run through a reflection runner. Decide whether to upgrade the xUnit runner packages.
+7. **Product decisions** — whether drafts may be edited, whether history/statistics should be exportable (JSON/CSV), and whether a persisted theme setting is wanted (the Settings theme row is informational only).
+8. **Accessibility pass** — verify screen-reader order and labels (TalkBack/VoiceOver/Narrator) on real devices.

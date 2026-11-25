@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using AetherView.App.Services.Navigation;
+using AetherView.App.Services.Projects;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -8,7 +9,8 @@ namespace AetherView.App.Features.Projects;
 public sealed partial class ProjectsViewModel : ObservableObject
 {
     private readonly IWorkflowPreviewNavigationService? navigationService;
-    private readonly IReadOnlyList<ProjectListItemViewModel> allProjects = SampleProjects.All;
+    private readonly IRecentProjectService? projectService;
+    private IReadOnlyList<ProjectListItemViewModel> allProjects = SampleProjects.All;
 
     public ProjectsViewModel()
     {
@@ -22,11 +24,17 @@ public sealed partial class ProjectsViewModel : ObservableObject
         ApplyFilter();
     }
 
-    public ProjectsViewModel(IWorkflowPreviewNavigationService navigationService)
+    public ProjectsViewModel(
+        IRecentProjectService projectService,
+        IWorkflowPreviewNavigationService navigationService)
         : this()
     {
+        ArgumentNullException.ThrowIfNull(projectService);
         ArgumentNullException.ThrowIfNull(navigationService);
+        this.projectService = projectService;
         this.navigationService = navigationService;
+        allProjects = [];
+        ApplyFilter();
     }
 
     [ObservableProperty]
@@ -39,6 +47,38 @@ public sealed partial class ProjectsViewModel : ObservableObject
     partial void OnSearchTextChanged(string value)
     {
         ApplyFilter();
+    }
+
+    [ObservableProperty]
+    public partial string? ErrorMessage { get; set; }
+
+    public bool HasNoProjects => Projects.Count == 0 && string.IsNullOrEmpty(ErrorMessage);
+
+    [RelayCommand(AllowConcurrentExecutions = false)]
+    private async Task LoadAsync(CancellationToken cancellationToken)
+    {
+        if (projectService is null)
+        {
+            return;
+        }
+
+        try
+        {
+            IReadOnlyList<RecentProjectSummary> summaries = await projectService
+                .GetRecentAsync(100, cancellationToken);
+
+            allProjects = [.. summaries.Select(ProjectListItemViewModel.FromSummary)];
+            ErrorMessage = null;
+            ApplyFilter();
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+        catch
+        {
+            ErrorMessage = "Projects could not be loaded. Reopen the screen to try again.";
+            OnPropertyChanged(nameof(HasNoProjects));
+        }
     }
 
     [RelayCommand]
@@ -82,6 +122,8 @@ public sealed partial class ProjectsViewModel : ObservableObject
         {
             Projects.Add(project);
         }
+
+        OnPropertyChanged(nameof(HasNoProjects));
     }
 }
 

@@ -1,5 +1,6 @@
-using System.Globalization;
+using AetherView.App.Services.Judging;
 using AetherView.App.Services.Navigation;
+using AetherView.App.Services.Sessions;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -9,21 +10,24 @@ public sealed partial class PreparationSessionViewModel : WorkflowViewModelBase
 {
     private static readonly (string Name, string Series)[] Tracks =
     [
-        ("Focus 12 – 6.5 Hz", "Alpha Focus Series"),
-        ("Focus 10 – 4.0 Hz", "Theta Calm Series"),
-        ("Silence", "No audio")
+        ("Silence", "No audio. The audio library is not available yet.")
     ];
 
+    private readonly ITrialSessionService? sessionService;
+    private readonly IJudgingService? judgingService;
     private int trackIndex;
+    private Guid? projectId;
+    private Guid? judgingProjectId;
 
-    public PreparationSessionViewModel()
-        : this(null)
-    {
-    }
-
-    public PreparationSessionViewModel(IWorkflowPreviewNavigationService? navigationService)
+    public PreparationSessionViewModel(
+        ITrialSessionService? sessionService,
+        IWorkflowPreviewNavigationService? navigationService,
+        IJudgingService? judgingService = null)
         : base(navigationService)
     {
+        this.sessionService = sessionService;
+        this.judgingService = judgingService;
+
         Checklist =
         [
             new ChecklistItemViewModel("Headphones connected", "Audio output verified", true),
@@ -33,9 +37,10 @@ public sealed partial class PreparationSessionViewModel : WorkflowViewModelBase
         ];
     }
 
-    public string ProjectName { get; } = "Djokovic vs Alcaraz";
-
     public IReadOnlyList<ChecklistItemViewModel> Checklist { get; }
+
+    [ObservableProperty]
+    public partial string ProjectName { get; set; } = "No project ready";
 
     [ObservableProperty]
     public partial string AudioTrack { get; set; } = Tracks[0].Name;
@@ -45,27 +50,103 @@ public sealed partial class PreparationSessionViewModel : WorkflowViewModelBase
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SessionDurationDisplay))]
+    [NotifyPropertyChangedFor(nameof(EstimatedTime))]
     public partial double SessionDuration { get; set; } = 10;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(EstimatedTime))]
-    [NotifyCanExecuteChangedFor(nameof(DecreaseTrialsCommand))]
-    [NotifyCanExecuteChangedFor(nameof(IncreaseTrialsCommand))]
+    [NotifyPropertyChangedFor(nameof(PlannedTrialsDisplay))]
     public partial int PlannedTrials { get; set; } = 12;
 
-    public string SessionDurationDisplay =>
-        $"{(int)Math.Round(SessionDuration):00}:00";
+    [ObservableProperty]
+    public partial string StartText { get; set; } = "✦  Start Session";
 
-    public string EstimatedTime
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(StartSessionCommand))]
+    public partial bool HasProject { get; set; }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(StartSessionCommand))]
+    public partial bool IsBusy { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasMessage))]
+    public partial string? Message { get; set; } = "Lock a protocol in Projects to prepare a session.";
+
+    public bool HasMessage => !string.IsNullOrWhiteSpace(Message);
+
+    public string PlannedTrialsDisplay => PlannedTrials.ToString();
+
+    public string SessionDurationDisplay => $"{(int)Math.Round(SessionDuration):00}:00";
+
+    public int TrialSeconds => CalculateTrialSeconds(SessionDuration, PlannedTrials);
+
+    public string EstimatedTime => $"Time per trial: ~{TrialSeconds / 60}:{TrialSeconds % 60:00} min";
+
+    internal static int CalculateTrialSeconds(double sessionMinutes, int plannedTrials)
     {
-        get
+        if (plannedTrials <= 0)
         {
-            int low = (int)Math.Round(PlannedTrials * 1.25);
-            int high = (int)Math.Round(PlannedTrials * 1.7);
+            return 180;
+        }
 
-            return string.Create(
-                CultureInfo.InvariantCulture,
-                $"Estimated time: ~{low}–{high} min");
+        return Math.Clamp((int)Math.Round(sessionMinutes * 60 / plannedTrials), 30, 600);
+    }
+
+    public async Task LoadAsync(CancellationToken cancellationToken = default)
+    {
+        if (sessionService is null)
+        {
+            return;
+        }
+
+        try
+        {
+            SessionCandidate? candidate = await sessionService.FindCandidateAsync(cancellationToken);
+
+            judgingProjectId = null;
+            StartText = "✦  Start Session";
+
+            if (candidate is null)
+            {
+                projectId = null;
+                JudgeableProject? judgeable = judgingService is null
+                    ? null
+                    : await judgingService.FindJudgeableProjectAsync(cancellationToken);
+
+                if (judgeable is not null)
+                {
+                    judgingProjectId = judgeable.ProjectId;
+                    ProjectName = judgeable.Name;
+                    HasProject = true;
+                    StartText = "✦  Continue to Judging";
+                    Message = "Trials are finished. Judge them to calculate the prediction.";
+
+                    return;
+                }
+
+                HasProject = false;
+                ProjectName = "No project ready";
+                Message = "Lock a protocol in Projects to prepare a session.";
+
+                return;
+            }
+
+            projectId = candidate.ProjectId;
+            ProjectName = candidate.Name;
+            PlannedTrials = candidate.PlannedTrials;
+            HasProject = true;
+            Message = candidate.IsInProgress
+                ? $"Session in progress: {candidate.CompletedTrials} of {candidate.PlannedTrials} trials done."
+                : null;
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+        catch
+        {
+            HasProject = false;
+            Message = "The session could not be prepared. Nothing was changed.";
         }
     }
 
@@ -77,22 +158,47 @@ public sealed partial class PreparationSessionViewModel : WorkflowViewModelBase
         AudioSeries = Tracks[trackIndex].Series;
     }
 
-    [RelayCommand(CanExecute = nameof(CanDecreaseTrials))]
-    private void DecreaseTrials()
+    [RelayCommand(CanExecute = nameof(CanStart), AllowConcurrentExecutions = false)]
+    private async Task StartSessionAsync(CancellationToken cancellationToken)
     {
-        PlannedTrials--;
-    }
+        if (judgingProjectId is { } judgingId)
+        {
+            await NavigateToProjectPageAsync(ProjectPage.Judging, judgingId, cancellationToken);
 
-    [RelayCommand(CanExecute = nameof(CanIncreaseTrials))]
-    private void IncreaseTrials()
-    {
-        PlannedTrials++;
-    }
+            return;
+        }
 
-    [RelayCommand(AllowConcurrentExecutions = false)]
-    private Task StartSessionAsync(CancellationToken cancellationToken)
-    {
-        return NavigateAsync(WorkflowPreviewDestination.Session, cancellationToken);
+        if (sessionService is null || projectId is not { } id)
+        {
+            return;
+        }
+
+        IsBusy = true;
+
+        try
+        {
+            TrialSessionSnapshot? snapshot = await sessionService.BeginAsync(id, cancellationToken);
+
+            if (snapshot is null)
+            {
+                Message = "The session could not be started. Nothing was changed.";
+
+                return;
+            }
+
+            await NavigateToSessionAsync(id, TrialSeconds, cancellationToken);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+        catch
+        {
+            Message = "The session could not be started. Nothing was changed.";
+        }
+        finally
+        {
+            IsBusy = false;
+        }
     }
 
     [RelayCommand(AllowConcurrentExecutions = false)]
@@ -101,9 +207,7 @@ public sealed partial class PreparationSessionViewModel : WorkflowViewModelBase
         return NavigateAsync(WorkflowPreviewDestination.Projects, cancellationToken);
     }
 
-    private bool CanDecreaseTrials() => PlannedTrials > 5;
-
-    private bool CanIncreaseTrials() => PlannedTrials < 30;
+    private bool CanStart() => HasProject && !IsBusy;
 }
 
 public sealed partial class ChecklistItemViewModel(

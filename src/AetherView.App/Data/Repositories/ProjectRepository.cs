@@ -92,6 +92,17 @@ public sealed class ProjectRepository(
         }
 
         context.BlindAssignments.Add(assignment);
+
+        ImageAsset[] usedImages = await context.Images
+            .Where(image => image.Id == assignment.WarmImageId || image.Id == assignment.ColdImageId)
+            .ToArrayAsync(cancellationToken)
+            .ConfigureAwait(false);
+
+        foreach (ImageAsset image in usedImages)
+        {
+            image.RecordUse(lockedAt);
+        }
+
         await context.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
 

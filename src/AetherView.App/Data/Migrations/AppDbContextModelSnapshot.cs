@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261113103949_InitialCreate";
+    public override string LastMigrationId => "20261125174902_ProjectEventType";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -32,6 +32,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<long>("EventStartsAt")
                     .HasColumnType("INTEGER");
+
+                b.Property<string>("EventType")
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT");
 
                 b.Property<long>("FeedbackAvailableAt")
                     .HasColumnType("INTEGER");
@@ -91,6 +95,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<long?>("CompletedAt")
                     .HasColumnType("INTEGER");
+
+                b.Property<string>("DrawingKey")
+                    .HasMaxLength(100)
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("ElapsedSeconds")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue(0);
 
                 b.Property<string>("Notes")
                     .HasMaxLength(10000)
@@ -214,7 +227,19 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("Id")
                     .HasColumnType("TEXT");
 
+                b.Property<string>("ContentHash")
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT");
+
                 b.Property<long>("CreatedAt")
+                    .HasColumnType("INTEGER");
+
+                b.Property<bool>("IsEnabled")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue(true);
+
+                b.Property<long?>("LastUsedAt")
                     .HasColumnType("INTEGER");
 
                 b.Property<string>("StorageKey")
@@ -225,7 +250,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Temperature")
                     .HasColumnType("INTEGER");
 
+                b.Property<int>("UsageCount")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue(0);
+
                 b.HasKey("Id");
+
+                b.HasIndex("ContentHash")
+                    .IsUnique();
 
                 b.HasIndex("StorageKey")
                     .IsUnique();

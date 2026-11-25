@@ -96,6 +96,10 @@
                     <Label Grid.Column="1" Text="View All  ›" Style="{StaticResource LayoutLink}" VerticalOptions="Center" />
                 </Grid>
 
+                <Label Text="{Binding ActionMessage}" IsVisible="{Binding HasActionMessage}" TextColor="#FFD18A" FontSize="14" />
+
+                <Label Text="No active projects yet. Use New Project to create one." Style="{StaticResource LayoutMuted}" IsVisible="{Binding HasNoActiveProjects}" />
+
                 <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding ActiveProjects}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="projects:ProjectListItemViewModel">
@@ -109,7 +113,7 @@
                                             </Border>
                                             <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
                                                 <Label Text="{Binding Name}" Style="{StaticResource LayoutCardTitle}" />
-                                                <Label Text="Event Type" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                                                <Label Text="{Binding CategoryLabel}" Style="{StaticResource LayoutMuted}" FontSize="12" />
                                                 <Label Text="{Binding Category}" TextColor="{Binding Accent}" FontSize="13" />
                                             </VerticalStackLayout>
                                         </Grid>
@@ -146,8 +150,8 @@
                     <Border Style="{StaticResource LayoutPanel}" Padding="14">
                         <VerticalStackLayout Spacing="10">
                             <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="Hit Rate (Last 10 Completed Projects)" Style="{StaticResource LayoutBody}" FontSize="12" LineBreakMode="WordWrap" />
-                                <Label Grid.Column="1" Text="67% ↗" TextColor="#5AA8FF" FontSize="13" />
+                                <Label Text="Hit Rate Trend (Last 10 Predictions)" Style="{StaticResource LayoutBody}" FontSize="12" LineBreakMode="WordWrap" />
+                                <Label Grid.Column="1" Text="{Binding HitRateLabel}" TextColor="#5AA8FF" FontSize="13" />
                             </Grid>
                             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6" HeightRequest="150">
                                 <Grid RowDefinitions="*,*,*,*,*" WidthRequest="34">
@@ -164,6 +168,9 @@
 
                     <Border Grid.Column="1" Style="{StaticResource LayoutPanel}" Padding="12,4">
                         <VerticalStackLayout BindableLayout.ItemsSource="{Binding RecentResults}">
+                            <BindableLayout.EmptyView>
+                                <Label Text="No revealed results yet." Style="{StaticResource LayoutMuted}" Margin="0,12" />
+                            </BindableLayout.EmptyView>
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="home:HomeResultItemViewModel">
                                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Padding="0,12">

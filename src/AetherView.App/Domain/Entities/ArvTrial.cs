@@ -35,6 +35,24 @@ public sealed class ArvTrial
 
     public string? Notes { get; private set; }
 
+    public int ElapsedSeconds { get; private set; }
+
+    public string? DrawingKey { get; private set; }
+
+    public DomainResult SaveProgress(string? notes, int elapsedSeconds, string? drawingKey)
+    {
+        if (Status is not TrialStatus.InProgress)
+        {
+            return DomainResult.Failure(DomainError.InvalidTrialStatus);
+        }
+
+        Notes = notes?.Trim();
+        ElapsedSeconds = Math.Max(ElapsedSeconds, Math.Max(0, elapsedSeconds));
+        DrawingKey = drawingKey ?? DrawingKey;
+
+        return DomainResult.Success();
+    }
+
     public DomainResult Start(DateTimeOffset startedAt)
     {
         if (Status is not TrialStatus.NotStarted)

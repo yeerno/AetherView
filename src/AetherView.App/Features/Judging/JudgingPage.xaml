@@ -3,11 +3,17 @@
     x:Class="AetherView.App.Features.Judging.JudgingPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:AetherView.App.Controls"
+    xmlns:converters="clr-namespace:AetherView.App.Converters"
     xmlns:judging="clr-namespace:AetherView.App.Features.Judging"
     x:DataType="judging:JudgingViewModel"
     Shell.NavBarIsVisible="False"
     BackgroundColor="{AppThemeBinding Light=#F2F5FC, Dark={StaticResource LayoutPageColor}}"
     Title="Self-Judging">
+
+    <ContentPage.Resources>
+        <converters:BytesToImageSourceConverter x:Key="BytesToImage" />
+    </ContentPage.Resources>
 
     <ScrollView>
         <VerticalStackLayout Padding="18,22,18,28" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Fill">
@@ -31,13 +37,12 @@
                         <VerticalStackLayout Grid.Column="1" Spacing="6">
                             <Label Text="Your trial note" TextColor="#8A7BFF" FontSize="15" />
                             <Label Text="{Binding TrialNotes}" Style="{StaticResource LayoutBody}" FontSize="16" />
-                            <Label Text="{Binding TrialTimestamp}" Style="{StaticResource LayoutMuted}" />
                         </VerticalStackLayout>
                     </Grid>
                     <VerticalStackLayout Grid.Column="1" Spacing="6" WidthRequest="120">
                         <Label Text="Your Sketch" TextColor="#8A7BFF" FontSize="15" />
-                        <Border HeightRequest="86" BackgroundColor="#E9E4D8" Stroke="Transparent" StrokeShape="RoundRectangle 8">
-                            <Label Text="∿" FontSize="40" TextColor="#5E5A52" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Border HeightRequest="110" Padding="0" Stroke="#1C2A4B" StrokeShape="RoundRectangle 8">
+                            <controls:SketchCanvasView x:Name="SketchPreview" IsReadOnly="True" SemanticProperties.Description="Your sketch for this trial" />
                         </Border>
                     </VerticalStackLayout>
                 </Grid>
@@ -48,13 +53,7 @@
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Image 1" Style="{StaticResource LayoutCardTitle}" HorizontalTextAlignment="Center" />
                         <Border HeightRequest="300" Stroke="Transparent" StrokeShape="RoundRectangle 12" SemanticProperties.Description="Image 1">
-                            <Border.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#5B3A5E" Offset="0.0" />
-                                    <GradientStop Color="#2A3A66" Offset="1.0" />
-                                </LinearGradientBrush>
-                            </Border.Background>
-                            <Label Text="1" FontFamily="SerifSemibold" FontSize="64" TextColor="#FFFFFF" Opacity="0.35" HorizontalOptions="Center" VerticalOptions="Center" />
+                            <Image Source="{Binding FirstImage, Converter={StaticResource BytesToImage}}" Aspect="AspectFill" />
                         </Border>
                     </VerticalStackLayout>
                 </Border>
@@ -62,13 +61,7 @@
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Image 2" Style="{StaticResource LayoutCardTitle}" HorizontalTextAlignment="Center" />
                         <Border HeightRequest="300" Stroke="Transparent" StrokeShape="RoundRectangle 12" SemanticProperties.Description="Image 2">
-                            <Border.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#2F5B73" Offset="0.0" />
-                                    <GradientStop Color="#3B2F78" Offset="1.0" />
-                                </LinearGradientBrush>
-                            </Border.Background>
-                            <Label Text="2" FontFamily="SerifSemibold" FontSize="64" TextColor="#FFFFFF" Opacity="0.35" HorizontalOptions="Center" VerticalOptions="Center" />
+                            <Image Source="{Binding SecondImage, Converter={StaticResource BytesToImage}}" Aspect="AspectFill" />
                         </Border>
                     </VerticalStackLayout>
                 </Border>
@@ -142,6 +135,8 @@
                     </VerticalStackLayout>
                 </Grid>
             </VerticalStackLayout>
+
+            <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextColor="#FFD18A" FontSize="14" />
 
             <Grid ColumnDefinitions="*,*,1.35*" ColumnSpacing="10" Margin="0,6,0,0">
                 <Button Text="← Previous" Style="{StaticResource LayoutOutlineButton}" FontSize="14" Padding="4,10" Command="{Binding PreviousTrialCommand}" />

@@ -15,5 +15,11 @@ internal sealed class ImageAssetConfiguration : IEntityTypeConfiguration<ImageAs
         builder.HasIndex(image => image.StorageKey).IsUnique();
         builder.Property(image => image.Temperature).HasConversion<int>().IsRequired();
         builder.Property(image => image.CreatedAt).HasConversion(SqliteConversions.DateTimeOffsetToUtcTicks);
+        builder.Property(image => image.ContentHash).HasMaxLength(64);
+        builder.HasIndex(image => image.ContentHash).IsUnique();
+        builder.Property(image => image.IsEnabled).HasDefaultValue(true).IsRequired();
+        builder.Property(image => image.UsageCount).HasDefaultValue(0).IsRequired();
+        builder.Property(image => image.LastUsedAt)
+            .HasConversion(SqliteConversions.NullableDateTimeOffsetToUtcTicks);
     }
 }

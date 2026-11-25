@@ -88,7 +88,7 @@
                                     </Border>
                                     <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
                                         <Label Text="{Binding Name}" Style="{StaticResource LayoutCardTitle}" FontSize="19" />
-                                        <Label Text="Event Type" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                                        <Label Text="{Binding CategoryLabel}" Style="{StaticResource LayoutMuted}" FontSize="12" />
                                         <Label Text="{Binding Category}" TextColor="{Binding Accent}" FontSize="13" />
                                     </VerticalStackLayout>
                                 </Grid>
@@ -130,6 +130,14 @@
             </DataTemplate>
         </CollectionView.ItemTemplate>
 
+        <CollectionView.EmptyView>
+            <VerticalStackLayout Padding="18,32" Spacing="12" HorizontalOptions="Center">
+                <Label Text="{Binding ErrorMessage}" TextColor="#FF8DA0" HorizontalTextAlignment="Center" />
+                <Label Text="No projects yet" Style="{StaticResource LayoutCardTitle}" HorizontalTextAlignment="Center" />
+                <Label Text="Create your first ARV project to start a blind session." Style="{StaticResource LayoutMuted}" HorizontalTextAlignment="Center" />
+                <Button Text="＋  New Project" Style="{StaticResource LayoutPrimaryButton}" Command="{Binding CreateProjectCommand}" />
+            </VerticalStackLayout>
+        </CollectionView.EmptyView>
         <CollectionView.Footer>
             <BoxView HeightRequest="24" Color="Transparent" />
         </CollectionView.Footer>

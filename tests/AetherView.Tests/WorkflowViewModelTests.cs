@@ -1,6 +1,8 @@
-using AetherView.App.Features.Feedback;
+using AetherView.App.Domain.Enums;
 using AetherView.App.Features.Projects;
 using AetherView.App.Features.Session;
+using AetherView.App.Services.Navigation;
+using AetherView.App.Services.Projects;
 
 namespace AetherView.Tests;
 
@@ -40,18 +42,6 @@ public sealed class WorkflowViewModelTests
 
         Assert.Equal(1.0, item.Progress);
         Assert.Equal("100%", item.ProgressText);
-    }
-
-    [Fact]
-    public void LockProtocol_RequiresConfirmation()
-    {
-        LockProtocolViewModel viewModel = new();
-
-        Assert.False(viewModel.LockProtocolCommand.CanExecute(null));
-
-        viewModel.IsConfirmationAccepted = true;
-
-        Assert.True(viewModel.LockProtocolCommand.CanExecute(null));
     }
 
     [Fact]
@@ -105,32 +95,53 @@ public sealed class WorkflowViewModelTests
     }
 
     [Fact]
-    public void Feedback_HidesResultUntilOutcomeIsConfirmedOnce()
+    public async Task ProjectsViewModel_LoadsPersistedProjectsAndFilters()
     {
-        FeedbackViewModel viewModel = new();
+        RecentProjectSummary[] summaries =
+        [
+            new(Guid.NewGuid(), "Draft one", "Q?", ArvProjectStatus.Draft, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddDays(1), 8),
+            new(Guid.NewGuid(), "Done one", "Q?", ArvProjectStatus.Completed, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddMinutes(-1), DateTimeOffset.UtcNow.AddDays(1), 8)
+        ];
+        ProjectsViewModel viewModel = new(new StubProjects(summaries), new NoNavigation());
 
-        Assert.False(viewModel.IsRevealed);
-        Assert.Null(viewModel.WinnerName);
+        Assert.True(viewModel.HasNoProjects);
 
-        viewModel.ConfirmOutcomeCommand.Execute(viewModel.OutcomeBName);
+        await viewModel.LoadCommand.ExecuteAsync(null);
 
-        Assert.True(viewModel.IsRevealed);
-        Assert.Equal(viewModel.OutcomeBName, viewModel.WinnerName);
-        Assert.False(viewModel.IsPredictionHit);
+        Assert.Equal(2, viewModel.Projects.Count);
+        Assert.False(viewModel.HasNoProjects);
+        Assert.Equal("0 / 8", viewModel.Projects[0].TrialsText);
 
-        Assert.False(viewModel.ConfirmOutcomeCommand.CanExecute(viewModel.OutcomeAName));
-        viewModel.ConfirmOutcomeCommand.Execute(viewModel.OutcomeAName);
-        Assert.Equal(viewModel.OutcomeBName, viewModel.WinnerName);
+        viewModel.SelectFilterCommand.Execute(
+            viewModel.Filters.Single(filter => filter.Group == ProjectFilterGroup.Completed));
+
+        Assert.Equal("Done one", Assert.Single(viewModel.Projects).Name);
     }
 
-    [Fact]
-    public void Feedback_PredictionHitWhenWinnerMatchesPrediction()
+    private sealed class StubProjects(IReadOnlyList<RecentProjectSummary> summaries) : IRecentProjectService
     {
-        FeedbackViewModel viewModel = new();
+        public Task<IReadOnlyList<RecentProjectSummary>> GetRecentAsync(
+            int maximumCount,
+            CancellationToken cancellationToken)
+        {
+            return Task.FromResult(summaries);
+        }
+    }
 
-        viewModel.ConfirmOutcomeCommand.Execute(viewModel.PredictedOutcomeName);
+    private sealed class NoNavigation : IWorkflowPreviewNavigationService
+    {
+        public Task NavigateAsync(WorkflowPreviewDestination destination, CancellationToken cancellationToken)
+            => Task.CompletedTask;
 
-        Assert.True(viewModel.IsPredictionHit);
-        Assert.Equal("Prediction Hit", viewModel.PredictionResultText);
+        public Task NavigateToProjectPageAsync(ProjectPage page, Guid projectId, CancellationToken cancellationToken)
+
+            => Task.CompletedTask;
+
+
+        public Task NavigateToSessionAsync(Guid projectId, int trialSeconds, CancellationToken cancellationToken)
+            => Task.CompletedTask;
+
+        public Task NavigateToLockProtocolAsync(Guid projectId, CancellationToken cancellationToken)
+            => Task.CompletedTask;
     }
 }

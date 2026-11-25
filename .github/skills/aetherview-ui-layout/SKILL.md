@@ -37,6 +37,18 @@ Settings, History and Start have no mockup; they reuse the same styles.
 - `RelayCommand.Execute` does not honour `CanExecute`; guard inside the command method when state must not repeat (e.g. feedback reveal).
 - `Maui.Graphics.LinearGradientPaint` has no 4-argument constructor; use the initializer (`StartColor`, `EndColor`, `StartPoint`, `EndPoint`). `DrawArc` angles are counter-clockwise from 3 o'clock.
 - A MAUI Windows tab page is created at startup; pages with timers (`SessionPage`) start/stop them in `OnAppearing`/`OnDisappearing`.
+- Pushed pages receive a project id through `[QueryProperty]` on the page code-behind (never put assignment data in a route); the page forwards it to `ViewModel.LoadAsync`.
+- The Windows app stores its SQLite file under `%LOCALAPPDATA%\User Name\com.companyname.aetherview.app\Data\aetherview.db` (plus `images\` and `drawings\`); delete the whole `Data` folder after manual end-to-end runs. Bundled images are imported on first start from `Resources/Raw/ImageLibrary`.
+- Generate migrations with `dotnet ef migrations add <Name> --project src\AetherView.App\AetherView.App.csproj --startup-project src\AetherView.App\AetherView.App.csproj --framework net11.0 --output-dir Data\Migrations -- -p:TargetFrameworks=net11.0`.
+- UI automation on Windows: `SetCursorPos` + `mouse_event` clicks work, but dragging on a `GraphicsView` needs absolute-coordinate `mouse_event(0x8001, ...)` moves with ~80 ms pauses. `SendKeys` types into the focused Entry. Avoid a PowerShell function named `Move` (alias of `Move-Item`).
+- Do not issue `Remove-Item` and `create` for the same path in one parallel tool batch (the create can run first and be deleted).
+- Convert a double slider value with `Math.Round((decimal)value, 1)`; `(decimal)Math.Round(value, 1)` keeps double noise (3.3999…) and breaks decimal equality.
+- Showing stored images: keep the ViewModel MAUI-free by exposing `byte[]` and bind through `Converters/BytesToImageSourceConverter` (declared in the page resources).
+- Notifications: `Plugin.LocalNotification` 14.x lives in `Plugin.LocalNotification` (`UseLocalNotification()`, `LocalNotificationCenter`) and `Plugin.LocalNotification.Core.Models` (`NotificationRequest`); keep it behind `IReminderScheduler` and exclude the plugin-using files from the plain `net11.0` test build via `Compile Remove` in the csproj. Payloads carry only `feedback:<projectId>`; never put assignment data in them.
+- Statistics: keep every number in `StatisticsCalculator` (pure, tested) fed by `StatisticsRepository` projections; `NoPrediction` is never a miss, empty data renders `—`, and Home/Statistics VMs expose replaceable `IReadOnlyList` properties (reassign, do not mutate) so BindableLayout/charts refresh.
+- A `HorizontalStackLayout` of chips overflows and clips on narrow windows; wrap it in a horizontal `ScrollView`.
+- In PowerShell scripts do not name helper functions `R`/`Rp` (aliases for `Invoke-History`/`Remove-ItemProperty`); prefer a descriptive name and set `[Environment]::CurrentDirectory` before using `[IO.File]` with relative paths.
+- Seeding finished projects for a visual statistics check: insert rows into `Projects`/`PredictionResults`/`FeedbackResults` with Python `sqlite3` (GUIDs uppercase, timestamps as UTC ticks); delete `%LOCALAPPDATA%\User Name\com.companyname.aetherview.app\Data` afterwards.
 
 ## Build, test, screenshot (Windows)
 - The machine lacks the `maui-android`/`tizen` workloads, so `dotnet build` of the default multi-target fails. Override the target frameworks:

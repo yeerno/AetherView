@@ -97,17 +97,19 @@
             <Border Style="{StaticResource LayoutPanel}" Padding="14,4">
                 <VerticalStackLayout BindableLayout.ItemsSource="{Binding ValidationChecks}">
                     <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="x:String">
+                        <DataTemplate x:DataType="projects:ProtocolCheckItemViewModel">
                             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Padding="0,11">
-                                <Border WidthRequest="30" HeightRequest="30" Padding="0" BackgroundColor="Transparent" Stroke="#2EB58F" StrokeShape="RoundRectangle 15">
-                                    <Label Text="✓" TextColor="#52D7A7" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Border WidthRequest="30" HeightRequest="30" Padding="0" BackgroundColor="Transparent" Stroke="{Binding Accent}" StrokeShape="RoundRectangle 15">
+                                    <Label Text="{Binding Glyph}" TextColor="{Binding Accent}" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
                                 </Border>
-                                <Label Grid.Column="1" Text="{Binding .}" Style="{StaticResource LayoutBody}" FontSize="16" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding Text}" Style="{StaticResource LayoutBody}" FontSize="16" VerticalOptions="Center" />
                             </Grid>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
             </Border>
+
+            <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextColor="#FFD18A" FontSize="14" />
 
             <Border Style="{StaticResource LayoutRowPanel}">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">

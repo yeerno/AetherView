@@ -15,6 +15,7 @@ internal sealed class ProjectConfiguration : IEntityTypeConfiguration<ArvProject
         builder.Property(project => project.Question).HasMaxLength(1000).IsRequired();
         builder.Property(project => project.OutcomeAName).HasMaxLength(200).IsRequired();
         builder.Property(project => project.OutcomeBName).HasMaxLength(200).IsRequired();
+        builder.Property(project => project.EventType).HasMaxLength(64);
         builder.Property(project => project.PlannedTrialCount).IsRequired();
         builder.Property(project => project.Status).HasConversion<int>().IsRequired();
         builder.Property(project => project.ProtocolVersion).HasMaxLength(100).IsRequired();

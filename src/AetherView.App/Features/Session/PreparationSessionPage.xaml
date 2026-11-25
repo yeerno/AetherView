@@ -78,18 +78,10 @@
                             <Border Style="{StaticResource LayoutIconWell}" WidthRequest="38" HeightRequest="38" StrokeShape="RoundRectangle 19"><Label Text="▦" FontSize="16" Style="{StaticResource LayoutIconGlyph}" /></Border>
                             <Label Text="Planned Trials" Style="{StaticResource LayoutBody}" FontSize="14" VerticalOptions="Center" />
                         </HorizontalStackLayout>
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                            <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
-                                <Label Text="{Binding PlannedTrials}" Style="{StaticResource LayoutValue}" FontSize="32" />
-                                <Label Text="trials" Style="{StaticResource LayoutMuted}" FontSize="14" VerticalOptions="End" Margin="0,0,0,8" />
-                            </HorizontalStackLayout>
-                            <Border Grid.Column="1" Style="{StaticResource LayoutChip}" Padding="1" StrokeShape="RoundRectangle 20">
-                                <HorizontalStackLayout>
-                                    <Button Text="−" Command="{Binding DecreaseTrialsCommand}" BackgroundColor="Transparent" TextColor="#8A7BFF" FontSize="20" WidthRequest="34" MinimumWidthRequest="34" Padding="0" SemanticProperties.Description="Decrease planned trials" />
-                                    <Button Text="+" Command="{Binding IncreaseTrialsCommand}" BackgroundColor="Transparent" TextColor="#8A7BFF" FontSize="20" WidthRequest="34" MinimumWidthRequest="34" Padding="0" SemanticProperties.Description="Increase planned trials" />
-                                </HorizontalStackLayout>
-                            </Border>
-                        </Grid>
+                        <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                            <Label Text="{Binding PlannedTrialsDisplay}" Style="{StaticResource LayoutValue}" FontSize="32" />
+                            <Label Text="trials" Style="{StaticResource LayoutMuted}" FontSize="14" VerticalOptions="End" Margin="0,0,0,8" />
+                        </HorizontalStackLayout>
                         <Label Text="{Binding EstimatedTime}" Style="{StaticResource LayoutMuted}" FontSize="12" />
                     </VerticalStackLayout>
                 </Border>
@@ -159,7 +151,8 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Button Text="✦  Start Session" Style="{StaticResource LayoutPrimaryButton}" Background="{StaticResource LayoutStartGradient}" CornerRadius="30" MinimumHeightRequest="64" FontFamily="SerifSemibold" FontSize="24" Command="{Binding StartSessionCommand}" />
+            <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextColor="#FFD18A" FontSize="14" />
+            <Button Text="{Binding StartText}" Style="{StaticResource LayoutPrimaryButton}" Background="{StaticResource LayoutStartGradient}" CornerRadius="30" MinimumHeightRequest="64" FontFamily="SerifSemibold" FontSize="24" Command="{Binding StartSessionCommand}" />
             <Button Text="Save for later" Style="{StaticResource LayoutGhostButton}" Command="{Binding SaveForLaterCommand}" />
         </VerticalStackLayout>
     </ScrollView>

@@ -28,7 +28,8 @@ public sealed class ArvProject
         int plannedTrialCount,
         string protocolVersion,
         string scoringAlgorithmVersion,
-        DateTimeOffset createdAt)
+        DateTimeOffset createdAt,
+        string? eventType = null)
     {
         DomainGuard.AgainstEmpty(id, nameof(id));
 
@@ -67,6 +68,7 @@ public sealed class ArvProject
         ScoringAlgorithmVersion = DomainGuard.RequiredText(
             scoringAlgorithmVersion,
             nameof(scoringAlgorithmVersion));
+        EventType = string.IsNullOrWhiteSpace(eventType) ? null : eventType.Trim();
         CreatedAt = createdAt;
         UpdatedAt = createdAt;
         Status = ArvProjectStatus.Draft;
@@ -88,6 +90,8 @@ public sealed class ArvProject
     public DateTimeOffset FeedbackAvailableAt { get; private set; }
 
     public int PlannedTrialCount { get; private set; }
+
+    public string? EventType { get; private set; }
 
     public ArvProjectStatus Status { get; private set; }
 

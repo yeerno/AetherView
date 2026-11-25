@@ -22,7 +22,9 @@ public sealed class RecentProjectService(IProjectRepository projectRepository) :
                 project.Question,
                 project.Status,
                 project.EventStartsAt,
-                project.UpdatedAt))
+                project.UpdatedAt,
+                project.FeedbackAvailableAt,
+                project.PlannedTrialCount))
             .ToArray();
     }
 }

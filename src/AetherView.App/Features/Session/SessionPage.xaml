@@ -28,6 +28,8 @@
                 </Border>
             </Grid>
 
+            <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextColor="#FFD18A" FontSize="14" HorizontalTextAlignment="Center" />
+
             <Grid HeightRequest="260" WidthRequest="260" HorizontalOptions="Center">
                 <controls:RingView
                     Progress="{Binding RemainingProgress}"

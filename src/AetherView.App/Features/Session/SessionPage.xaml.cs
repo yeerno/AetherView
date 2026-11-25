@@ -1,8 +1,9 @@
 using AetherView.App.Controls;
+using AetherView.App.Services.Sessions;
 
 namespace AetherView.App.Features.Session;
 
-public partial class SessionPage : ContentPage
+public partial class SessionPage : ContentPage, IQueryAttributable
 {
     private readonly SessionViewModel viewModel;
     private IDispatcherTimer? timer;
@@ -16,6 +17,22 @@ public partial class SessionPage : ContentPage
         this.viewModel = viewModel;
         BindingContext = viewModel;
         viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        viewModel.DrawingLoaded += OnDrawingLoaded;
+        Sketch.Changed += OnSketchChanged;
+    }
+
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.TryGetValue("projectId", out object? idValue)
+            && Guid.TryParse(idValue?.ToString(), out Guid projectId))
+        {
+            int trialSeconds = query.TryGetValue("trialSeconds", out object? secondsValue)
+                && int.TryParse(secondsValue?.ToString(), out int parsed)
+                    ? parsed
+                    : 0;
+
+            _ = viewModel.LoadAsync(projectId, trialSeconds);
+        }
     }
 
     protected override void OnAppearing()
@@ -31,6 +48,7 @@ public partial class SessionPage : ContentPage
         base.OnDisappearing();
 
         timer?.Stop();
+        _ = viewModel.SaveNowAsync();
     }
 
     private IDispatcherTimer CreateTimer()
@@ -48,10 +66,16 @@ public partial class SessionPage : ContentPage
         {
             Sketch.Tool = viewModel.IsEraserActive ? SketchTool.Eraser : SketchTool.Pen;
         }
-        else if (e.PropertyName == nameof(SessionViewModel.CurrentTrial))
-        {
-            Sketch.Clear();
-        }
+    }
+
+    private void OnDrawingLoaded(object? sender, string? drawingJson)
+    {
+        Dispatcher.Dispatch(() => Sketch.Load(SketchDocument.FromJson(drawingJson)));
+    }
+
+    private void OnSketchChanged(object? sender, EventArgs e)
+    {
+        viewModel.UpdateDrawing(Sketch.Export().ToJson());
     }
 
     private void OnClearTapped(object? sender, TappedEventArgs e)

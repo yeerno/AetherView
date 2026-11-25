@@ -8,4 +8,6 @@ public sealed record RecentProjectSummary(
     string Question,
     ArvProjectStatus Status,
     DateTimeOffset EventStartsAt,
-    DateTimeOffset UpdatedAt);
+    DateTimeOffset UpdatedAt,
+    DateTimeOffset? FeedbackAvailableAt = null,
+    int PlannedTrialCount = 0);
