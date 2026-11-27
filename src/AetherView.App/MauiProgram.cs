@@ -26,6 +26,7 @@ using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
 using Plugin.LocalNotification;
+using Plugin.LocalNotification.Core.Models.AndroidOption;
 
 namespace AetherView.App;
 
@@ -38,7 +39,14 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseMauiCommunityToolkit()
-            .UseLocalNotification()
+            .UseLocalNotification(notifications => notifications.AddAndroid(android => android.AddChannel(
+                new AndroidNotificationChannelRequest
+                {
+                    Id = LocalNotificationScheduler.ChannelId,
+                    Name = "Feedback reminders",
+                    Description = "Tells you when feedback for a project becomes available.",
+                    Importance = AndroidImportance.High
+                })))
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

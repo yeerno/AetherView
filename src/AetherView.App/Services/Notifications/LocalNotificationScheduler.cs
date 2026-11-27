@@ -1,11 +1,15 @@
 using Plugin.LocalNotification;
 using Plugin.LocalNotification.Core.Models;
+using Plugin.LocalNotification.Core.Models.AndroidOption;
 
 namespace AetherView.App.Services.Notifications;
 
 /// <summary>Schedules feedback reminders with Plugin.LocalNotification. Delivery time is best effort.</summary>
 public sealed class LocalNotificationScheduler : IReminderScheduler
 {
+    /// <summary>Android channel created at startup in MauiProgram; reminders must target it.</summary>
+    public const string ChannelId = "feedback-reminders";
+
     public async Task<ReminderScheduleResult> ScheduleAsync(
         Guid projectId,
         string title,
@@ -27,6 +31,7 @@ public sealed class LocalNotificationScheduler : IReminderScheduler
                 Title = title,
                 Description = body,
                 ReturningData = ReminderPayload.Create(projectId),
+                Android = new AndroidOptions { ChannelId = ChannelId },
                 Schedule = new NotificationRequestSchedule
                 {
                     NotifyTime = at.LocalDateTime

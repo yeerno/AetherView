@@ -13,7 +13,6 @@ public class MainActivity : MauiAppCompatActivity
     {
         base.OnCreate(savedInstanceState);
 
-        LocalNotificationCenter.CreateNotificationChannel();
         LocalNotificationCenter.NotifyNotificationTapped(Intent);
     }
 
