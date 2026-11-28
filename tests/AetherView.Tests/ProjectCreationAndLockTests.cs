@@ -21,10 +21,22 @@ public sealed class ProjectCreationAndLockTests
         Now.AddDays(2),
         12);
 
+    [Theory]
+    [InlineData(1, true)]
+    [InlineData(15, true)]
+    [InlineData(0, false)]
+    [InlineData(16, false)]
+    public void Validator_AcceptsOneToFifteenTrials(int trials, bool valid)
+    {
+        ProjectDraft draft = new("Name", "Q?", "A", "B", Now, Now.AddDays(1), trials);
+
+        Assert.Equal(valid, ProjectDraftValidator.Validate(draft).Count == 0);
+    }
+
     [Fact]
     public void Validator_ReportsEveryProblem()
     {
-        ProjectDraft draft = new(" ", "", "Same", "same", Now, Now, 3);
+        ProjectDraft draft = new(" ", "", "Same", "same", Now, Now, 0);
 
         IReadOnlyList<ProjectDraftIssue> issues = ProjectDraftValidator.Validate(draft);
 

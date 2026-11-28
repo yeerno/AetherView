@@ -26,6 +26,9 @@ public sealed class PredictionScoringV1 : IPredictionScoringService
 
     public const int MinimumJudgedTrials = 3;
 
+    /// <summary>At least <see cref="MinimumJudgedTrials"/> judged trials, or all of them for shorter sessions.</summary>
+    public static int RequiredJudgedTrials(int plannedTrials) => Math.Clamp(plannedTrials, 1, MinimumJudgedTrials);
+
     public string AlgorithmVersion => "scoring-v1";
 
     public DomainResult<PredictionResult> Calculate(
@@ -48,7 +51,7 @@ public sealed class PredictionScoringV1 : IPredictionScoringService
             return DomainResult<PredictionResult>.Failure(DomainError.InvalidAssignment);
         }
 
-        if (judgements.Count < MinimumJudgedTrials)
+        if (judgements.Count < RequiredJudgedTrials(project.PlannedTrialCount))
         {
             return DomainResult<PredictionResult>.Failure(DomainError.InvalidPrediction);
         }

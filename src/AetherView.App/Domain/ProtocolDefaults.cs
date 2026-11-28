@@ -6,7 +6,7 @@ public static class ProtocolDefaults
 
     public const string ScoringAlgorithmVersion = "scoring-v1";
 
-    public const int MinimumTrialCount = 5;
+    public const int MinimumTrialCount = 1;
 
-    public const int MaximumTrialCount = 30;
+    public const int MaximumTrialCount = 15;
 }

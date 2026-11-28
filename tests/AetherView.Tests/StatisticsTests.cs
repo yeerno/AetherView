@@ -121,7 +121,7 @@ public sealed class StatisticsTests
 
         StatisticsSnapshot snapshot = StatisticsCalculator.Calculate(records, 0, recentCount: 3);
 
-        Assert.Equal([2, 1, 1, 1, 2], snapshot.TrialBuckets.Select(bucket => bucket.Projects));
+        Assert.Equal([1, 1, 1, 4], snapshot.TrialBuckets.Select(bucket => bucket.Projects));
         Assert.Equal(["Project 7", "Project 6", "Project 5"], snapshot.Recent.Select(record => record.Name));
         Assert.Equal(5 + 10 + 11 + 20 + 30 + 30 + 25, snapshot.TotalPlannedTrials);
     }

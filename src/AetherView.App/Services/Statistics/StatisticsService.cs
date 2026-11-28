@@ -65,11 +65,11 @@ public static class StatisticsCalculator
 
     private static readonly (string Label, int Min, int Max)[] Buckets =
     [
-        ("5–10", ProtocolDefaults.MinimumTrialCount, 10),
-        ("11–15", 11, 15),
-        ("16–20", 16, 20),
-        ("21–25", 21, 25),
-        ("26–30", 26, ProtocolDefaults.MaximumTrialCount)
+        ("1–5", ProtocolDefaults.MinimumTrialCount, 5),
+        ("6–10", 6, 10),
+        ("11–15", 11, ProtocolDefaults.MaximumTrialCount),
+        // Projects created before the 1–15 limit may have up to 30 planned trials.
+        ("16+", ProtocolDefaults.MaximumTrialCount + 1, int.MaxValue)
     ];
 
     public static string LabelFor(string? eventType)

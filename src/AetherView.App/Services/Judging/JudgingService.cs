@@ -139,7 +139,7 @@ public sealed class JudgingService(
             return new FinishJudgingResult(FinishJudgingStatus.UnjudgedTrialsNeedConfirmation, unjudged);
         }
 
-        if (judgements.Count < PredictionScoringV1.MinimumJudgedTrials)
+        if (judgements.Count < PredictionScoringV1.RequiredJudgedTrials(workspace.Trials.Count))
         {
             return new FinishJudgingResult(FinishJudgingStatus.TooFewJudgements, unjudged);
         }

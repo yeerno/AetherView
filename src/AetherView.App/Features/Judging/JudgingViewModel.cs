@@ -222,7 +222,7 @@ public sealed partial class JudgingViewModel : WorkflowViewModelBase
                     OnPropertyChanged(nameof(NextText));
                     break;
                 case FinishJudgingStatus.TooFewJudgements:
-                    Message = $"Judge at least {PredictionScoringV1.MinimumJudgedTrials} trials to calculate a prediction.";
+                    Message = $"Judge at least {PredictionScoringV1.RequiredJudgedTrials(TotalTrials)} trial(s) to calculate a prediction.";
                     break;
                 default:
                     Message = "The prediction could not be calculated. Nothing was changed.";

@@ -86,6 +86,16 @@ public sealed class JudgingAndPredictionTests
         Assert.Equal(PredictionDecision.NoPrediction, narrow.Decision);
     }
 
+    [Theory]
+    [InlineData(1, 1)]
+    [InlineData(2, 2)]
+    [InlineData(3, 3)]
+    [InlineData(15, 3)]
+    public void RequiredJudgedTrials_NeverExceedsThePlannedTrials(int planned, int required)
+    {
+        Assert.Equal(required, PredictionScoringV1.RequiredJudgedTrials(planned));
+    }
+
     [Fact]
     public void Scoring_RejectsTooFewForeignImagesAndOtherVersions()
     {

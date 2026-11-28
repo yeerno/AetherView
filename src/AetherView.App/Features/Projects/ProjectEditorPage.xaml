@@ -101,14 +101,14 @@
                         <Border Style="{StaticResource LayoutIconWell}" Stroke="#4F63D9" VerticalOptions="Start"><Label Text="∿" Style="{StaticResource LayoutIconGlyph}" /></Border>
                         <VerticalStackLayout Grid.Column="1" Spacing="2">
                             <Label Text="Planned Trials" Style="{StaticResource LayoutCardTitle}" />
-                            <Slider Minimum="5" Maximum="30" Value="{Binding PlannedTrialsValue}" Style="{StaticResource LayoutSlider}" SemanticProperties.Description="Planned trials" />
+                            <Slider Minimum="1" Maximum="15" Value="{Binding PlannedTrialsValue}" Style="{StaticResource LayoutSlider}" SemanticProperties.Description="Planned trials" />
                             <Grid ColumnDefinitions="*,*,*,*,*,*">
-                                <Label Text="5" Style="{StaticResource LayoutMuted}" FontSize="12" />
-                                <Label Grid.Column="1" Text="10" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
-                                <Label Grid.Column="2" Text="15" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
-                                <Label Grid.Column="3" Text="20" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
-                                <Label Grid.Column="4" Text="25" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
-                                <Label Grid.Column="5" Text="30" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="End" />
+                                <Label Text="1" Style="{StaticResource LayoutMuted}" FontSize="12" />
+                                <Label Grid.Column="1" Text="3" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="2" Text="6" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="3" Text="9" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="4" Text="12" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="5" Text="15" Style="{StaticResource LayoutMuted}" FontSize="12" HorizontalTextAlignment="End" />
                             </Grid>
                         </VerticalStackLayout>
                         <Border Grid.Column="2" Style="{StaticResource LayoutChip}" Padding="16,8" VerticalOptions="Center">
